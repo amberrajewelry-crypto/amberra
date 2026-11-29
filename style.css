@@ -1865,22 +1865,22 @@ body.shell-std .art-nav-strip a,body.shell-std .art-cta p,body.shell-std .art-he
 body.shell-std .art-prod-btn{color:#fff}
 
 /* Category pages — Bulgari-style quiet cards (28.11) */
-body.page-cat .prod-grid{column-gap:2px;row-gap:44px}
-body.page-cat .pc,body.page-cat .pc-inner{border:none!important;box-shadow:none!important;background:transparent!important}
-body.page-cat .pc-img{background:#F5F3F0!important}
-body.page-cat .pc-label{padding:16px 4px 0;background:transparent!important;text-align:left}
-body.page-cat .pc-label .pmaterial{order:0;font-family:var(--sans);font-size:13px;font-weight:400;line-height:1.4;color:#6B655C!important;margin:0 0 6px;letter-spacing:0}
-body.page-cat .pc-label .pname{font-family:var(--sans);font-size:16px;font-weight:400;line-height:1.4;letter-spacing:0;margin:0 0 8px;color:#1a0c02!important}
-body.page-cat .pc-label .pprice{font-family:var(--sans);font-size:14px;font-weight:400;color:#1a0c02!important}
-body.page-cat .pc-view,body.page-cat .pcat{display:none}
-body.page-cat #cat-hero{padding:36px 56px 20px}
-body.page-cat .cat-h1{margin:6px auto 0;font-size:clamp(30px,3.4vw,44px)}
-body.page-cat .cat-h1 .cat-count{display:inline-block;vertical-align:super;margin-left:8px;font-family:var(--sans);font-size:12px;letter-spacing:.08em;color:#6B655C;font-weight:400}
+:is(body.page-cat,body.page-shop) .prod-grid{column-gap:2px;row-gap:44px}
+:is(body.page-cat,body.page-shop) .pc,:is(body.page-cat,body.page-shop) .pc-inner{border:none!important;box-shadow:none!important;background:transparent!important}
+:is(body.page-cat,body.page-shop) .pc-img{background:#F5F3F0!important}
+:is(body.page-cat,body.page-shop) .pc-label{padding:16px 4px 0;background:transparent!important;text-align:left}
+:is(body.page-cat,body.page-shop) .pc-label .pmaterial{order:0;font-family:var(--sans);font-size:13px;font-weight:400;line-height:1.4;color:#6B655C!important;margin:0 0 6px;letter-spacing:0}
+:is(body.page-cat,body.page-shop) .pc-label .pname{font-family:var(--sans);font-size:16px;font-weight:400;line-height:1.4;letter-spacing:0;margin:0 0 8px;color:#1a0c02!important}
+:is(body.page-cat,body.page-shop) .pc-label .pprice{font-family:var(--sans);font-size:14px;font-weight:400;color:#1a0c02!important}
+:is(body.page-cat,body.page-shop) .pc-view,:is(body.page-cat,body.page-shop) .pcat{display:none}
+:is(body.page-cat,body.page-shop) #cat-hero{padding:36px 56px 20px}
+:is(body.page-cat,body.page-shop) .cat-h1{margin:6px auto 0;font-size:clamp(30px,3.4vw,44px)}
+:is(body.page-cat,body.page-shop) .cat-h1 .cat-count{display:inline-block;vertical-align:super;margin-left:8px;font-family:var(--sans);font-size:12px;letter-spacing:.08em;color:#6B655C;font-weight:400}
 body.page-cat .cat-intro-h{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.4vw,32px);line-height:1.25;color:var(--black);margin:0 0 18px}
-@media(max-width:768px){body.page-cat #cat-hero{padding:18px 20px 12px}body.page-cat .prod-grid{row-gap:32px}body.page-cat .pc-label .pname{font-size:15px}}
-body.page-cat .pc-label .pmaterial{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;display:block}
+@media(max-width:768px){:is(body.page-cat,body.page-shop) #cat-hero{padding:18px 20px 12px}:is(body.page-cat,body.page-shop) .prod-grid{row-gap:32px}:is(body.page-cat,body.page-shop) .pc-label .pname{font-size:15px}}
+:is(body.page-cat,body.page-shop) .pc-label .pmaterial{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;display:block}
 body.page-cat .cat-intro-h{text-align:center}
-body.page-cat .pc,body.page-cat .pc-inner,body.page-cat .pc-img{border-radius:0!important}
+:is(body.page-cat,body.page-shop) .pc,:is(body.page-cat,body.page-shop) .pc-inner,:is(body.page-cat,body.page-shop) .pc-img{border-radius:0!important}
 /* Home footer: translucent so the cursor-driven fluid WebGL shows through (28.11) */
 body.page-home footer{background:linear-gradient(180deg,rgba(51,37,15,.15) 0%,rgba(86,64,26,.32) 55%,rgba(122,92,34,.5) 100%)}
 body.page-home footer a,body.page-home footer p,body.page-home footer span,body.page-home footer h4{text-shadow:0 1px 10px rgba(28,19,8,.55)}
@@ -2037,3 +2037,28 @@ body.fab-hide .chat-btn,body.fab-hide .sound-btn{opacity:1;pointer-events:auto;t
 }
 .jg-title em::before{content:' '}
 .page-home .jg-credit{color:#FBF7EF}
+
+/* ═══ TEN (29.11) — читаемость, касания, единый стиль ═══ */
+/* tap target 44px for the wishlist heart without enlarging the icon */
+.pc-wish{overflow:visible}
+.pc-wish::after{content:'';position:absolute;inset:-8px}
+/* product names on cards: full card is the link, but keep a comfortable line */
+.pc .pname{line-height:1.4}
+/* minimum label size 11px */
+.ab-pillar-lbl{font-size:11px!important}
+.jg-tag{font-size:11px}
+.cat-sort-lbl{font-size:11px!important}
+@media(max-width:640px){.jg-tag{font-size:10.5px;letter-spacing:.14em}}
+/* atelier eyebrow over the model photo — was gold on bright bokeh */
+.bv-eyebrow{color:#F2E3A8!important;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+/* shop: hero spacing + show more */
+body.page-shop #cat-hero{padding-bottom:8px}
+.cat-more-wrap{text-align:center;margin:40px 0 8px}
+.cat-more{background:none;border:1px solid var(--charcoal);color:var(--black);font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:16px 36px;cursor:pointer;transition:background .3s,color .3s}
+.cat-more:hover{background:var(--charcoal);color:#fff}
+.cat-more[hidden]{display:none}
+body.page-shop .cat-intro{margin:48px auto 24px!important}
+/* shop had no top offset: quiz strip sat under the fixed header */
+body.page-shop{padding-top:133px!important}
+@media(max-width:900px){body.page-shop{padding-top:64px!important}}
+body.page-shop .quiz-strip{margin-top:20px}

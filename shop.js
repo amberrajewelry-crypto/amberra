@@ -28,6 +28,10 @@ let activeCollection='all';
 let activeColor='all';
 let activeMetal='all';
 let activePrice='all';
+// Render the grid in pages so phones don't decode 93 images at once.
+const PAGE_SIZE=24;
+let shownCount=PAGE_SIZE;
+let lastListKey='';
 
 // ── FACETS (Bulgari-style filters, 29.11) ─────────────────────────────────
 // Amber colour from name + Stone (same keywords as /amber/<colour> hubs).
@@ -86,7 +90,7 @@ function clearFilters(){
 const collectionIds=Array.isArray(window.COLLECTION_IDS)?window.COLLECTION_IDS:null;
 // SEO landings (#cat-hero: /amber/<color>, /amber, /rings…) ship a server-rendered grid
 // with exactly their own pieces. Keep it instead of re-rendering the whole catalog.
-const keepStaticGrid=!!(document.getElementById('cat-hero')&&!collectionIds
+const keepStaticGrid=!!(document.getElementById('cat-hero')&&!document.body.classList.contains('page-shop')&&!collectionIds
   &&!new URLSearchParams(location.search).get('cat')&&!new URLSearchParams(location.search).get('q')
   &&document.querySelector('#prod-grid > .pc'));
 const staticGridHTML=keepStaticGrid?document.getElementById('prod-grid').innerHTML:'';
@@ -131,13 +135,19 @@ function renderProducts(){
   }
   list=applyFacets(list);
   list=sortList(list,activeSort);
+  const listKey=[activeFilter,searchQuery,activeCollection,activeColor,activeMetal,activePrice,activeSort,showingWishlist].join('|');
+  if(listKey!==lastListKey){shownCount=PAGE_SIZE;lastListKey=listKey;}
+  const total=list.length;
   const cnt=document.getElementById('cat-count');
   if(cnt)cnt.textContent=list.length+(list.length===1?' piece':' pieces');
   if(!list.length){
+    const m0=document.getElementById('cat-more');if(m0)m0.hidden=true;
     grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--stone);font-size:11px;letter-spacing:.15em">${showingWishlist?'YOUR WISHLIST IS EMPTY':'NO RESULTS FOUND'}</div>`;
     return;
   }
-  grid.innerHTML=list.map((p,i)=>{
+  const more=document.getElementById('cat-more');
+  if(more){const rest=total-shownCount;more.hidden=rest<=0;more.textContent=rest>0?`Show more (${rest})`:'';}
+  grid.innerHTML=list.slice(0,shownCount).map((p,i)=>{
     const b=p.badge?`<div class="pbadge ${p.badge}">${p.badge==='bestseller'?'Best Seller':p.badge==='limited'?'Limited':'New'}</div>`:'';
     const wish=`<button class="pc-wish${isWished(p.id)?' on':''}" data-id="${p.id}" onclick="toggleWish(${p.id},event)"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>`;
     const cam=``;
@@ -198,10 +208,10 @@ function sortList(list,mode){
   const out=list.slice();
   if(mode==='price-asc')out.sort((a,b)=>(a.price||0)-(b.price||0));
   else if(mode==='price-desc')out.sort((a,b)=>(b.price||0)-(a.price||0));
-  else if(mode==='newest')out.sort((a,b)=>(b.badge==='new'?1:0)-(a.badge==='new'?1:0));
   return out; // 'featured' = keep source order
 }
 function setSort(v){activeSort=v;renderProducts();}
+function showMore(){shownCount+=PAGE_SIZE;renderProducts();}
 
 // ── COLLECTION FILTER ──────────────────────────────────────────────────────
 // ponytail: populate only collections present in loaded products, sorted by count desc.
