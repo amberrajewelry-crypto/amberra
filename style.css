@@ -1950,3 +1950,17 @@ html body :is(.sg-intro,.sg-note,.sg-care-text,.sg-method-text,.sg-warranty-body
   .cat-toolbar .cat-sort-lbl{text-align:center;font-size:10px}
   .cat-toolbar .cat-sort select{width:100%;text-align:center;text-align-last:center}
 }
+
+/* ═══ MOBILE POLISH (29.11) — кнопки одной ширины, шаги по центру, карта без дыры ═══ */
+@media(max-width:600px){
+  .c-btns,.cta-pair{flex-direction:column;align-items:center}
+  .c-btns .btn-s,.c-btns .btn-o,.cta-pair .btn-s,.cta-pair .btn-o{width:min(280px,100%);justify-content:center;text-align:center;margin:0}
+  .making-step{text-align:center;max-width:320px;margin:0 auto}
+  .c-info-grid{display:grid!important;grid-template-columns:1fr 1fr;gap:22px 12px!important}
+  .c-info-grid>div{min-width:0;overflow-wrap:anywhere}
+  .pmaterial{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media(max-width:900px){
+  .stores-main{height:auto!important;min-height:0!important}
+  .stores-main #stores-map{height:calc(100svh - var(--nav-h) - 60px);min-height:420px}
+}
