@@ -31,7 +31,7 @@
   }
 
   window.initCurrency = function () {
-    return fetch('/api/geo').then(function (r) { return r.json(); }).then(function (g) {
+    return (window.__geoP = window.__geoP || fetch('/api/geo').then(function (r) { return r.json(); })).then(function (g) {
       if (!g || g.country !== 'AU') return;            // only AU switches to AUD, for now
       return fetch('/api/rates').then(function (r) { return r.json(); }).then(function (rates) {
         if (rates && rates.AUD > 0) { cur = 'AUD'; rate = rates.AUD; apply(); }

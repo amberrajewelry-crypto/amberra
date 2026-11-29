@@ -2141,3 +2141,5 @@ html.ck-pre .tryon-fab{bottom:calc(var(--ck-h,0px) + 88px)!important}
   html.ck-pre .chat-btn{bottom:calc(var(--ck-h,0px) + 16px)!important}
   html.ck-pre .sound-btn{bottom:calc(var(--ck-h,0px) + 72px)!important}
 }
+/* чат и музыка не перекрывают кнопки корзины, избранного и формы заявки */
+body:has(#cart-panel.open,#wish-panel.open,#req-modal.open,.srv-modal.open,#size-guide.open) :is(.chat-btn,.sound-btn,.tryon-fab){opacity:0!important;pointer-events:none!important;transition:opacity .2s}
