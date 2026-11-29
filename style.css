@@ -1923,3 +1923,30 @@ body.page-product{padding-top:var(--nav-h)!important}
 html body :is(.art-body p,.art-body li,.cat-intro p,.cat-block p,.faq-item p,.faq-a,.js-body,.sg-warranty-body p){font-family:var(--serif);font-size:19px;font-weight:400;line-height:1.75}
 html body :is(.art-body ul,.art-body ol){font-family:var(--serif)}
 html body :is(.sg-intro,.sg-note,.sg-care-text,.sg-method-text,.sg-warranty-body li,.crypto-disc-text){font-family:var(--serif);font-size:17px;font-weight:400;line-height:1.65}
+
+/* ═══ MOBILE SYMMETRY (29.11) — центрированный футер, ровные цифры, контакты, фильтры ═══ */
+@media(max-width:600px){
+  footer{text-align:center}
+  footer .ft{grid-template-columns:1fr 1fr;gap:36px 16px}
+  footer .ft>div:first-child,footer .ft>div:last-child{grid-column:1/-1}
+  footer .fb{padding-left:.4em}
+  footer .fd{margin-left:auto;margin-right:auto}
+  footer .fs{justify-content:center}
+  footer .fc-l{align-items:center;gap:4px}
+  footer .fc-l li a,footer .fc-l li button{text-align:center}
+  footer .fc-l li a:hover,footer .fc-l li button:hover{padding-left:0}
+  footer .ft-colors>div{justify-content:center;gap:4px 20px!important}
+  footer .fb-bot{align-items:center;text-align:center}
+  footer .fleg{justify-content:center}
+  .page-home .c-channels{flex-direction:column;gap:6px}
+  .page-home .c-channels span{display:none}
+  .ab-pillars{grid-template-columns:repeat(3,1fr)!important}
+  .ab-pillar{text-align:center;padding:20px 4px 0}
+  .ab-pillar-num{font-size:34px}
+  .ab-pillar-lbl{font-size:10px;letter-spacing:.12em;line-height:1.5;display:block}
+  .cat-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+  .cat-toolbar .cat-count{grid-column:1/-1;text-align:center}
+  .cat-toolbar .cat-sort{margin-left:0;flex-direction:column;align-items:stretch;gap:4px;min-width:0}
+  .cat-toolbar .cat-sort-lbl{text-align:center;font-size:10px}
+  .cat-toolbar .cat-sort select{width:100%;text-align:center;text-align-last:center}
+}
