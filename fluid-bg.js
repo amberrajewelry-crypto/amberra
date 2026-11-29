@@ -12,7 +12,26 @@ if (!canvas) throw new Error('fluid-canvas not found')
 // + fewer pressure iters) so the gold still reacts to touch (touchmove handled
 // below). IS_MOBILE tunes the perf knobs. Bare block keeps the closing brace balanced.
 const IS_MOBILE = window.matchMedia('(max-width:768px)').matches
-{
+// No GPU (SwiftShader/llvmpipe/no WebGL: weak phones, headless audits) → every frame costs
+// seconds of CPU. Probed on a throwaway canvas before any shader is compiled.
+const SOFTWARE_GL_RE = /swiftshader|llvmpipe|softpipe|software|basic render/i
+function softwareGL() {
+  try {
+    const g = document.createElement('canvas').getContext('webgl')
+    if (!g) return true
+    const e = g.getExtension('WEBGL_debug_renderer_info')
+    const name = e ? String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)) : ''
+    g.getExtension('WEBGL_lose_context')?.loseContext()
+    return SOFTWARE_GL_RE.test(name)
+  } catch { return true; }
+}
+const SOFTWARE_GL = softwareGL()
+// no GPU: static amber gradient (style.css .fluid-fallback) instead of the live sim
+if (SOFTWARE_GL) {
+  canvas.classList.add('fluid-fallback')
+  requestAnimationFrame(() => { window.__ambFluidReady = true; dispatchEvent(new Event('amberra:fluid-ready')) })
+}
+if (!SOFTWARE_GL) {
 
 const renderer = new THREE.WebGLRenderer({
   canvas,
@@ -23,6 +42,10 @@ const renderer = new THREE.WebGLRenderer({
 renderer.setSize(innerWidth, innerHeight)
 renderer.setPixelRatio(Math.min(devicePixelRatio, IS_MOBILE ? 1 : 1.5))
 renderer.autoClear = false
+
+const SLOW_FRAME_MS = 120        // CPU time of one frame that means "no real GPU"
+const SLOW_FRAMES_TO_STOP = 3    // consecutive slow frames before holding the last frame
+let fluidFrozen = false, fluidSlowRun = 0
 
 const simScene  = new THREE.Scene()
 const simCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1)
@@ -278,7 +301,10 @@ function simStep(t){
 
 const clock=new THREE.Clock()
 function animate(){
+  if (fluidFrozen) return
   requestAnimationFrame(animate)
+  if (document.hidden) return
+  const frameStart = performance.now()
   const t=clock.getElapsedTime()
   simStep(t); delta.set(0,0)
   compMat.uniforms.uColor.value=colA.texture
@@ -286,6 +312,8 @@ function animate(){
   renderTo(compMat,dispRT)
   renderer.setRenderTarget(null)
   composer.render()
+  fluidSlowRun = performance.now() - frameStart > SLOW_FRAME_MS ? fluidSlowRun + 1 : 0
+  if (fluidSlowRun >= SLOW_FRAMES_TO_STOP) fluidFrozen = true
 }
 animate()
 requestAnimationFrame(() => { window.__ambFluidReady = true; dispatchEvent(new Event('amberra:fluid-ready')) })
@@ -296,6 +324,8 @@ window.addEventListener('resize',()=>{
   dispRT.setSize(innerWidth,innerHeight)
   forceMat.uniforms.uAspect.value=innerWidth/innerHeight
   injectMat.uniforms.uAspect.value=innerWidth/innerHeight
+  // a resized canvas is cleared: redraw the held frame once
+  if (fluidFrozen) { renderTo(compMat,dispRT); renderer.setRenderTarget(null); composer.render() }
 })
 
 }

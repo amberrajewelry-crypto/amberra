@@ -21,6 +21,9 @@ const NAMES = { en: 'English', ru: 'Русский', de: 'Deutsch', fr: 'França
 const DIRS = ['products', 'journal', 'collections', 'amber', 'shop'];
 const EXCLUDE = new Set(['about.html', 'catalog.html', 'demo-fluid.html', 'scroll-scrub.html',
   'index-mobile.html', 'index-raw.html', 'index-redirect.html']);
+// Pages 301-redirected in vercel.json (e.g. /shop/rings → /rings) must not get translated twins.
+for (const r of JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')).redirects || [])
+  if (!r.source.includes(':')) EXCLUDE.add(r.source.replace(/^\//, '') + '.html');
 const I18N_DIR = path.join(ROOT, 'data', 'i18n');
 const META_SEL = ['meta[name="description"]', 'meta[property="og:title"]', 'meta[property="og:description"]',
   'meta[name="twitter:title"]', 'meta[name="twitter:description"]', 'meta[property="og:image:alt"]'];
@@ -30,7 +33,7 @@ function pages() {
   for (const d of DIRS) {
     const dir = path.join(ROOT, d);
     if (!fs.existsSync(dir)) continue;
-    for (const f of fs.readdirSync(dir)) if (f.endsWith('.html')) out.push(`${d}/${f}`);
+    for (const f of fs.readdirSync(dir)) if (f.endsWith('.html') && !EXCLUDE.has(`${d}/${f}`)) out.push(`${d}/${f}`);
   }
   return out.sort();
 }

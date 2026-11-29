@@ -153,7 +153,7 @@ function renderProducts(){
   if(more){const rest=total-shownCount;more.hidden=rest<=0;more.textContent=rest>0?`Show more (${rest})`:'';}
   grid.innerHTML=list.slice(0,shownCount).map((p,i)=>{
     const b=p.badge?`<div class="pbadge ${p.badge}">${p.badge==='bestseller'?'Best Seller':p.badge==='limited'?'Limited':'New'}</div>`:'';
-    const wish=`<button class="pc-wish${isWished(p.id)?' on':''}" data-id="${p.id}" onclick="toggleWish(${p.id},event)"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>`;
+    const wish=`<button class="pc-wish${isWished(p.id)?' on':''}" data-id="${p.id}" aria-label="Add to wishlist" onclick="toggleWish(${p.id},event)"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>`;
     const cam=``;
     const props=Object.entries(p.props||{}).slice(0,3).map(([k,v])=>
       `<div class="pc-xprop"><span class="pc-xpk">${k}</span><span class="pc-xpv">${v}</span></div>`).join('');

@@ -30,8 +30,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="amberra.css?v=20261129b">
-<script src="amberra-nav.js?v=20261128i"></script>
+<link rel="stylesheet" href="amberra.css?v=20261129a">
+<script src="amberra-nav.js?v=20261129a"></script>
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AMBERRA">
@@ -257,7 +257,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <!-- CHAT -->
-<button class="chat-btn" id="chat-btn" onclick="toggleChat()">
+<button class="chat-btn" id="chat-btn" onclick="toggleChat()" aria-label="Chat with us">
   <span class="chat-label" data-i18n="chat_lbl">Ask Us Anything</span>
   <svg class="chat-msg" viewBox="0 0 24 24">
   <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke-linejoin="round"/>
@@ -590,7 +590,7 @@ initReveal();
 
 <!-- HOVER DETAIL PANEL -->
 <div id="hover-detail">
-  <div class="hd-img"><img id="hd-img" src="" alt=""></div>
+  <div class="hd-img"><img id="hd-img" alt=""></div>
   <div class="hd-body">
     <div>
       <span class="hd-cat" id="hd-cat"></span>

@@ -219,6 +219,8 @@ function productHTML(p, slug) {
   const typeWord  = TYPE_NOUN[cat] || '';
   const titleName = (!typeWord || dispName.endsWith(typeWord)) ? dispName : `${dispName} ${typeWord}`;
   let title = `${titleName} — AMBERRA Handcrafted Amber Jewelry`;
+  // Long names: keep a translatable tail, otherwise all 15 languages share one identical title.
+  if (title.length > 60) title = `${titleName} — Amber Jewelry | AMBERRA`;
   if (title.length > 60) title = `${titleName} — AMBERRA`;
   if (title.length > 60) title = titleName.slice(0, 57).trim() + '…';
   // Meta description target 120–160: richer tail lifts short descs into range, cap trims long.
