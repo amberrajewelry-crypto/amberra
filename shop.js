@@ -10,6 +10,7 @@ if(typeof wimg!=='function'){window.wimg=function(el,src){if(!el)return;el.onerr
 
 // ── PRODUCTS ──────────────────────────────────────────────────────────────
 let products=[];
+let productsLoaded=false;
 async function loadProducts(){
   try{
     const r=await fetch('/api/products');
@@ -18,6 +19,7 @@ async function loadProducts(){
   }catch(e){
     console.error('Failed to load products',e);
   }
+  productsLoaded=true;
 }
 
 // ── CATALOG STATE ─────────────────────────────────────────────────────────
@@ -116,6 +118,8 @@ document.querySelectorAll('.nav-main .nl').forEach(a=>{
 function renderProducts(){
   const grid=document.getElementById('prod-grid');
   if(!grid)return;
+  // Early calls (language/currency apply) before data arrives must not wipe server-rendered cards
+  if(!productsLoaded&&grid.querySelector('.pc'))return;
   if(keepStaticGrid&&!showingWishlist&&!searchQuery){if(grid.innerHTML!==staticGridHTML)grid.innerHTML=staticGridHTML;return;}
   let list=showingWishlist
     ? products.filter(p=>wishlist.includes(p.id))
@@ -155,8 +159,8 @@ function renderProducts(){
       `<div class="pc-xprop"><span class="pc-xpk">${k}</span><span class="pc-xpv">${v}</span></div>`).join('');
     const hasMulti=p.imgs&&p.imgs.length>1;
     const imgHtml=hasMulti
-      ? `<div class="pc-slides">${p.imgs.map((src,si)=>`<img src="${wsrc(src)}" onerror="this.onerror=null;this.src='${src}'" alt="${p.name}" class="pcs${si===0?' active':''}" loading="lazy" width="400" height="400">`).join('')}</div><div class="pc-sdots">${p.imgs.map((_,si)=>`<span class="pc-sdot${si===0?' on':''}"></span>`).join('')}</div>`
-      : `<img src="${wsrc(p.img)}" onerror="this.onerror=null;this.src='${p.img}'" alt="${p.name}" loading="lazy" width="400" height="400">`;
+      ? `<div class="pc-slides">${p.imgs.map((src,si)=>`<img src="${wsrc(src)}" onerror="this.onerror=null;this.src='${src}'" alt="${p.name}" class="pcs${si===0?' active':''}" loading="${i<4&&si===0?'eager':'lazy'}"${i<2&&si===0?' fetchpriority="high"':''} width="400" height="400">`).join('')}</div><div class="pc-sdots">${p.imgs.map((_,si)=>`<span class="pc-sdot${si===0?' on':''}"></span>`).join('')}</div>`
+      : `<img src="${wsrc(p.img)}" onerror="this.onerror=null;this.src='${p.img}'" alt="${p.name}" loading="${i<4?'eager':'lazy'}"${i<2?' fetchpriority="high"':''} width="400" height="400">`;
     return `<div class="pc pc-${p.cat} reveal" style="transition-delay:${(i%4)*.06}s"
       onmouseenter="hxOn(this)"
       onmouseleave="hxOff(this)">
@@ -427,7 +431,8 @@ function hideHD(){
 // ── SHOP PAGE INIT ─────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded',()=>{
   const grid=document.getElementById('prod-grid');
-  if(grid&&!keepStaticGrid){
+  // Server-rendered cards stay until data arrives — wiping them to LOADING collapsed the grid (CLS 0.58)
+  if(grid&&!keepStaticGrid&&!grid.querySelector('.pc')){
     grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--gray);letter-spacing:.1em;font-size:12px">LOADING…</div>';
   }
 
