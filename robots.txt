@@ -37,4 +37,4 @@ Disallow: /
 Sitemap: https://www.amberrajewelry.com/sitemap.xml
 
 # IndexNow
-IndexNow: https://www.amberrajewelry.com/accdb8ff5a2e86e0e84410e7e59911b4.txt
+# IndexNow key file: https://www.amberrajewelry.com/accdb8ff5a2e86e0e84410e7e59911b4.txt

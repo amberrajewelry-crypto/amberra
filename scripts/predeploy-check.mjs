@@ -10,10 +10,13 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { createRequire } from 'node:module';
+import { execSync } from 'node:child_process';
 
 const STRICT = process.argv.includes('--strict');
 const ROOT = process.cwd();
-const html = readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+// Only git-tracked pages are deployed; local scratch files (index-raw, …) are not checked.
+const tracked = new Set(execSync('git ls-files', { cwd: ROOT, encoding: 'utf8' }).split('\n'));
+const html = readdirSync(ROOT).filter((f) => f.endsWith('.html') && tracked.has(f));
 const errors = [];
 const warns = [];
 const err = (m) => errors.push(m);

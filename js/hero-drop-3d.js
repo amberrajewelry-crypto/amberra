@@ -8,6 +8,29 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 // resolved in boot(): as an async module this file may run before the hero markup is parsed
 let mount = null;
 
+// No GPU (SwiftShader/llvmpipe/no WebGL: weak phones, headless audits) → every frame costs
+// seconds of CPU. Probed on a throwaway canvas before any shader is compiled.
+const SOFTWARE_GL_RE = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+function softwareGL() {
+  try {
+    const g = document.createElement('canvas').getContext('webgl');
+    if (!g) return true;
+    const e = g.getExtension('WEBGL_debug_renderer_info');
+    const name = e ? String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)) : '';
+    g.getExtension('WEBGL_lose_context')?.loseContext();
+    return SOFTWARE_GL_RE.test(name);
+  } catch { return true; }
+}
+const STILL_SRC = '/images/hero-drop-still-1129.webp'; // real render of this scene
+
+function showStill() {
+  const img = new Image();
+  img.src = STILL_SRC; img.alt = ''; img.decoding = 'async';
+  img.style.cssText = 'display:block;width:100%;height:100%;object-fit:contain';
+  mount.appendChild(img);
+  requestAnimationFrame(() => { window.__ambDropReady = true; dispatchEvent(new Event('amberra:drop-ready')); });
+}
+
 // Guarantee real dimensions even if style.css is cached/stale.
 function ensureSize() {
   if (!mount) return;
@@ -29,7 +52,7 @@ function boot() {
   }
   ensureSize();
   if (mount.clientWidth === 0 || mount.clientHeight === 0) { requestAnimationFrame(boot); return; }
-  init();
+  if (softwareGL()) showStill(); else init();
 }
 
 function init() {
@@ -43,6 +66,7 @@ function init() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.18;
   mount.appendChild(renderer.domElement);
+
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -114,7 +138,7 @@ function init() {
   }
 
   // ready=false while heavy shaders compile off the main thread (KHR_parallel_shader_compile)
-  let ready = true;
+  let ready = true, modelShown = false;
   new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('/models/amber-drop.glb?v=10', (gltf) => {
     const root = gltf.scene;
     let maxV = 0, body = null;
@@ -132,7 +156,7 @@ function init() {
     seedSparks(halfW, halfH, halfH * 0.02);
     ready = false;
     renderer.compileAsync(scene, camera).catch(() => {}).finally(() => {
-      ready = true;
+      ready = true; modelShown = true;
       // lets the homepage intro hand over to the live drop
       requestAnimationFrame(() => { window.__ambDropReady = true; dispatchEvent(new Event('amberra:drop-ready')); });
     });
@@ -170,10 +194,16 @@ function init() {
   let onScreen = true;
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(mount);
 
+  const SLOW_FRAME_MS = 120;       // CPU time of one render that means "no real GPU"
+  const SLOW_FRAMES_TO_STOP = 3;   // consecutive slow frames before freezing on a still frame
+  let frozen = false, slowRun = 0;
+
   const clock = new THREE.Clock();
   (function animate() {
+    if (frozen) return;
     requestAnimationFrame(animate);
     if (!onScreen || !ready) return;
+    const frameStart = performance.now();
     const t = clock.getElapsedTime();
 
     // glint sweep: orbiting light — magnetically drawn toward the cursor on hover
@@ -221,6 +251,8 @@ function init() {
 
     controls.update();
     renderer.render(scene, camera);
+    slowRun = performance.now() - frameStart > SLOW_FRAME_MS ? slowRun + 1 : 0;
+    if (modelShown && slowRun >= SLOW_FRAMES_TO_STOP) frozen = true;
   })();
 }
 
