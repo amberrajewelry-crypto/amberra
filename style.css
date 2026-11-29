@@ -2121,3 +2121,9 @@ h1,h2,h3{text-wrap:balance}
   .gift-nav a{min-height:44px;display:inline-flex!important;align-items:center}
   .photo-credits li a{display:inline-block;padding:8px 0}
 }
+.jg-credit-j{margin:8px 0 56px!important}
+.pc-page h1{font:400 34px/1.2 var(--serif);margin-bottom:14px}
+.pc-page>p{font:400 19px/1.65 var(--serif);margin-bottom:20px}
+@media(max-width:600px){.sp-cat a{display:inline-flex!important;align-items:center;min-height:44px}}
+.pc-page{padding-top:200px!important}
+@media(max-width:900px){.pc-page{padding-top:104px!important}}
