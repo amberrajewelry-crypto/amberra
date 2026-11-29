@@ -710,7 +710,7 @@ function mobNavHTML() {
  <a class="mob-nav-link" href="/" data-i18n="nav_home">Home</a>
  <a class="mob-nav-link" href="/shop" data-i18n="nav_collections">Collections</a>
  <a class="mob-nav-link" href="/rings" data-i18n="nav_rings">Rings</a><a class="mob-nav-link" href="/earrings" data-i18n="nav_earrings">Earrings</a>
- <a class="mob-nav-link" href="/pendants" data-i18n="nav_pendants">Pendants</a><a class="mob-nav-link" href="/bracelets" data-i18n="nav_bracelets">Bracelets</a>
+ <a class="mob-nav-link" href="/pendants" data-i18n="nav_pendants">Pendants</a><a class="mob-nav-link" href="/bracelets" data-i18n="nav_bracelets">Bracelets</a><a class="mob-nav-link" href="/gifts">Gifts</a>
  <a class="mob-nav-link" href="/our-story" data-i18n="nav_about">Our Story</a>
  <a class="mob-nav-link amber" href="/wholesale" data-i18n="nav_wholesale">Wholesale</a>
  <a class="mob-nav-link" href="/journal" data-i18n="nav_journal">Journal</a>
@@ -768,7 +768,7 @@ function footerHTML() {
  <li><a href="/handmade-sterling-silver-jewelry">Handmade Silver</a></li>
  <li><a href="/artisan-jewelry">Artisan Jewelry</a></li>
  <li><a href="/sterling-silver-amber-jewelry">Sterling Silver Amber</a></li>
- <li><a href="/shop">All Jewelry</a></li>
+ <li><a href="/shop">All Jewelry</a></li><li><a href="/gifts">Gifts</a></li>
  </ul></div>
  <div><span class="fc-t">Collections</span><ul class="fc-l">
  <li><a href="/collections/solar">The Solar Collection</a></li>
@@ -840,7 +840,7 @@ function shell({ metaTitle, metaDesc, canonical, schema, activeSlug, ogImage }, 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+SC:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+SC:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/style.css?v=20261129c">
+<link rel="stylesheet" href="/style.css?v=20261129d">
 </head>
 <body class="page-light page-cat">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PJ5682RJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -854,7 +854,7 @@ ${footerHTML()}
 ${sharedModals()}
 <script src="/currency.js?v=20261128i" defer></script>
 <script src="/app.js?v=20261129c" defer></script>
-<script src="/shop.js?v=20261128i" defer></script>
+<script src="/shop.js?v=20261129d" defer></script>
 </body>
 </html>`;
 }
@@ -952,6 +952,48 @@ function metalPage(products) {
  const main = catBody({ kicker:'925 Sterling Silver', h1:SILVER.h1, short:SILVER.label, count:products.length,
  intro: introHTML(SILVER.intro, SILVER.h1), sections: sectionsHTML(SECTIONS.silver), links, grid: orderBy(products, 'silver').map(cardHTML).join('\n'), faq: faqBlock(SILVER.faq) });
  return shell({ metaTitle:SILVER.metaTitle, metaDesc:SILVER.metaDesc, canonical:url, schema, activeSlug:'amber', ogImage: ogFor(SILVER.slug) }, main);
+}
+
+
+// /gifts — Bulgari-style gift edit by budget (29.11). Facts only: price tiers from the catalogue,
+// "gift-ready" packaging is already stated on every product page.
+const GIFT_TIERS = [
+ { id: 'under-100', title: 'Gifts Under $100', test: v => v < 100 },
+ { id: '100-200', title: 'Gifts $100 – $200', test: v => v >= 100 && v <= 200 },
+ { id: 'over-200', title: 'Gifts Over $200', test: v => v > 200 },
+];
+function giftsPage(products) {
+ const url = `${SITE}/gifts`;
+ const metaTitle = 'Amber Jewelry Gifts by Budget | AMBERRA';
+ const metaDesc = 'Natural Baltic amber and 925 sterling silver gifts under $100, $100–$200 and over $200. Every piece arrives gift-ready. Designed in Bali, crafted by our artisans.';
+ const tiers = GIFT_TIERS.map(t => ({ ...t, items: products.filter(p => t.test(Number(p.price) || 0)).sort((a, b) => a.price - b.price) }))
+ .filter(t => t.items.length);
+ const schema = { '@context': 'https://schema.org', '@graph': [
+ { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, isPartOf: { '@id': `${SITE}/#website` }, inLanguage: 'en', publisher: { '@id': `${SITE}/#organization` }, name: metaTitle, description: metaDesc,
+ breadcrumb: breadcrumb([{name:'Home',url:SITE},{name:'Gifts',url}]) },
+ itemListSchema(url, 'AMBERRA Gifts', url, products) ] };
+ const nav = tiers.map(t => `<a href="#${t.id}">${esc(t.title.replace('Gifts ', ''))} <span>(${t.items.length})</span></a>`).join('');
+ const sections = tiers.map(t => `<section class="gift-tier" id="${t.id}">
+ <h2 class="gift-h2">${esc(t.title)}</h2>
+ <div class="prod-grid">${t.items.map(cardHTML).join('\n')}</div>
+</section>`).join('\n');
+ const wa = 'https://wa.me/6287853867120?text=' + encodeURIComponent('Hello AMBERRA, I would like help choosing a gift.');
+ const main = `<nav class="cat-breadcrumb" aria-label="Breadcrumb">
+ <a href="/">Home</a> <span>/</span> <span>Gifts</span>
+</nav>
+<section id="cat-hero"><div class="cat-hero-inner">
+ <span class="s-lbl">The Art of Gifting</span>
+ <h1 class="cat-h1">Amber Gifts<span class="cat-count">${products.length}</span></h1>
+ <p class="gift-lead">Natural Baltic amber, set in 925 sterling silver. Every piece arrives gift-ready, with tracked delivery.</p>
+ <nav class="gift-nav" aria-label="Gift budgets">${nav}</nav>
+</div></section>
+<div id="catalog">${sections}</div>
+<section class="gift-help">
+ <h2 class="gift-h2">Need help choosing?</h2>
+ <p class="gift-lead">Tell us who it is for and your budget. We will suggest pieces and add a handwritten note.</p>
+ <a class="btn-s" href="${wa}" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+</section>`;
+ return shell({ metaTitle, metaDesc, canonical:url, schema, activeSlug:'gifts', ogImage: ogFor('gifts') }, main);
 }
 
 function pillarPage(products) {
@@ -1084,6 +1126,10 @@ async function main() {
  written.push(`/${AMBER_RINGS.slug}`); console.log(` ✓ ${AMBER_RINGS.slug}.html (${ringItems.length})`);
  }
 
+ // 2f) /gifts — gift edit by budget
+ fs.writeFileSync(path.join(ROOT, 'gifts.html'), giftsPage(products), 'utf8');
+ written.push('/gifts'); console.log(' ✓ gifts.html');
+
  // 3) color pages (guarded ≥ MIN_SKU)
  const amberDir = path.join(ROOT, 'amber');
  if (!fs.existsSync(amberDir)) fs.mkdirSync(amberDir);
@@ -1099,7 +1145,7 @@ async function main() {
  if (fs.existsSync(smPath)) {
  let sm = fs.readFileSync(smPath, 'utf8');
  // strip previous landing entries (types + /amber + /amber/*)
- sm = sm.replace(/<url>\s*<loc>[^<]*(\/amber-rings|\/rings|\/earrings|\/pendants|\/bracelets|\/chains|\/handmade-sterling-silver-jewelry|\/sterling-silver-amber-jewelry|\/artisan-jewelry|\/amber(\/[a-z-]+)?)<\/loc>[\s\S]*?<\/url>\s*/g, '');
+ sm = sm.replace(/<url>\s*<loc>[^<]*(\/gifts|\/amber-rings|\/rings|\/earrings|\/pendants|\/bracelets|\/chains|\/handmade-sterling-silver-jewelry|\/sterling-silver-amber-jewelry|\/artisan-jewelry|\/amber(\/[a-z-]+)?)<\/loc>[\s\S]*?<\/url>\s*/g, '');
  const entries = written.map(u => ` <url>\n <loc>${SITE}${u}</loc>\n <lastmod>${TODAY}</lastmod>\n </url>`).join('\n');
  sm = sm.replace('</urlset>', `${entries}\n</urlset>`);
  fs.writeFileSync(smPath, sm, 'utf8');

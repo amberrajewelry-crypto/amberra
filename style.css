@@ -1985,3 +1985,26 @@ body.fab-hide .chat-btn,body.fab-hide .sound-btn{opacity:1;pointer-events:auto;t
   body.ck-open .chat-btn{bottom:calc(var(--ck-h,0px) + 16px)!important}
   body.ck-open .sound-btn{bottom:calc(var(--ck-h,0px) + 72px)!important}
 }
+
+/* ═══ SHOP FACETS (29.11) — Amber / Metal / Price + Clear ═══ */
+.cat-toolbar{flex-wrap:wrap;gap:14px 26px}
+.cat-toolbar .cat-count{margin-right:auto}
+.cat-clear{background:none;border:none;border-bottom:1px solid currentColor;padding:2px 0;font:500 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amber-ink);cursor:pointer}
+.cat-clear[hidden]{display:none}
+@media(max-width:600px){
+  .cat-toolbar .cat-count{margin-right:0}
+  .cat-toolbar .cat-sort:last-of-type{grid-column:1/-1}
+  .cat-toolbar .cat-clear{grid-column:1/-1;justify-self:center;min-height:36px}
+}
+
+/* ═══ GIFTS PAGE (29.11) ═══ */
+.gift-lead{font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--black);max-width:620px;margin:14px auto 0;text-align:center}
+.gift-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;margin-top:26px}
+.gift-nav a{font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--black);text-decoration:none;border:1px solid var(--mist);padding:12px 16px;transition:border-color .3s,color .3s}
+.gift-nav a:hover{border-color:var(--amber-ink);color:var(--amber-ink)}
+.gift-nav a span{color:#6B655C}
+.gift-tier{max-width:1280px;margin:0 auto;padding:36px 24px 8px;scroll-margin-top:calc(var(--nav-h) + 16px)}
+.gift-h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,34px);color:var(--black);text-align:center;margin:0 0 22px}
+.gift-help{text-align:center;padding:56px 24px 72px}
+.gift-help .btn-s{display:inline-block;margin-top:24px;text-decoration:none}
+@media(max-width:600px){.gift-tier{padding:28px 12px 4px}.gift-lead{font-size:17px}.gift-nav a{padding:11px 12px}}
