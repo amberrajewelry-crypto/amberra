@@ -6,6 +6,8 @@
 const fs = require('fs');
 const path = require('path');
 const nimg = require('./img-norm');
+// One asset version for every page: the tag scripts/cache-bust.mjs writes to data/asset-version.json.
+const ASSET_V = require('../data/asset-version.json').v;
 const { srcset } = nimg;
 const EAGER_CARDS = 4; // first row(s) above the fold: no lazy-load, LCP candidate
 const absImg = (i) => nimg(absImg0(i));
@@ -821,7 +823,8 @@ function shell({ metaTitle, metaDesc, canonical, schema, activeSlug, ogImage }, 
  return `<!DOCTYPE html>
 <html lang="en">
 <head>
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PJ5682RJ');</script>
+<script>/* GTM (+gtag): events queue now, scripts load after load+idle or first interaction */(function(w,d){w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var done=0;function add(s){var j=d.createElement('script');j.async=true;j.src=s;d.head.appendChild(j)}function go(){if(done)return;done=1;add('https://www.googletagmanager.com/gtm.js?id=GTM-PJ5682RJ');add('https://www.googletagmanager.com/gtag/js?id=G-EDNK88SKWD')}function later(){setTimeout(function(){'requestIdleCallback' in w?requestIdleCallback(go,{timeout:2000}):go()},3000)}if(d.readyState==='complete')later();else w.addEventListener('load',later);['pointerdown','keydown','scroll','touchstart'].forEach(function(e){w.addEventListener(e,go,{once:true,passive:true})});})(window,document);</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EDNK88SKWD');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(metaTitle)}</title>
@@ -848,7 +851,7 @@ function shell({ metaTitle, metaDesc, canonical, schema, activeSlug, ogImage }, 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+SC:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+SC:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
 <script>try{localStorage.getItem('ck_choice')||document.documentElement.classList.add('ck-pre')}catch(e){}</script>
-<link rel="stylesheet" href="/style.css?v=20261129y">
+<link rel="stylesheet" href="/style.css?v=${ASSET_V}">
 </head>
 <body class="page-light page-cat">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PJ5682RJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -860,9 +863,9 @@ ${mainHTML}
 </main>
 ${footerHTML()}
 ${sharedModals()}
-<script src="/currency.js?v=20261129x" defer></script>
-<script src="/app.js?v=20261129x" defer></script>
-<script src="/shop.js?v=20261129w" defer></script>
+<script src="/currency.js?v=${ASSET_V}" defer></script>
+<script src="/app.js?v=${ASSET_V}" defer></script>
+<script src="/shop.js?v=${ASSET_V}" defer></script>
 </body>
 </html>`;
 }

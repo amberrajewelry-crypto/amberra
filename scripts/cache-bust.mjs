@@ -19,4 +19,6 @@ for (const f of readdirSync('.').filter(n => n.endsWith('.html'))) {
   });
   if (out !== src) { writeFileSync(f, out); changed += hits; files++; }
 }
+// generators (products/categories) read the same tag, so generated pages never lag behind
+writeFileSync('data/asset-version.json', JSON.stringify({ v: TAG }) + '\n');
 console.log(`cache-bust → v=${TAG}: обновлено ${changed} ссылок в ${files} файлах`);
