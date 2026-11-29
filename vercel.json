@@ -5,6 +5,26 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/shop/rings",
+      "destination": "/rings",
+      "permanent": true
+    },
+    {
+      "source": "/shop/earrings",
+      "destination": "/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/shop/pendants",
+      "destination": "/pendants",
+      "permanent": true
+    },
+    {
+      "source": "/shop/bracelets",
+      "destination": "/bracelets",
+      "permanent": true
+    },
+    {
       "source": "/products/leaf-fan-stud-earrings",
       "destination": "/earrings",
       "permanent": true
