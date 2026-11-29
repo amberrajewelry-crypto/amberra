@@ -347,6 +347,8 @@ function productHTML(p, slug) {
 <script>/* GTM (+gtag): events queue now, scripts load after load+idle or first interaction */(function(w,d){w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var done=0;function add(s){var j=d.createElement('script');j.async=true;j.src=s;d.head.appendChild(j)}function go(){if(done)return;done=1;add('https://www.googletagmanager.com/gtm.js?id=GTM-PJ5682RJ');add('https://www.googletagmanager.com/gtag/js?id=G-EDNK88SKWD')}function later(){setTimeout(function(){'requestIdleCallback' in w?requestIdleCallback(go,{timeout:2000}):go()},3000)}if(d.readyState==='complete')later();else w.addEventListener('load',later);['pointerdown','keydown','scroll','touchstart'].forEach(function(e){w.addEventListener(e,go,{once:true,passive:true})});})(window,document);</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EDNK88SKWD');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>window.sentryOnLoad=function(){Sentry.init({environment:'production',release:'amberra@1.0.0',tracesSampleRate:0.2});};</script>
+<script src="https://js-de.sentry-cdn.com/4685202527800b7a5362a10c52b9ba1b.min.js" crossorigin="anonymous" async></script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(metaDesc)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
