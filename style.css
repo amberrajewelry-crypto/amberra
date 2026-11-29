@@ -2062,3 +2062,16 @@ body.page-shop .cat-intro{margin:48px auto 24px!important}
 body.page-shop{padding-top:133px!important}
 @media(max-width:900px){body.page-shop{padding-top:64px!important}}
 body.page-shop .quiz-strip{margin-top:20px}
+
+/* ═══ NO MOBILE TAB BAR (29.11) — как у люксовых сайтов: только шапка; избранное в шапке ═══ */
+@media(max-width:900px){
+  .mob-bar{display:none!important}
+  body{padding-bottom:0!important}
+  footer,.site-footer{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px)!important}
+  #nav-shell .nav-ico-btn[aria-label="Wishlist"],.pp-nav .nav-ico-btn[aria-label="Wishlist"]{display:flex!important}
+}
+@media(max-width:768px){
+  .chat-btn{bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}
+  .sound-btn{bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}
+  .chat-pop{bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}
+}
