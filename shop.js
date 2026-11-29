@@ -6,6 +6,7 @@ const C='https://res.cloudinary.com/dtfq3xq3t/image/upload';
 const I='/images';
 // WebP delivery with fallback (mirrors app.js; safe if app.js loads first)
 if(typeof wsrc!=='function'){window.wsrc=function(p){if(typeof p!=='string')return p;var w=/^\/?images\/.*\.(jpe?g|png)$/i.test(p)?p.replace(/\.(jpe?g|png)$/i,'.webp'):p;return /\/images\/products\/\d+\.webp$/.test(w)?w+'?v=10':w;};}
+if(typeof mss!=='function'){window.mss=function(p,s){if(typeof p!=='string'||!/-m\.webp(\?|$)/.test(p))return '';return ' srcset="'+p.replace(/-m\.webp/,'-m300.webp')+' 300w, '+p.replace(/-m\.webp/,'-m600.webp')+' 600w, '+p+' 1000w" sizes="'+(s||'(max-width:600px) 34vw, 260px')+'"';};}
 if(typeof wimg!=='function'){window.wimg=function(el,src){if(!el)return;el.onerror=function(){this.onerror=null;this.src=src;};el.src=wsrc(src);};}
 
 // ── PRODUCTS ──────────────────────────────────────────────────────────────
@@ -159,8 +160,8 @@ function renderProducts(){
       `<div class="pc-xprop"><span class="pc-xpk">${k}</span><span class="pc-xpv">${v}</span></div>`).join('');
     const hasMulti=p.imgs&&p.imgs.length>1;
     const imgHtml=hasMulti
-      ? `<div class="pc-slides">${p.imgs.map((src,si)=>`<img src="${wsrc(src)}" onerror="this.onerror=null;this.src='${src}'" alt="${p.name}" class="pcs${si===0?' active':''}" loading="${i<4&&si===0?'eager':'lazy'}"${i<2&&si===0?' fetchpriority="high"':''} width="400" height="400">`).join('')}</div><div class="pc-sdots">${p.imgs.map((_,si)=>`<span class="pc-sdot${si===0?' on':''}"></span>`).join('')}</div>`
-      : `<img src="${wsrc(p.img)}" onerror="this.onerror=null;this.src='${p.img}'" alt="${p.name}" loading="${i<4?'eager':'lazy'}"${i<2?' fetchpriority="high"':''} width="400" height="400">`;
+      ? `<div class="pc-slides">${p.imgs.map((src,si)=>`<img src="${wsrc(src)}"${mss(wsrc(src))} onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${src}'" alt="${p.name}" class="pcs${si===0?' active':''}" loading="${i<4&&si===0?'eager':'lazy'}"${i<2&&si===0?' fetchpriority="high"':''} width="400" height="400">`).join('')}</div><div class="pc-sdots">${p.imgs.map((_,si)=>`<span class="pc-sdot${si===0?' on':''}"></span>`).join('')}</div>`
+      : `<img src="${wsrc(p.img)}"${mss(wsrc(p.img))} onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${p.img}'" alt="${p.name}" loading="${i<4?'eager':'lazy'}"${i<2?' fetchpriority="high"':''} width="400" height="400">`;
     return `<div class="pc pc-${p.cat} reveal" style="transition-delay:${(i%4)*.06}s"
       onmouseenter="hxOn(this)"
       onmouseleave="hxOff(this)">
@@ -330,7 +331,7 @@ function openDrawer(id){
   const gallery=document.getElementById('d-gallery');
   if(imgs.length>1){
     gallery.innerHTML=imgs.map((src,i)=>
-      `<img class="d-thumb${i===0?' act':''}" src="${wsrc(src)}" onerror="this.onerror=null;this.src='${src}'" onclick="setDImg(this,'${src}')" alt="${p.name} thumbnail">`
+      `<img class="d-thumb${i===0?' act':''}" src="${wsrc(src)}"${mss(wsrc(src),'80px')} onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${src}'" onclick="setDImg(this,'${src}')" alt="${p.name} thumbnail">`
     ).join('');
     gallery.style.display='flex';
   } else {
@@ -345,7 +346,7 @@ function openDrawer(id){
     const others=products.filter(x=>x.cat===p.cat&&x.id!==id).slice(0,3);
     rel.innerHTML=others.length?`<h3 class="d-rel-h">You May Also Like</h3><div class="d-rel-grid">${others.map(o=>{
       const oi=(o.imgs&&o.imgs[0])||o.img;
-      return `<a class="d-rel-card" href="#" onclick="openDrawer(${o.id});return false"><span class="d-rel-imgw"><img src="${wsrc(oi)}" onerror="this.onerror=null;this.src='${oi}'" alt="${o.name}" loading="lazy"></span><span class="d-rel-name">${o.name}</span><span class="d-rel-price">${window.formatPrice?window.formatPrice(o.price):'$'+o.price}</span></a>`;
+      return `<a class="d-rel-card" href="#" onclick="openDrawer(${o.id});return false"><span class="d-rel-imgw"><img src="${wsrc(oi)}"${mss(wsrc(oi),'160px')} onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${oi}'" alt="${o.name}" loading="lazy"></span><span class="d-rel-name">${o.name}</span><span class="d-rel-price">${window.formatPrice?window.formatPrice(o.price):'$'+o.price}</span></a>`;
     }).join('')}</div>`:'';
   }
   const sb=window.innerWidth-document.documentElement.clientWidth;
