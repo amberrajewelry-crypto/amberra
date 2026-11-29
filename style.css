@@ -2127,3 +2127,17 @@ h1,h2,h3{text-wrap:balance}
 @media(max-width:600px){.sp-cat a{display:inline-flex!important;align-items:center;min-height:44px}}
 .pc-page{padding-top:200px!important}
 @media(max-width:900px){.pc-page{padding-top:104px!important}}
+/* /shop: до загрузки данных показываем столько же статичных карточек, сколько отрисует скрипт */
+.page-shop #prod-grid>a.pc:nth-of-type(n+25){display:none}
+/* cookie-плашка: высота резервируется с первого кадра (класс ck-pre из <head>), без прыжка первого экрана */
+html.ck-pre{--ck-h:73px}
+@media(max-width:767px){html.ck-pre{--ck-h:106px}}
+@media(max-width:413px){html.ck-pre{--ck-h:121px}}
+html.ck-pre .chat-btn,html.ck-pre .sound-btn{bottom:calc(var(--ck-h,0px) + 16px)!important}
+html.ck-pre .tryon-fab{bottom:calc(var(--ck-h,0px) + 88px)!important}
+@media(max-width:768px){
+  html.ck-pre #hero{height:calc(100svh - var(--ck-h,0px))}
+  html.ck-pre #hero-3d{min-height:calc(100dvh - var(--ck-h,0px))!important}
+  html.ck-pre .chat-btn{bottom:calc(var(--ck-h,0px) + 16px)!important}
+  html.ck-pre .sound-btn{bottom:calc(var(--ck-h,0px) + 72px)!important}
+}

@@ -1092,6 +1092,7 @@ function ckClose(){
   if(!o)return;
   o.classList.add('hide');
   document.body.classList.remove('ck-open');
+  document.documentElement.classList.remove('ck-pre');
   setTimeout(function(){o.style.display='none'},400);
 }
 function ckAccept(){
