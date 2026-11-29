@@ -2087,3 +2087,37 @@ body.page-shop .quiz-strip{margin-top:20px}
 #cart-panel:not(.open),#wish-panel:not(.open){box-shadow:none!important}
 /* пустая выдача каталога: читаемо, в системе подписей */
 .prod-grid>div[style*="grid-column:1/-1"]{font-family:var(--sans)!important;color:var(--gray)!important;font-size:12px!important;letter-spacing:.18em!important}
+
+/* ═══ DETAILS (29.11) — зоны нажатия, контраст, переполнение ═══ */
+.mob-nav-close,.srv-close,.sg-close{min-width:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center;justify-content:center}
+.ck-btn-accept,.ck-btn-reject,.q-nav .btn-s{min-height:44px!important}
+.amb-langs a{display:inline-flex!important;align-items:center;min-height:44px}
+.pp-info-l li a{display:inline-block;padding:13px 0}
+.art-wrap>a{display:inline-block;padding:14px 0;line-height:1.3}
+.ship-card-price{color:var(--amber-ink,#8A6D0F)!important}
+.lgl-tabs{flex-wrap:wrap!important;justify-content:center}
+@media(max-width:600px){
+  .cat-links-row a{min-height:44px;display:inline-flex!important;align-items:center}
+  .jg-tag{font-size:11px!important}
+}
+/* статьи журнала: абзацы как списки и /our-story (Cormorant 19px), подзаголовки крупнее текста */
+.art-wrap p{font-size:19px!important;line-height:1.75!important}
+.art-wrap h2{font-size:28px!important;line-height:1.25!important;margin-top:1.6em}
+.art-hero-tag{text-wrap:balance}
+@media(max-width:600px){.art-hero-tag{letter-spacing:.12em!important;line-height:1.7}}
+/* страница товара: текст описания тем же шрифтом, что весь сайт; названия похожих как в каталоге */
+.pp-desc,.pp-about p{font-family:var(--serif)!important;font-size:19px!important;line-height:1.65!important;color:var(--charcoal)!important}
+.pp-material{font-family:var(--serif)!important;font-size:18px!important}
+.pp-about-h{margin-top:28px!important}
+.pp-rel-name{font-family:var(--sans)!important;font-size:14px!important;line-height:1.4!important}
+@media(max-width:600px){
+  .art-bread{padding:14px 24px!important;line-height:1.6}
+  .lgl-tabs{display:grid!important;grid-template-columns:1fr 1fr}
+  .lgl-tab{text-align:center;padding:14px 8px!important}
+}
+/* заголовки без одиноких слов на последней строке */
+h1,h2,h3{text-wrap:balance}
+@media(max-width:600px){
+  .gift-nav a{min-height:44px;display:inline-flex!important;align-items:center}
+  .photo-credits li a{display:inline-block;padding:8px 0}
+}
