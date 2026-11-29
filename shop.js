@@ -25,6 +25,62 @@ let activeFilter='all';
 let searchQuery='';
 let activeSort='featured';
 let activeCollection='all';
+let activeColor='all';
+let activeMetal='all';
+let activePrice='all';
+
+// ── FACETS (Bulgari-style filters, 29.11) ─────────────────────────────────
+// Amber colour from name + Stone (same keywords as /amber/<colour> hubs).
+const COLOR_KEYS=[['blue','Blue'],['butter','Butterscotch'],['cherry','Cherry'],['cognac','Cognac'],
+  ['green','Green'],['honey','Honey'],['multi','Multi-color'],['mosaic','Multi-color'],['raw','Raw']];
+const PRICE_BANDS=[['u100','Under $100',0,99.99],['100-200','$100 – $200',100,200],['o200','Over $200',200.01,Infinity]];
+function colorOf(p){
+  const h=(p.name+' '+((p.props&&p.props.Stone)||'')+' '+(p.material||'')).toLowerCase();
+  const hit=COLOR_KEYS.find(([k])=>h.includes(k));
+  return hit?hit[1]:'';
+}
+function metalOf(p){
+  const m=((p.props&&p.props.Metal)||p.material||'').toLowerCase();
+  return m.includes('rose')?'Rose Gold':(m.includes('gold')?'Gold-Plated':'Sterling Silver');
+}
+function priceBandOf(p){
+  const v=Number(p.price)||0;
+  const b=PRICE_BANDS.find(([,,lo,hi])=>v>=lo&&v<=hi);
+  return b?b[0]:'';
+}
+function fillSelect(id,allLabel,entries,cur){
+  const sel=document.getElementById(id);
+  if(!sel)return;
+  sel.innerHTML=`<option value="all">${allLabel}</option>`+entries.map(([v,l,n])=>`<option value="${v}">${l} (${n})</option>`).join('');
+  sel.value=entries.some(([v])=>v===cur)?cur:'all';
+}
+function populateFacets(){
+  const cc={},mc={},pc={};
+  products.forEach(p=>{
+    const c=colorOf(p);if(c)cc[c]=(cc[c]||0)+1;
+    const m=metalOf(p);mc[m]=(mc[m]||0)+1;
+    const b=priceBandOf(p);if(b)pc[b]=(pc[b]||0)+1;
+  });
+  fillSelect('cat-color','All Colors',Object.keys(cc).sort((a,b)=>cc[b]-cc[a]).map(k=>[k,k,cc[k]]),activeColor);
+  fillSelect('cat-metal','All Metals',['Sterling Silver','Gold-Plated','Rose Gold'].filter(k=>mc[k]).map(k=>[k,k,mc[k]]),activeMetal);
+  fillSelect('cat-price','All Prices',PRICE_BANDS.filter(([k])=>pc[k]).map(([k,l])=>[k,l,pc[k]]),activePrice);
+}
+function applyFacets(list){
+  if(activeColor!=='all')list=list.filter(p=>colorOf(p)===activeColor);
+  if(activeMetal!=='all')list=list.filter(p=>metalOf(p)===activeMetal);
+  if(activePrice!=='all')list=list.filter(p=>priceBandOf(p)===activePrice);
+  const clr=document.getElementById('cat-clear');
+  if(clr)clr.hidden=activeColor==='all'&&activeMetal==='all'&&activePrice==='all'&&activeCollection==='all';
+  return list;
+}
+function setColorF(v){activeColor=v;renderProducts();}
+function setMetalF(v){activeMetal=v;renderProducts();}
+function setPriceF(v){activePrice=v;renderProducts();}
+function clearFilters(){
+  activeColor=activeMetal=activePrice=activeCollection='all';
+  ['cat-color','cat-metal','cat-price','cat-collection'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='all';});
+  renderProducts();
+}
 // Curated collection pages (/collections/*) inject window.COLLECTION_IDS — an
 // ordered id list. When present, the grid renders exactly that set (see renderProducts).
 const collectionIds=Array.isArray(window.COLLECTION_IDS)?window.COLLECTION_IDS:null;
@@ -73,6 +129,7 @@ function renderProducts(){
   if(activeCollection!=='all'){
     list=list.filter(p=>(p.props&&p.props.Collection)===activeCollection);
   }
+  list=applyFacets(list);
   list=sortList(list,activeSort);
   const cnt=document.getElementById('cat-count');
   if(cnt)cnt.textContent=list.length+(list.length===1?' piece':' pieces');
@@ -375,6 +432,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     }
     renderProducts();
     populateCollections();
+    populateFacets();
     // Trigger reveal after load
     setTimeout(()=>{
       document.querySelectorAll('.reveal').forEach(el=>{

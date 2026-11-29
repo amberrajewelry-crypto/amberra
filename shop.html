@@ -174,7 +174,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+SC:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+SC:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/style.css?v=20261129c">
+<link rel="stylesheet" href="/style.css?v=20261129d">
 </head>
 <body class="page-light">
 <!-- Google Tag Manager (noscript) -->
@@ -196,7 +196,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="mob-nav-link" href="/rings" data-i18n="nav_rings">Rings</a>
     <a class="mob-nav-link" href="/earrings" data-i18n="nav_earrings">Earrings</a>
     <a class="mob-nav-link" href="/pendants" data-i18n="nav_pendants">Pendants</a>
-    <a class="mob-nav-link" href="/bracelets" data-i18n="nav_bracelets">Bracelets</a>
+    <a class="mob-nav-link" href="/bracelets" data-i18n="nav_bracelets">Bracelets</a><a class="mob-nav-link" href="/gifts">Gifts</a>
     <a class="mob-nav-link" href="/our-story" data-i18n="nav_about">Our Story</a>
     <a class="mob-nav-link amber" href="/wholesale" data-i18n="nav_wholesale">Wholesale</a>
     <a class="mob-nav-link" href="/journal" data-i18n="nav_journal">Journal</a>
@@ -288,6 +288,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="cat-toolbar">
     <span class="cat-count" id="cat-count"></span>
     <label class="cat-sort">
+      <span class="cat-sort-lbl">Amber</span>
+      <select id="cat-color" onchange="setColorF(this.value)"><option value="all">All Colors</option></select>
+    </label>
+    <label class="cat-sort">
+      <span class="cat-sort-lbl">Metal</span>
+      <select id="cat-metal" onchange="setMetalF(this.value)"><option value="all">All Metals</option></select>
+    </label>
+    <label class="cat-sort">
+      <span class="cat-sort-lbl">Price</span>
+      <select id="cat-price" onchange="setPriceF(this.value)"><option value="all">All Prices</option></select>
+    </label>
+    <label class="cat-sort">
       <span class="cat-sort-lbl">Collection</span>
       <select id="cat-collection" onchange="setCollection(this.value)">
         <option value="all">All Collections</option>
@@ -302,6 +314,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <option value="newest">New Arrivals</option>
       </select>
     </label>
+    <button type="button" class="cat-clear" id="cat-clear" onclick="clearFilters()" hidden>Clear filters</button>
   </div>
 
   <div class="prod-grid" id="prod-grid">
@@ -1893,7 +1906,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="/currency.js?v=20261128i"></script>
 <script src="/lang.js?v=20261128i"></script>
 <script src="/app.js?v=20261129c"></script>
-<script src="/shop.js?v=20261128i"></script>
+<script src="/shop.js?v=20261129d"></script>
 
 </body>
 </html>

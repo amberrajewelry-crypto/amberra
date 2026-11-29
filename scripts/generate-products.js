@@ -11,6 +11,7 @@ const BASE_ID  = 'apprPtQw98iLfe0rF';
 const TABLE_ID = 'tblg9KjmXRv9u0dzv';
 const PAT      = process.env.AIRTABLE_PAT;
 const SITE     = 'https://www.amberrajewelry.com';
+const WA_URL   = 'https://wa.me/6287853867120';
 const TODAY    = new Date().toISOString().slice(0, 10);
 const LANGS    = ['en','ru','zh','ar','id','fr','de','es','pt','ja','ko','it','tr','hi','ka'];
 
@@ -292,9 +293,22 @@ function productHTML(p, slug) {
     ? `<div class="pbadge ${esc(badge)}">${badge === 'bestseller' ? 'Best Seller' : badge === 'limited' ? 'Limited Edition' : 'New'}</div>`
     : '';
 
-  const propsHTML = Object.entries(props || {}).map(([k, v]) =>
+  // Bulgari-style passport rows first: our own catalogue ref + where it is designed.
+  const refNo = sku;
+  const passport = [...(refNo ? [['Ref.', refNo]] : []), ['Designed in', 'Bali']];
+  const propsHTML = [...passport, ...Object.entries(props || {})].map(([k, v]) =>
     `<div class="pp-prop"><span class="pp-pk">${esc(k)}</span><span class="pp-pv">${esc(v)}</span></div>`
   ).join('');
+
+  // Secondary actions under Add to Cart: gift, consultation (WhatsApp, prefilled), share.
+  const waText = (msg) => `${WA_URL}?text=${encodeURIComponent(msg)}`;
+  const giftMsg = `Hello AMBERRA, I would like to send the ${dispName} as a gift, with a gift box and a handwritten note: ${canonical}`;
+  const consultMsg = `Hello AMBERRA, I would like a consultation about the ${dispName}: ${canonical}`;
+  const actsHTML = `<div class="pp-acts">
+      <a class="pp-act" href="${esc(waText(giftMsg))}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg><span>Send as a Gift</span></a>
+      <a class="pp-act" href="${esc(waText(consultMsg))}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/></svg><span>Book a Consultation</span></a>
+      <button class="pp-act" type="button" onclick="ppShare(this)" data-url="${esc(canonical)}" data-title="${esc(dispName)} — AMBERRA"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span>Share</span></button>
+    </div>`;
 
   // Buy CTA → real add-to-cart into amb_cart (same store app.js drawer uses),
   // then hand off to /shop which opens the drawer with ?added=1.
@@ -354,7 +368,7 @@ ${breadcrumbSchema}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+SC:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261129c">
+<link rel="stylesheet" href="/style.css?v=20261129d">
 <style>
 .pp-nav{position:sticky;top:0;background:var(--white);border-bottom:1px solid var(--mist);z-index:100}
 .pp-nav-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 32px 12px;gap:20px}
@@ -441,6 +455,12 @@ ${breadcrumbSchema}
 .pp-trust-t{font:500 12.5px/1.3 var(--sans);letter-spacing:.03em;color:var(--black)}
 .pp-trust-s{font:400 12.5px/1.4 var(--sans);color:var(--black)}
 .pp-trust-item:hover .pp-trust-t{color:var(--amber-ink)}
+.pp-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.pp-act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;padding:10px 6px;border:1px solid var(--mist);background:transparent;color:var(--black);font:500 11px/1.25 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-align:center;text-decoration:none;cursor:pointer;transition:border-color .3s,color .3s}
+.pp-act:hover{border-color:var(--amber-ink);color:var(--amber-ink)}
+.pp-act svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.pp-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--black);color:#fff;font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:12px 18px;z-index:2000;opacity:0;transition:opacity .3s;pointer-events:none}
+.pp-toast.on{opacity:1}
 @media(max-width:760px){.pp-wrap{grid-template-columns:1fr;gap:16px;padding:12px 20px 60px}.pp-cat{display:none}.pp-info{position:static}.pp-img-wrap{max-height:none;aspect-ratio:1/1}.pp-name{font-size:28px}.pp-related-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:768px){.pp-nav-menu a,.pp-nav-r a,.pp-breadcrumb a,.pp-footer a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
@@ -467,6 +487,7 @@ ${SHARED.navHTML(p.cat)}
     <div class="pp-price" data-usd="${price}">$${price}</div>
     <p class="pp-material">${esc(material)}</p>
     <div class="pp-buy">${buyBtn}</div>
+    ${actsHTML}
     <hr class="pp-divider">
     <p class="pp-desc">${esc(desc)}</p>
     ${aboutBlock(p)}
@@ -505,6 +526,14 @@ ${SHARED.sharedModals()}
 <script defer src="/app.js?v=20261129c"></script>
 <script>
 document.querySelectorAll('.pp-thumb').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('pp-main');if(!m)return;m.src=b.dataset.src;document.querySelectorAll('.pp-thumb.on').forEach(function(x){x.classList.remove('on')});b.classList.add('on')})});
+</script>
+<script>
+function ppShare(btn){
+  var url=btn.dataset.url||location.href, title=btn.dataset.title||document.title;
+  if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});return;}
+  var done=function(){var t=document.createElement('div');t.className='pp-toast';t.textContent='Link copied';document.body.appendChild(t);requestAnimationFrame(function(){t.classList.add('on')});setTimeout(function(){t.remove()},2200)};
+  if(navigator.clipboard){navigator.clipboard.writeText(url).then(done,function(){prompt('Copy link',url)});}else{prompt('Copy link',url);}
+}
 </script>
 <script>
 // Add to cart from a product landing page into the same amb_cart store the
@@ -732,6 +761,7 @@ async function main() {
   }
 
   assignSlugs(products);
+
 
   // Mark products whose name is shared by another SKU — their pages get a
   // stone-qualified title/H1 so they don't cannibalise each other.
