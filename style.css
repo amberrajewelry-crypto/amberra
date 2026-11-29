@@ -1467,6 +1467,11 @@ body.page-light #catalog{background:#fff}
   background:transparent;
   cursor:grab;
 }
+/* still frame of the same 3D scene: instant LCP, shown until the live drop is ready (or for good on no-GPU devices) */
+.hero-drop-3d{position:relative}
+.hero-drop-still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 10px 24px rgba(0,0,0,.42));pointer-events:none}
+.hero-drop-3d canvas{position:relative;z-index:1}
 .hero-drop-3d canvas{display:block;width:100%!important;height:100%!important;
   /* no outer halo — the glow lives inside the drop (core light); keep only a soft grounding shadow */
   filter:drop-shadow(0 10px 24px rgba(0,0,0,.42))}

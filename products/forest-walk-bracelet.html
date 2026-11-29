@@ -297,7 +297,7 @@
 <main class="pp-wrap">
   <div class="pp-gallery">
   <div class="pp-img-wrap">
-    <img id="pp-main" src="/images/products/35-m.webp" alt="Forest Walk Bracelet — AMBERRA handcrafted amber jewelry" loading="eager" width="800" height="800">
+    <img id="pp-main" src="/images/products/35-m.webp" srcset="/images/products/35-m300.webp 300w, /images/products/35-m600.webp 600w, /images/products/35-m.webp 1000w" sizes="(max-width:900px) 92vw, 720px" fetchpriority="high" alt="Forest Walk Bracelet — AMBERRA handcrafted amber jewelry" loading="eager" width="800" height="800">
   </div>
   
   </div>
@@ -358,19 +358,19 @@
   <h2 class="pp-related-head">You May Also Like</h2>
   <div class="pp-related-grid">
     <a class="pp-rel-card" href="/products/amber-cuff">
-      <div class="pp-rel-img"><img src="/images/products/6-m.webp" alt="Amber Cuff — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
+      <div class="pp-rel-img"><img src="/images/products/6-m.webp" srcset="/images/products/6-m300.webp 300w, /images/products/6-m600.webp 600w, /images/products/6-m.webp 1000w" sizes="(max-width:600px) 34vw, 260px" alt="Amber Cuff — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
       <div class="pp-rel-name">Amber Cuff</div>
       <div class="pp-rel-price" data-usd="215">$215</div>
     </a><a class="pp-rel-card" href="/products/amber-fringe-bracelet">
-      <div class="pp-rel-img"><img src="/images/products/8-m.webp" alt="Amber Fringe Bracelet — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
+      <div class="pp-rel-img"><img src="/images/products/8-m.webp" srcset="/images/products/8-m300.webp 300w, /images/products/8-m600.webp 600w, /images/products/8-m.webp 1000w" sizes="(max-width:600px) 34vw, 260px" alt="Amber Fringe Bracelet — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
       <div class="pp-rel-name">Amber Fringe Bracelet</div>
       <div class="pp-rel-price" data-usd="192">$192</div>
     </a><a class="pp-rel-card" href="/products/amber-path">
-      <div class="pp-rel-img"><img src="/images/products/49479917-m.webp" alt="Amber Path — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
+      <div class="pp-rel-img"><img src="/images/products/49479917-m.webp" srcset="/images/products/49479917-m300.webp 300w, /images/products/49479917-m600.webp 600w, /images/products/49479917-m.webp 1000w" sizes="(max-width:600px) 34vw, 260px" alt="Amber Path — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
       <div class="pp-rel-name">Amber Path</div>
       <div class="pp-rel-price" data-usd="139">$139</div>
     </a><a class="pp-rel-card" href="/products/amber-strand-bracelet">
-      <div class="pp-rel-img"><img src="/images/products/11-m.webp" alt="Amber Strand Bracelet — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
+      <div class="pp-rel-img"><img src="/images/products/11-m.webp" srcset="/images/products/11-m300.webp 300w, /images/products/11-m600.webp 600w, /images/products/11-m.webp 1000w" sizes="(max-width:600px) 34vw, 260px" alt="Amber Strand Bracelet — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
       <div class="pp-rel-name">Amber Strand Bracelet</div>
       <div class="pp-rel-price" data-usd="185">$185</div>
     </a>
@@ -877,7 +877,7 @@
 <script defer src="/currency.js?v=20261129x"></script>
 <script defer src="/app.js?v=20261129x"></script>
 <script>
-document.querySelectorAll('.pp-thumb').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('pp-main');if(!m)return;m.src=b.dataset.src;document.querySelectorAll('.pp-thumb.on').forEach(function(x){x.classList.remove('on')});b.classList.add('on')})});
+document.querySelectorAll('.pp-thumb').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('pp-main');if(!m)return;m.removeAttribute('srcset');m.src=b.dataset.src;document.querySelectorAll('.pp-thumb.on').forEach(function(x){x.classList.remove('on')});b.classList.add('on')})});
 </script>
 <script>
 function ppShare(btn){

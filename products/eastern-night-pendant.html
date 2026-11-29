@@ -307,7 +307,7 @@
 <main class="pp-wrap">
   <div class="pp-gallery">
   <div class="pp-img-wrap">
-    <img id="pp-main" src="/images/products/48454661-m.webp" alt="Eastern Night Pendant — AMBERRA handcrafted amber jewelry" loading="eager" width="800" height="800">
+    <img id="pp-main" src="/images/products/48454661-m.webp" srcset="/images/products/48454661-m300.webp 300w, /images/products/48454661-m600.webp 600w, /images/products/48454661-m.webp 1000w" sizes="(max-width:900px) 92vw, 720px" fetchpriority="high" alt="Eastern Night Pendant — AMBERRA handcrafted amber jewelry" loading="eager" width="800" height="800">
   </div>
   
   </div>
@@ -368,19 +368,19 @@
   <h2 class="pp-related-head">You May Also Like</h2>
   <div class="pp-related-grid">
     <a class="pp-rel-card" href="/products/earth-of-stars">
-      <div class="pp-rel-img"><img src="/images/products/48454667-m.webp" alt="Earth of Stars — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
+      <div class="pp-rel-img"><img src="/images/products/48454667-m.webp" srcset="/images/products/48454667-m300.webp 300w, /images/products/48454667-m600.webp 600w, /images/products/48454667-m.webp 1000w" sizes="(max-width:600px) 34vw, 260px" alt="Earth of Stars — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
       <div class="pp-rel-name">Earth of Stars</div>
       <div class="pp-rel-price" data-usd="329">$329</div>
     </a><a class="pp-rel-card" href="/products/eternal-circle-pendant">
-      <div class="pp-rel-img"><img src="/images/products/48061029-m.webp" alt="Eternal Circle Pendant — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
+      <div class="pp-rel-img"><img src="/images/products/48061029-m.webp" srcset="/images/products/48061029-m300.webp 300w, /images/products/48061029-m600.webp 600w, /images/products/48061029-m.webp 1000w" sizes="(max-width:600px) 34vw, 260px" alt="Eternal Circle Pendant — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
       <div class="pp-rel-name">Eternal Circle Pendant</div>
       <div class="pp-rel-price" data-usd="329">$329</div>
     </a><a class="pp-rel-card" href="/products/fruit-of-the-sun">
-      <div class="pp-rel-img"><img src="/images/products/48454663-m.webp" alt="Fruit of the Sun — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
+      <div class="pp-rel-img"><img src="/images/products/48454663-m.webp" srcset="/images/products/48454663-m300.webp 300w, /images/products/48454663-m600.webp 600w, /images/products/48454663-m.webp 1000w" sizes="(max-width:600px) 34vw, 260px" alt="Fruit of the Sun — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
       <div class="pp-rel-name">Fruit of the Sun</div>
       <div class="pp-rel-price" data-usd="149">$149</div>
     </a><a class="pp-rel-card" href="/products/mosaic-flame">
-      <div class="pp-rel-img"><img src="/images/products/49479833-m.webp" alt="Mosaic Flame — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
+      <div class="pp-rel-img"><img src="/images/products/49479833-m.webp" srcset="/images/products/49479833-m300.webp 300w, /images/products/49479833-m600.webp 600w, /images/products/49479833-m.webp 1000w" sizes="(max-width:600px) 34vw, 260px" alt="Mosaic Flame — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
       <div class="pp-rel-name">Mosaic Flame</div>
       <div class="pp-rel-price" data-usd="49">$49</div>
     </a>
@@ -887,7 +887,7 @@
 <script defer src="/currency.js?v=20261129x"></script>
 <script defer src="/app.js?v=20261129x"></script>
 <script>
-document.querySelectorAll('.pp-thumb').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('pp-main');if(!m)return;m.src=b.dataset.src;document.querySelectorAll('.pp-thumb.on').forEach(function(x){x.classList.remove('on')});b.classList.add('on')})});
+document.querySelectorAll('.pp-thumb').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('pp-main');if(!m)return;m.removeAttribute('srcset');m.src=b.dataset.src;document.querySelectorAll('.pp-thumb.on').forEach(function(x){x.classList.remove('on')});b.classList.add('on')})});
 </script>
 <script>
 function ppShare(btn){
