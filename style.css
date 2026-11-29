@@ -2075,3 +2075,15 @@ body.page-shop .quiz-strip{margin-top:20px}
   .sound-btn{bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}
   .chat-pop{bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}
 }
+
+/* ═══ TYPE SYSTEM (29.11) — заглавные подписи только рубленым шрифтом, одна разрядка;
+   засечки заглавными — только логотип; акцентный курсив в заголовках без золота ═══ */
+.nav-util-link,.nav-util-link span,.s-lbl,.fc-t{font-family:var(--sans)!important;font-size:12px!important;letter-spacing:.18em!important;font-weight:500!important}
+.pcat,.ab-pillar-lbl,.cart-total-lbl,.acc-tab,.fg label,.q-head,.q-step,.sound-label,.chat-label,.chat-hi,.hd-hint,.pc-xcat,.pc-xpk,.store-card-type,.store-card-dir{font-family:var(--sans)!important;font-size:11px!important;letter-spacing:.16em!important;font-weight:500!important}
+.srv-head-title,.sg-head-title,.crypto-disc-title{text-transform:none!important;letter-spacing:.01em!important}
+.ab-title em,.jg-title em,.js-title em,.hm-title em{color:inherit!important;-webkit-text-fill-color:currentColor;background:none}
+.nav-search-inp,.nav-search-inp::placeholder{font-family:var(--sans)!important;font-size:12px!important;letter-spacing:.18em!important;font-weight:500!important}
+/* закрытые панели корзины/избранного не отбрасывают тень на край страницы */
+#cart-panel:not(.open),#wish-panel:not(.open){box-shadow:none!important}
+/* пустая выдача каталога: читаемо, в системе подписей */
+.prod-grid>div[style*="grid-column:1/-1"]{font-family:var(--sans)!important;color:var(--gray)!important;font-size:12px!important;letter-spacing:.18em!important}
