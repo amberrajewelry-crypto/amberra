@@ -369,7 +369,7 @@ ${breadcrumbSchema}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+SC:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <script>try{localStorage.getItem('ck_choice')||document.documentElement.classList.add('ck-pre')}catch(e){}</script>
-<link rel="stylesheet" href="/style.css?v=20261129x">
+<link rel="stylesheet" href="/style.css?v=20261129y">
 <style>
 .pp-nav{position:sticky;top:0;background:var(--white);border-bottom:1px solid var(--mist);z-index:100}
 .pp-nav-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 32px 12px;gap:20px}
