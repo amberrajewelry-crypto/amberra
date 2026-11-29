@@ -694,7 +694,9 @@ async function loadProducts() {
 // Googlebot sees a real product list with /products/<slug> links; shop.js
 // re-renders #prod-grid for users on load. Injected idempotently via markers.
 
-function staticShopCard(p) {
+// First cards of the static grid are above the fold on every viewport: no lazy-load, first is LCP.
+const STATIC_EAGER_CARDS = 4;
+function staticShopCard(p, i) {
   const name = displayName(p);
   const badge = p.badge
     ? `<div class="pbadge ${esc(p.badge)}">${p.badge === 'bestseller' ? 'Best Seller' : p.badge === 'limited' ? 'Limited' : 'New'}</div>`
@@ -704,7 +706,9 @@ function staticShopCard(p) {
         <div class="pc-img" style="position:relative">${badge}${(() => {
           const absO = absImg(p.img), w = webpSibling(absO);
           const orig = relImg(absO), webp = w && relImg(w);
-          const a = `alt="${esc(name)} — AMBERRA amber jewelry" loading="lazy" width="400" height="400"`;
+          const load = Number.isInteger(i) && i < STATIC_EAGER_CARDS
+            ? `loading="eager"${i === 0 ? ' fetchpriority="high"' : ''}` : 'loading="lazy"';
+          const a = `alt="${esc(name)} — AMBERRA amber jewelry" ${load} width="400" height="400"`;
           return webp
             ? `<img src="${esc(webp)}" onerror="this.onerror=null;this.src='${esc(orig)}'" ${a}>`
             : `<img src="${esc(orig)}"${srcset(orig)} ${a}>`;
@@ -738,7 +742,7 @@ function injectBestsellers(relFile, products) {
   const list = CURATED.map(([c, n]) => pick(c, n)).filter(Boolean);
   const have = new Set(list);
   for (const x of withSlug) { if (list.length >= 6) break; if (!have.has(x)) list.push(x); } // fallback pad
-  const cards = list.map(staticShopCard).join('\n      ');
+  const cards = list.map(p => staticShopCard(p)).join('\n      '); // below the fold: all lazy
   const out = html.slice(0, startClose) + '\n      ' + cards + '\n    ' + html.slice(ei);
   fs.writeFileSync(p, out, 'utf8');
   console.log(`✓  ${relFile} bestsellers injected (${list.length} cards)`);
