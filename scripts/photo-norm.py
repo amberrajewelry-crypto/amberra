@@ -14,6 +14,7 @@ CANVAS, FILL = 1000, 0.80                    # longest side of the piece = 80% o
 REF_COV, GAMMA, K_MIN = 0.12, 0.2, 0.72      # dense pieces shrink: k=(0.12/coverage)^0.2, floor 0.72
 MODEL = os.path.expanduser('~/.u2net/isnet-general-use.onnx')
 LIST = 'data/img-norm.json'
+VARIANT_WIDTHS = (300, 600)                  # -m300.webp / -m600.webp for srcset
 _sess = None
 
 
@@ -52,7 +53,11 @@ def main(paths: list[str]) -> None:
     done = set(json.load(open(LIST)))
     for src in paths:
         base = os.path.splitext(src)[0]
-        normalize(src).save(base + '-m.webp', 'WEBP', quality=86, method=4)
+        img = normalize(src)
+        img.save(base + '-m.webp', 'WEBP', quality=86, method=4)
+        # responsive copies for card grids (srcset 300w/600w/1000w)
+        for w in VARIANT_WIDTHS:
+            img.resize((w, w), Image.LANCZOS).save(f'{base}-m{w}.webp', 'WEBP', quality=82, method=6)
         done.add(base + '.webp')
         print('ok', base + '-m.webp')
     json.dump(sorted(done), open(LIST, 'w'), indent=0)

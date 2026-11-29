@@ -24,10 +24,12 @@ function softwareGL() {
 const STILL_SRC = '/images/hero-drop-still-1129.webp'; // real render of this scene
 
 function showStill() {
-  const img = new Image();
-  img.src = STILL_SRC; img.alt = ''; img.decoding = 'async';
-  img.style.cssText = 'display:block;width:100%;height:100%;object-fit:contain';
-  mount.appendChild(img);
+  // index.html ships the still in markup (discoverable LCP); create it only if missing
+  if (!mount.querySelector('.hero-drop-still')) {
+    const img = new Image();
+    img.className = 'hero-drop-still'; img.src = STILL_SRC; img.alt = ''; img.decoding = 'async';
+    mount.appendChild(img);
+  }
   requestAnimationFrame(() => { window.__ambDropReady = true; dispatchEvent(new Event('amberra:drop-ready')); });
 }
 
@@ -157,6 +159,8 @@ function init() {
     ready = false;
     renderer.compileAsync(scene, camera).catch(() => {}).finally(() => {
       ready = true; modelShown = true;
+      // live drop takes over from the still frame once its first real frame is drawn
+      requestAnimationFrame(() => requestAnimationFrame(() => mount.querySelector('.hero-drop-still')?.remove()));
       // lets the homepage intro hand over to the live drop
       requestAnimationFrame(() => { window.__ambDropReady = true; dispatchEvent(new Event('amberra:drop-ready')); });
     });

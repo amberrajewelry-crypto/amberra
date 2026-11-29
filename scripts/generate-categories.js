@@ -6,6 +6,8 @@
 const fs = require('fs');
 const path = require('path');
 const nimg = require('./img-norm');
+const { srcset } = nimg;
+const EAGER_CARDS = 4; // first row(s) above the fold: no lazy-load, LCP candidate
 const absImg = (i) => nimg(absImg0(i));
 
 const BASE_ID = 'apprPtQw98iLfe0rF';
@@ -641,13 +643,13 @@ function linksBlock(title, links) {
  return `<nav class="cat-links" aria-label="${esc(title)}"><span class="cat-links-t">${esc(title)}</span><div class="cat-links-row">${a}</div></nav>`;
 }
 
-function cardHTML(p) {
+function cardHTML(p, i) {
  const badgeHTML = p.badge
  ? `<span class="pbadge ${esc(p.badge)}">${p.badge === 'bestseller' ? 'Bestseller' : p.badge === 'limited' ? 'Limited' : 'New'}</span>`
  : '';
  const img = absImg(p.img) || '';
  const imgTag = img
- ? `<img src="${esc(img)}" alt="${esc(p.name)} — AMBERRA ${esc(p.cat)}" loading="lazy" width="400" height="400">`
+ ? `<img src="${esc(img)}"${srcset(img)} alt="${esc(p.name)} — AMBERRA ${esc(p.cat)}" ${Number.isInteger(i) && i < EAGER_CARDS ? `loading="eager"${i === 0 ? ' fetchpriority="high"' : ''}` : 'loading="lazy"'} width="400" height="400">`
  : `<div style="width:100%;height:100%;background:var(--mist)"></div>`;
  return `
  <div class="pc pc-${esc(p.cat)}"${p.slug ? ` onclick="location.href='/products/${esc(p.slug)}'"` : ` onclick="openDrawer(${p.id})"`}>

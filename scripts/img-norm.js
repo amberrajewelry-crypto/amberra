@@ -10,3 +10,18 @@ module.exports = function nimg(u) {
   if (!m || !NORM.has(m[2] + '.webp')) return u;
   return (m[1] && m[1] !== '' ? m[1] : '/') + m[2] + '-m.webp';
 };
+
+// Responsive copies written by scripts/photo-norm.py: <name>-m300.webp, <name>-m600.webp.
+// Card grids render 110–260 CSS px; the product hero up to 720 px.
+const VARIANT_WIDTHS = [300, 600];
+const FULL_WIDTH = 1000;
+const CARD_SIZES = '(max-width:600px) 34vw, 260px';
+// ' srcset="…" sizes="…"' for a normalized -m.webp URL, '' for anything else.
+module.exports.srcset = function srcset(u, sizes = CARD_SIZES) {
+  const s = String(u || '');
+  if (!/-m\.webp(?:$|\?)/.test(s)) return '';
+  const set = VARIANT_WIDTHS.map(w => `${s.replace(/-m\.webp/, `-m${w}.webp`)} ${w}w`)
+    .concat(`${s} ${FULL_WIDTH}w`).join(', ');
+  return ` srcset="${set}" sizes="${sizes}"`;
+};
+module.exports.CARD_SIZES = CARD_SIZES;

@@ -5,6 +5,8 @@ const fs   = require('fs');
 const SHARED = require('./generate-categories.js'); // one header/footer for the whole site
 const path = require('path');
 const nimg = require('./img-norm');
+const { srcset } = nimg;
+const HERO_SIZES = '(max-width:900px) 92vw, 720px';
 const absImg = (i) => nimg(absImg0(i));
 
 const BASE_ID  = 'apprPtQw98iLfe0rF';
@@ -329,7 +331,7 @@ function productHTML(p, slug) {
   <h2 class="pp-related-head">You May Also Like</h2>
   <div class="pp-related-grid">
     ${related.map(r => `<a class="pp-rel-card" href="/products/${esc(r.slug)}">
-      <div class="pp-rel-img"><img src="${esc(relImg(absImg(r.img)))}" alt="${esc(displayName(r))} — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
+      <div class="pp-rel-img"><img src="${esc(relImg(absImg(r.img)))}"${srcset(relImg(absImg(r.img)))} alt="${esc(displayName(r))} — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
       <div class="pp-rel-name">${esc(displayName(r))}</div>
       <div class="pp-rel-price" data-usd="${r.price}">$${r.price}</div>
     </a>`).join('')}
@@ -475,9 +477,9 @@ ${SHARED.navHTML(p.cat)}
 <main class="pp-wrap">
   <div class="pp-gallery">
   <div class="pp-img-wrap">
-    <img id="pp-main" src="${esc(relImg(imgAbs))}" alt="${esc(dispName)} — AMBERRA handcrafted amber jewelry" loading="eager" width="800" height="800">
+    <img id="pp-main" src="${esc(relImg(imgAbs))}"${srcset(relImg(imgAbs), HERO_SIZES)} fetchpriority="high" alt="${esc(dispName)} — AMBERRA handcrafted amber jewelry" loading="eager" width="800" height="800">
   </div>
-  ${gallery.length > 1 ? `<div class="pp-thumbs" role="list">${gallery.map((g, i) => `<button type="button" class="pp-thumb${i === 0 ? ' on' : ''}" data-src="${esc(g)}" aria-label="${esc(dispName)} — photo ${i + 1} of ${gallery.length}"><img src="${esc(g)}" alt="" loading="lazy" width="120" height="120"></button>`).join('')}</div>` : ''}
+  ${gallery.length > 1 ? `<div class="pp-thumbs" role="list">${gallery.map((g, i) => `<button type="button" class="pp-thumb${i === 0 ? ' on' : ''}" data-src="${esc(g)}" aria-label="${esc(dispName)} — photo ${i + 1} of ${gallery.length}"><img src="${esc(g)}"${srcset(g, '120px')} alt="" loading="lazy" width="120" height="120"></button>`).join('')}</div>` : ''}
   </div>
 
   <div class="pp-info">
@@ -528,7 +530,7 @@ ${SHARED.sharedModals()}
 <script defer src="/currency.js?v=20261129x"></script>
 <script defer src="/app.js?v=20261129x"></script>
 <script>
-document.querySelectorAll('.pp-thumb').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('pp-main');if(!m)return;m.src=b.dataset.src;document.querySelectorAll('.pp-thumb.on').forEach(function(x){x.classList.remove('on')});b.classList.add('on')})});
+document.querySelectorAll('.pp-thumb').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('pp-main');if(!m)return;m.removeAttribute('srcset');m.src=b.dataset.src;document.querySelectorAll('.pp-thumb.on').forEach(function(x){x.classList.remove('on')});b.classList.add('on')})});
 </script>
 <script>
 function ppShare(btn){
@@ -700,7 +702,7 @@ function staticShopCard(p) {
           const a = `alt="${esc(name)} — AMBERRA amber jewelry" loading="lazy" width="400" height="400"`;
           return webp
             ? `<img src="${esc(webp)}" onerror="this.onerror=null;this.src='${esc(orig)}'" ${a}>`
-            : `<img src="${esc(orig)}" ${a}>`;
+            : `<img src="${esc(orig)}"${srcset(orig)} ${a}>`;
         })()}</div>
         <div class="pc-label">
           <span class="pcat">${esc((p.cat || '').toUpperCase())}</span>

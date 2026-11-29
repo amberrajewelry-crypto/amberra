@@ -6,6 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const nimg = require('./img-norm');
+const { srcset } = nimg;
 const absImg = (i) => nimg(absImg0(i));
 const ROOT = process.cwd();
 const SITE = 'https://www.amberrajewelry.com';
@@ -44,7 +45,7 @@ function absImg0(img) { let u = img && img.startsWith('/') ? img : '/' + (img ||
 function card(p) {
   const price = '$' + p.price;
   return `      <a class="coll-card coll-card-${esc(p.cat)}" href="/products/${esc(p.slug)}">
-        <span class="coll-card-img"><img src="${esc(absImg(p.img))}" alt="${esc(p.name)} — AMBERRA amber jewelry" loading="lazy" width="300" height="300"></span>
+        <span class="coll-card-img"><img src="${esc(absImg(p.img))}"${srcset(absImg(p.img))} alt="${esc(p.name)} — AMBERRA amber jewelry" loading="lazy" width="300" height="300"></span>
         <span class="coll-card-cat">${esc(p.cat)}</span>
         <span class="coll-card-name">${esc(p.name)}</span>
         <span class="coll-card-price" data-usd="${p.price}">${price}</span>
