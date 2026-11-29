@@ -2143,3 +2143,11 @@ html.ck-pre .tryon-fab{bottom:calc(var(--ck-h,0px) + 88px)!important}
 }
 /* чат и музыка не перекрывают кнопки корзины, избранного и формы заявки */
 body:has(#cart-panel.open,#wish-panel.open,#req-modal.open,.srv-modal.open,#size-guide.open) :is(.chat-btn,.sound-btn,.tryon-fab){opacity:0!important;pointer-events:none!important;transition:opacity .2s}
+/* единый футер: на телефоне колонки ссылок по две, как было на основных страницах */
+@media(max-width:480px){.ft.ft-5{grid-template-columns:1fr 1fr;gap:32px 20px}.ft.ft-5>div:first-child{grid-column:1/-1}}
+@media(max-width:600px){
+  .ft.ft-5{grid-template-columns:1fr 1fr!important;gap:28px 16px!important}
+  .ft.ft-5>div:first-child,.ft.ft-5>div:nth-child(2),.ft.ft-5>div:nth-child(5){grid-column:1/-1}
+  .ft.ft-5>div:nth-child(2) .fc-l,.ft.ft-5>div:nth-child(5) .fc-l{display:grid!important;grid-template-columns:1fr 1fr;column-gap:16px}
+  .ft.ft-5 .fc-l li{break-inside:avoid}
+}
