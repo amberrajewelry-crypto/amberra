@@ -2138,6 +2138,7 @@ h1,h2,h3{text-wrap:balance}
 html.ck-pre{--ck-h:73px}
 @media(max-width:767px){html.ck-pre{--ck-h:106px}}
 @media(max-width:413px){html.ck-pre{--ck-h:121px}}
+html.ck-pre #cookie-overlay{display:flex!important} /* с первого кадра, не ждёт app.js: иначе плашка = поздний LCP */
 html.ck-pre .chat-btn,html.ck-pre .sound-btn{bottom:calc(var(--ck-h,0px) + 16px)!important}
 html.ck-pre .tryon-fab{bottom:calc(var(--ck-h,0px) + 88px)!important}
 @media(max-width:768px){

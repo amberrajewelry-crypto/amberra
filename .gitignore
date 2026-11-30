@@ -32,3 +32,7 @@ service-account.json
 /i18n/
 __pycache__/
 .i18n-lint-*.json
+
+# vercel CLI on VPS creates Mac-path link dirs with pulled env — never deploy/commit
+/Users/
+.env*

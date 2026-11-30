@@ -8,6 +8,11 @@ const nimg = require('./img-norm');
 const { srcset } = nimg;
 const HERO_SIZES = '(max-width:900px) 92vw, 720px';
 const absImg = (i) => nimg(absImg0(i));
+// Gallery strip: <name>-t160.webp (scripts/thumbs.py) instead of the full photo when it exists
+const thumbOf = (g) => {
+  const t = String(g).replace(/\.(?:webp|jpe?g|png)(\?.*)?$/i, '-t160.webp');
+  return t !== g && t.startsWith('/') && fs.existsSync(path.join(__dirname, '..', t)) ? t : g;
+};
 
 const BASE_ID  = 'apprPtQw98iLfe0rF';
 const TABLE_ID = 'tblg9KjmXRv9u0dzv';
@@ -486,7 +491,7 @@ ${SHARED.navHTML(p.cat)}
   <div class="pp-img-wrap">
     <img id="pp-main" src="${esc(relImg(imgAbs))}"${srcset(relImg(imgAbs), HERO_SIZES)} fetchpriority="high" alt="${esc(dispName)} — AMBERRA handcrafted amber jewelry" loading="eager" width="800" height="800">
   </div>
-  ${gallery.length > 1 ? `<div class="pp-thumbs" role="list">${gallery.map((g, i) => `<button type="button" class="pp-thumb${i === 0 ? ' on' : ''}" data-src="${esc(g)}" aria-label="${esc(dispName)} — photo ${i + 1} of ${gallery.length}"><img src="${esc(g)}"${srcset(g, '120px')} alt="" loading="lazy" width="120" height="120"></button>`).join('')}</div>` : ''}
+  ${gallery.length > 1 ? `<div class="pp-thumbs" role="list">${gallery.map((g, i) => `<button type="button" class="pp-thumb${i === 0 ? ' on' : ''}" data-src="${esc(g)}" aria-label="${esc(dispName)} — photo ${i + 1} of ${gallery.length}"><img src="${esc(thumbOf(g))}"${srcset(g, '120px')} alt="" loading="lazy" width="120" height="120"></button>`).join('')}</div>` : ''}
   </div>
 
   <div class="pp-info">
