@@ -2097,6 +2097,9 @@ body.page-shop .quiz-strip{margin-top:20px}
 .mob-nav-close,.srv-close,.sg-close{min-width:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center;justify-content:center}
 .ck-btn-accept,.ck-btn-reject,.q-nav .btn-s{min-height:44px!important}
 .amb-langs a{display:inline-flex!important;align-items:center;min-height:44px}
+/* языки в футере не раскладываются, пока далеко: «Русский» иначе тянет кириллицу Cormorant (21 КБ) до LCP */
+.amb-langs{content-visibility:auto;contain-intrinsic-size:auto 88px}
+@media(max-width:900px){.amb-langs{contain-intrinsic-size:auto 188px}}
 .pp-info-l li a{display:inline-block;padding:13px 0}
 .art-wrap>a{display:inline-block;padding:14px 0;line-height:1.3}
 .ship-card-price{color:var(--amber-ink,#8A6D0F)!important}
