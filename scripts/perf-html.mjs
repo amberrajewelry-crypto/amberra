@@ -42,7 +42,8 @@ const beasties = new CachedBeasties({
   reduceInlineStyles: false,
   // state classes set by JS (html.ck-pre in <head>, body.ck-open, RTL/lang) never match the static
   // markup but shape the first screen: keep them inline, otherwise the async sheet shifts layout
-  allowRules: [/\b(?:html|body)\.[\w-]/, /\[dir[=\]]/, /\[lang[|~^]?=/, /:lang\(/],
+  // + product cards that shop.js re-renders from the API (.pc, .pc-slides, .pc-wish …)
+  allowRules: [/\b(?:html|body)\.[\w-]/, /\.pc(?![\w])/, /\.pc-[\w-]/, /\.reveal\b/, /\[dir[=\]]/, /\[lang[|~^]?=/, /:lang\(/],
   logLevel: 'error',
 });
 
