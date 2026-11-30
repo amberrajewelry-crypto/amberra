@@ -785,7 +785,7 @@ async function preferredLang(){
   if(nav&&typeof TRANSLATIONS!=='undefined'&&TRANSLATIONS[nav]) return nav;
   try{
     // one shared request per page (currency.js uses the same promise)
-    const g=await (window.__geoP=window.__geoP||fetch('/api/geo').then(r=>r.json()));
+    const g=await (window.__geoP=window.__geoP||fetch('/api/geo', { priority: 'low' }).then(r=>r.json()));
     const byCountry={GE:'ka',RU:'ru',UA:'uk',CN:'zh',TW:'zh',HK:'zh',JP:'ja',KR:'ko',DE:'de',AT:'de',FR:'fr',ES:'es',MX:'es',AR:'es',PT:'pt',BR:'pt',IT:'it',TR:'tr',ID:'id',MY:'ms',TH:'th',VN:'vi',PL:'pl',NL:'nl',IN:'hi',BD:'bn',PH:'tl',MM:'my',SA:'ar',AE:'ar',EG:'ar'};
     const c=((g&&(g.country||g.countryCode||''))+'').toUpperCase();
     return byCountry[c]||null;
