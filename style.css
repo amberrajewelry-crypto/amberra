@@ -29,6 +29,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .nav-util-link{display:flex;align-items:center;gap:6px;color:#FFFFFF;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:opacity .3s,color .4s;white-space:nowrap;background:none;border:none;font-family:var(--serif)}
 #nav-shell.solid .nav-util-link{color:#fff}
 .nav-util-link:hover{opacity:.55}
+.nav-util-link{min-height:24px} /* зона нажатия ≥24px (Lighthouse target-size на десктопе) */
 .nav-util-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.4;flex-shrink:0}
 .nav-search-wrap{display:flex;align-items:center;gap:6px}
 .nav-search-wrap svg{width:19px;height:19px;stroke:#FFFFFF;fill:none;stroke-width:1.4}
