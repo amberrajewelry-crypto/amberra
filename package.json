@@ -6,6 +6,7 @@
     "build": "node scripts/generate-products.js"
   },
   "dependencies": {
+    "beasties": "^0.5.7",
     "linkedom": "^0.18.15"
   }
 }
