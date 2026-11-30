@@ -17,7 +17,18 @@ const SKIP_FILES = new Set(['demo-fluid.html', 'scroll-scrub.html', 'index-raw.h
   'index-mobile.html', 'index-redirect.html']);
 const MARKER = 'data-perf="1"';
 const FONT_CSS = readFileSync(path.join(ROOT, 'fonts/fonts.css'), 'utf8').trim();
-const GF_LINK_RE = /<link\b[^>]*href="https:\/\/fonts\.googleapis\.com\/css2[^"]*"[^>]*>\s*/g;
+// Core Latin files used above the fold on every page: preloaded = fetched with the HTML head at
+// High priority (fonts found via CSS are VeryHigh and count as render-blocking for Lighthouse)
+const PRELOAD_FACES = [["Cormorant Garamond", "normal"], ["Cormorant Garamond", "italic"],
+  ["Montserrat", "normal"]];
+const FONT_PRELOADS = PRELOAD_FACES.map(([fam, style]) => {
+  const face = FONT_CSS.match(/@font-face\{[^}]*\}/g).find((f) => f.includes(`font-family:'${fam}'`)
+    && f.includes(`font-style:${style}`) && /-core\.woff2/.test(f));
+  if (!face) throw new Error(`perf-html: no core face for ${fam} ${style}`);
+  const url = face.match(/url\(([^)]+)\)/)[1];
+  return `<link rel="preload" href="${url}" as="font" type="font/woff2" crossorigin>`;
+}).join('\n');
+const GF_LINK_RE =/<link\b[^>]*href="https:\/\/fonts\.googleapis\.com\/css2[^"]*"[^>]*>\s*/g;
 const GF_NOSCRIPT_RE = /<noscript>\s*<link\b[^>]*fonts\.googleapis\.com[^>]*>\s*<\/noscript>\s*/g;
 const GF_PRECONNECT_RE =
   /<link\b[^>]*rel="(?:preconnect|dns-prefetch)"[^>]*href="https:\/\/fonts\.(?:googleapis|gstatic)\.com"[^>]*>\s*/g;
@@ -68,7 +79,7 @@ function swapFonts(html) {
   return html.replace(GF_LINK_RE, () => {
     if (placed) return '';
     placed = true;
-    return `<style id="ff">${FONT_CSS}</style>\n`;
+    return `${FONT_PRELOADS}\n<style id="ff">${FONT_CSS}</style>\n`;
   });
 }
 

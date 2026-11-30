@@ -84,7 +84,7 @@
     if (!scheduled && dict) { scheduled = true; requestAnimationFrame(flush); }
   });
 
-  fetch(`/i18n/${lang}.json?v=${document.documentElement.dataset.i18nv||1}`, { cache: 'force-cache' })
+  fetch(`/i18n/${lang}.json?v=${document.documentElement.dataset.i18nv||1}`, { cache: 'force-cache', priority: 'low' })
     .then(r => (r.ok ? r.json() : {}))
     .then(d => { dict = d; pending.add(document.body); flush(); })
     .catch(() => {});

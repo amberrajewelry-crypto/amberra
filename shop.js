@@ -14,7 +14,7 @@ let products=[];
 let productsLoaded=false;
 async function loadProducts(){
   try{
-    const r=await fetch('/api/products');
+    const r=await fetch('/api/products',{priority:'low'});
     if(!r.ok)throw new Error('HTTP '+r.status);
     products=await r.json();
   }catch(e){
