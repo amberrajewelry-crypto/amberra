@@ -2181,3 +2181,7 @@ body:has(#cart-panel.open,#wish-panel.open,#req-modal.open,.srv-modal.open,#size
 .page-home .jg-card:hover .jg-img img{filter:none}
 /* Chat header status on the home page: amber-ink is remapped to light gold there (contrast 1.8 on cream) */
 .page-home .chat-hi p{color:#8A6D0F}
+/* Appointment CTAs (home): primary is the booking itself, gold on the dark base; equal 44px height */
+#contact .c-btns>.btn-s,#contact .c-btns>.btn-o{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;text-decoration:none}
+.page-home #contact .c-btns>.btn-s{background:var(--amber);color:#1a140c;transition:background .3s var(--ease-standard)}
+.page-home #contact .c-btns>.btn-s:hover{background:var(--amber3);opacity:1}
