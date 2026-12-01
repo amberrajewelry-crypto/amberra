@@ -794,7 +794,7 @@ function staticShopCard(p, i) {
         <div class="pc-label">
           <span class="pcat">${esc((p.cat || '').toUpperCase())}</span>
           <h3 class="pname">${esc(name)}</h3>
-          <p class="pmaterial">${esc(p.material || '')}</p>
+          <p class="pmaterial" title="${esc(p.material || '')}">${esc(String(p.material || '').split(' · ').slice(0, 2).join(' · '))}</p>
           <div class="pfoot"><span class="pprice" data-usd="${p.price}">$${p.price}</span></div>
         </div>
       </div>

@@ -677,7 +677,7 @@ function cardHTML(p, i) {
  ${imgTag}${img2Tag}
  </div>
  <div class="pc-label" style="opacity:1;max-height:none;overflow:visible">
- <span class="pmaterial">${esc(p.material || '')}</span>
+ <span class="pmaterial" title="${esc(p.material || '')}">${esc(String(p.material || '').split(' · ').slice(0, 2).join(' · '))}</span>
  ${p.slug
  ? `<a class="pname" href="/products/${esc(p.slug)}" onclick="event.stopPropagation()">${esc(p.name)}</a>`
  : `<span class="pname">${esc(p.name)}</span>`}
