@@ -645,6 +645,17 @@ function linksBlock(title, links) {
  return `<nav class="cat-links" aria-label="${esc(title)}"><span class="cat-links-t">${esc(title)}</span><div class="cat-links-row">${a}</div></nav>`;
 }
 
+// Second photo for the hover swap: first extra photo from imgs that exists on disk (same-origin).
+function secondImg(p, mainAbs) {
+ const raw = p.imgs;
+ const list = Array.isArray(raw) ? raw.map(String) : (String(raw || '').match(/['"]([^'"]+)['"]/g) || []).map((x) => x.slice(1, -1));
+ const main = String(mainAbs || '').replace(/^https?:\/\/[^/]+/, '').split('?')[0];
+ for (const u of list) {
+ const rel = String(absImg(u) || '').replace(/^https?:\/\/[^/]+/, '').split('?')[0];
+ if (rel && rel !== main && rel.startsWith('/images/') && fs.existsSync(path.join(__dirname, '..', rel))) return rel;
+ }
+ return '';
+}
 function cardHTML(p, i) {
  const badgeHTML = p.badge
  ? `<span class="pbadge ${esc(p.badge)}">${p.badge === 'bestseller' ? 'Bestseller' : p.badge === 'limited' ? 'Limited' : 'New'}</span>`
@@ -653,6 +664,8 @@ function cardHTML(p, i) {
  const imgTag = img
  ? `<img src="${esc(img)}"${srcset(img)} alt="${esc(p.name)} — AMBERRA ${esc(p.cat)}" ${Number.isInteger(i) && i < EAGER_CARDS ? `loading="eager"${i === 0 ? ' fetchpriority="high"' : ''}` : 'loading="lazy"'} width="400" height="400">`
  : `<div style="width:100%;height:100%;background:var(--mist)"></div>`;
+ const img2 = secondImg(p, img);
+ const img2Tag = img2 ? `<img class="pc-img2" src="${esc(img2)}" alt="" aria-hidden="true" loading="lazy" width="400" height="400">` : '';
  return `
  <div class="pc pc-${esc(p.cat)}"${p.slug ? ` onclick="location.href='/products/${esc(p.slug)}'"` : ` onclick="openDrawer(${p.id})"`}>
  <div class="pc-inner">
@@ -661,7 +674,7 @@ function cardHTML(p, i) {
  <button class="pc-wish" onclick="event.stopPropagation();toggleWish(${p.id},this)" aria-label="Add to wishlist">
  <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
  </button>
- ${imgTag}
+ ${imgTag}${img2Tag}
  </div>
  <div class="pc-label" style="opacity:1;max-height:none;overflow:visible">
  <span class="pmaterial">${esc(p.material || '')}</span>
