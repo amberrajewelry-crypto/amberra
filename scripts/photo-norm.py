@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Product photo -> site style: ISNet cutout, 80% longest side, weight scale, 1000px transparent webp.
 
-Usage: python3 scripts/photo-norm.py images/rings/new.webp [...]
+Usage: python3 scripts/photo-norm.py [--keep-alpha] images/rings/new.webp [...]
+--keep-alpha: source is already cut cleanly; skip ISNet (it eats thin shanks / pale stones of
+  pre-cut photos, 01.12: products 5, 70, 88, 48121833, 48121965).
 Writes <name>-m.webp next to each source and adds it to data/img-norm.json (generators + api pick it up).
 Needs: pip install onnxruntime pillow numpy; model ~/.u2net/isnet-general-use.onnx (rembg's ISNet).
 New filenames are mandatory: /images/* is served immutable for a year.
@@ -28,11 +30,13 @@ def isnet_mask(rgb: Image.Image) -> Image.Image:
     return Image.fromarray((p * 255).astype(np.uint8)).resize(rgb.size, Image.LANCZOS)
 
 
-def normalize(src: str) -> Image.Image:
+def normalize(src: str, keep_alpha: bool = False) -> Image.Image:
     im = Image.open(src).convert('RGBA')
     flat = Image.alpha_composite(Image.new('RGBA', im.size, (255, 255, 255, 255)), im).convert('RGB')
     # intersect with existing alpha: a pre-cut photo only loses leftovers, never gains background
-    a = np.minimum(np.asarray(im.getchannel('A')), np.asarray(isnet_mask(flat)))
+    a = np.asarray(im.getchannel('A'))
+    if not keep_alpha:
+        a = np.minimum(a, np.asarray(isnet_mask(flat)))
     im.putalpha(Image.fromarray(a))
     ys, xs = np.where(a > 60)
     sub = im.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
@@ -49,11 +53,11 @@ def normalize(src: str) -> Image.Image:
     return c
 
 
-def main(paths: list[str]) -> None:
+def main(paths: list[str], keep_alpha: bool = False) -> None:
     done = set(json.load(open(LIST)))
     for src in paths:
         base = os.path.splitext(src)[0]
-        img = normalize(src)
+        img = normalize(src, keep_alpha)
         img.save(base + '-m.webp', 'WEBP', quality=86, method=4)
         # responsive copies for card grids (srcset 300w/600w/1000w)
         for w in VARIANT_WIDTHS:
@@ -66,4 +70,6 @@ def main(paths: list[str]) -> None:
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    main(sys.argv[1:])
+    args = sys.argv[1:]
+    keep = '--keep-alpha' in args
+    main([a for a in args if a != '--keep-alpha'], keep)
