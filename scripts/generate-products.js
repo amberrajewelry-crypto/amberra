@@ -556,7 +556,7 @@ ${SHARED.navHTML(p.cat)}
   <div class="pp-img-wrap">
     <img id="pp-main" src="${esc(relImg(imgAbs))}"${srcset(relImg(imgAbs), HERO_SIZES)} fetchpriority="high" alt="${esc(dispName)} — AMBERRA handcrafted amber jewelry" loading="eager" width="800" height="800">
   </div>
-  ${gallery.length > 1 ? `<div class="pp-thumbs" role="list">${gallery.map((g, i) => `<button type="button" class="pp-thumb${i === 0 ? ' on' : ''}" data-src="${esc(g)}" aria-label="${esc(dispName)} — photo ${i + 1} of ${gallery.length}"><img src="${esc(thumbOf(g))}"${srcset(g, '120px')} alt="" loading="lazy" width="120" height="120"></button>`).join('')}</div>` : ''}
+  ${gallery.length > 1 ? `<div class="pp-thumbs">${gallery.map((g, i) => `<button type="button" class="pp-thumb${i === 0 ? ' on' : ''}" data-src="${esc(g)}" aria-label="${esc(dispName)} — photo ${i + 1} of ${gallery.length}"><img src="${esc(thumbOf(g))}"${srcset(g, '120px')} alt="" loading="lazy" width="120" height="120"></button>`).join('')}</div>` : ''}
   </div>
 
   <div class="pp-info">
