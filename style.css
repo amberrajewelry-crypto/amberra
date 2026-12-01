@@ -2184,5 +2184,13 @@ body:has(#cart-panel.open,#wish-panel.open,#req-modal.open,.srv-modal.open,#size
 .page-home .chat-hi p{color:#8A6D0F}
 /* Appointment CTAs (home): primary is the booking itself, gold on the dark base; equal 44px height */
 #contact .c-btns>.btn-s,#contact .c-btns>.btn-o{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;text-decoration:none}
-.page-home #contact .c-btns>.btn-s{background:var(--amber);color:#1a140c;transition:background .3s var(--ease-standard)}
-.page-home #contact .c-btns>.btn-s:hover{background:var(--amber3);opacity:1}
+.page-home #contact .c-btns>.btn-s,.page-home #wholesale .c-btns>.btn-s{background:var(--amber);color:#1a140c;transition:background .3s var(--ease-standard)}
+.page-home #contact .c-btns>.btn-s:hover,.page-home #wholesale .c-btns>.btn-s:hover{background:var(--amber3);opacity:1}
+
+/* HOME DETAILS (01.12): rules clear of label/CTA; language row on one baseline; FABs step aside at footer */
+#wholesale>.ws-rule:first-child{margin-bottom:56px}
+#wholesale>.ws-rule:last-child{margin-top:56px}
+@media(max-width:900px){#wholesale>.ws-rule:first-child{margin-bottom:36px}#wholesale>.ws-rule:last-child{margin-top:36px}}
+.amb-langs{align-items:center}
+.amb-langs>span{display:inline-flex;align-items:center;min-height:44px}
+body.fab-foot .chat-btn,body.fab-foot .sound-btn{opacity:0;pointer-events:none;transform:translateY(24px)}
