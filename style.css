@@ -2161,3 +2161,8 @@ body:has(#cart-panel.open,#wish-panel.open,#req-modal.open,.srv-modal.open,#size
   .ft.ft-5>div:nth-child(2) .fc-l,.ft.ft-5>div:nth-child(5) .fc-l{display:grid!important;grid-template-columns:1fr 1fr;column-gap:16px}
   .ft.ft-5 .fc-l li{break-inside:avoid}
 }
+
+/* ── HOVER SECOND PHOTO (category cards, 01.12) ── */
+.pc-img{position:relative}
+.pc-img img.pc-img2{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none;opacity:0;transition:opacity .6s var(--ease-standard);pointer-events:none}
+@media (hover:hover){.pc:hover .pc-img img.pc-img2{opacity:1;transform:none}}
