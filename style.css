@@ -2194,3 +2194,6 @@ body:has(#cart-panel.open,#wish-panel.open,#req-modal.open,.srv-modal.open,#size
 .amb-langs{align-items:center}
 .amb-langs>span{display:inline-flex;align-items:center;min-height:44px}
 body.fab-foot .chat-btn,body.fab-foot .sound-btn{opacity:0;pointer-events:none;transform:translateY(24px)}
+
+/* Headings one line (01.12): script fits size; no forced narrow column */
+@media(max-width:1023px){.cat-h1{max-width:none}}
