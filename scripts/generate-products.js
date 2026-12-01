@@ -189,6 +189,38 @@ async function fetchProducts() {
 
 // ── HTML template ─────────────────────────────────────────────────────────────
 
+// Size picker above Add to Cart (same ranges as the shop drawer, shop.js buildSizeSelector).
+const RING_SIZE_RANGES = { 'XS–XL': ['5', '5.5', '6', '6.5', '7', '7.5', '8', '8.5', '9'],
+  'XS–L': ['5', '5.5', '6', '6.5', '7', '7.5', '8'], 'M–XL': ['7', '7.5', '8', '8.5', '9'] };
+const RING_EU = { 5: '49', 5.5: '50', 6: '52', 6.5: '53', 7: '54', 7.5: '55', 8: '57', 8.5: '58', 9: '60' };
+function sizeHTML(cat, props) {
+  props = props || {};
+  const group = (label, opts, def, note) => `<div class="pp-size" role="group" aria-label="${label}">
+      <div class="pp-size-head"><span class="pp-size-lbl">${label}</span>${note || ''}<a class="pp-size-guide" href="/shipping#size-guide">Size guide</a></div>
+      <div class="pp-sz-btns">${opts.map((o, i) => `<button type="button" class="pp-sz${i === def ? ' sel' : ''}" aria-pressed="${i === def}" data-size="${esc(o.v)}" onclick="ppSz(this)"${o.t ? ` title="${esc(o.t)}"` : ''}>${esc(o.l)}</button>`).join('')}</div>
+    </div>`;
+  const one = (txt) => `<div class="pp-size"><div class="pp-size-head"><span class="pp-size-lbl">Size</span><span class="pp-size-one">${txt}</span></div></div>`;
+  if (cat === 'rings') {
+    const range = String(props.Size || 'XS–XL').replace('-', '–');
+    const sizes = RING_SIZE_RANGES[range] || RING_SIZE_RANGES['XS–XL'];
+    const d = Math.floor(sizes.length / 2);
+    return group('Ring size (US)', sizes.map((v) => ({ v: `US ${v}`, l: v, t: `EU ${RING_EU[v] || ''}` })), d);
+  }
+  if (cat === 'bracelets') {
+    if (String(props.Length || '').toLowerCase().includes('elastic')) return one('One size · elastic fit');
+    return group('Bracelet size', ['XS · 15cm', 'S · 16cm', 'M · 17cm', 'L · 18cm', 'XL · 19cm'].map((v) => ({ v, l: v })), 2);
+  }
+  if (cat === 'pendants' || cat === 'necklaces' || cat === 'chains') {
+    const m = String(props.Chain || '').match(/(\d+)/);
+    const lens = ['40cm', '45cm', '50cm', '55cm', '60cm'];
+    const d = Math.max(0, lens.indexOf(m ? `${m[1]}cm` : '45cm'));
+    return group('Chain length', lens.map((v) => ({ v, l: v })), d < 0 ? 1 : d);
+  }
+  if (cat === 'earrings') return one('One size · fits all');
+  return '';
+}
+const TRUST_HTML = `<ul class="pp-assure"><li>Free worldwide shipping over $1,000</li><li>14-day returns</li></ul>`;
+
 // imgs comes as an array or as a Python-style list string "['/a.webp', '/b.webp']".
 function imgList(raw) {
   if (Array.isArray(raw)) return raw.map(String);
@@ -418,14 +450,14 @@ ${breadcrumbSchema}
 }
 .pp-wrap{max-width:1360px;margin:0 auto;padding:24px 40px 56px;display:grid;grid-template-columns:1.45fr 1fr;gap:64px;align-items:start}
 .pp-img-wrap{position:relative;background:#F5F3F0;overflow:hidden;aspect-ratio:1/1;max-height:calc(100vh - 160px)}
-.pp-img-wrap img{width:100%;height:100%;object-fit:contain;padding:18px;transition:transform .7s ease}
+.pp-img-wrap img{width:100%;height:100%;object-fit:contain;padding:18px;transition:transform .7s cubic-bezier(.25,.1,.25,1)}
 .pp-gallery{min-width:0}
 .pp-thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
 .pp-thumb{flex:0 0 72px;width:72px;height:72px;padding:0;border:1px solid var(--mist);background:#fff;cursor:pointer;transition:border-color .2s}
 .pp-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .pp-thumb.on,.pp-thumb:hover{border-color:var(--black)}
 @media(max-width:760px){.pp-thumb{flex-basis:64px;width:64px;height:64px}}
-.pp-img-wrap:hover img{transform:scale(1.04)}
+.pp-img-wrap:hover img{transform:scale(1.03)}
 .pp-info{position:sticky;top:150px}
 .pp-breadcrumb{font:400 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--black);margin-bottom:14px}
 .pp-breadcrumb a{color:var(--black);text-decoration:none}
@@ -449,6 +481,7 @@ ${breadcrumbSchema}
 .pp-pk{font:400 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--black)}
 .pp-pv{font:400 14.5px/1 var(--sans);color:var(--black)}
 .pp-badge-wrap{margin-bottom:10px}
+.pp-size{margin:4px 0 18px}.pp-size-head{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}.pp-size-lbl{font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--black)}.pp-size-one{font:400 13px/1.4 var(--sans);color:var(--charcoal)}.pp-size-guide{margin-left:auto;font:400 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--charcoal);text-decoration:underline;text-underline-offset:3px}.pp-sz-btns{display:flex;flex-wrap:wrap;gap:8px}.pp-sz{min-width:48px;min-height:44px;padding:0 12px;border:1px solid var(--stone);background:#fff;color:var(--black);font:400 13px/1 var(--sans);cursor:pointer;transition:border-color .2s var(--ease-standard),background .2s var(--ease-standard),color .2s var(--ease-standard)}.pp-sz:hover{border-color:var(--black)}.pp-sz.sel{background:var(--black);border-color:var(--black);color:#fff}.pp-assure-a{display:block;text-decoration:none;color:inherit}.pp-assure{list-style:none;margin:12px 0 4px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font:400 12px/1.5 var(--sans);letter-spacing:.04em;color:var(--charcoal)}.pp-assure li{position:relative}.pp-assure li+li::before{content:'·';position:absolute;left:-11px}
 .pp-cta{display:block;width:100%;padding:15px;background:var(--charcoal);color:var(--white);font:400 12.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-align:center;border:none;cursor:pointer;transition:background .2s}
 .pp-cta:hover{background:var(--amber)}
 .pp-cta-ghost{display:block;width:100%;padding:13px;background:transparent;color:var(--black);font:400 12.5px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;text-align:center;text-decoration:none;border:1px solid var(--mist);margin-top:8px;transition:border-color .2s,color .2s}
@@ -461,8 +494,8 @@ ${breadcrumbSchema}
 .pp-related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .pp-rel-card{text-decoration:none;display:block}
 .pp-rel-img{position:relative;background:#fff;overflow:hidden;aspect-ratio:1/1;margin-bottom:12px}
-.pp-rel-img img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .6s ease}
-.pp-rel-card:hover .pp-rel-img img{transform:scale(1.05)}
+.pp-rel-img img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .7s cubic-bezier(.25,.1,.25,1)}
+.pp-rel-card:hover .pp-rel-img img{transform:scale(1.03)}
 .pp-rel-name{font:400 16px/1.3 var(--serif);color:var(--black);margin:0 0 4px}
 .pp-rel-price{font:400 13.5px/1 var(--sans);color:var(--black)}
 .pp-trust{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:14px;background:var(--mist);border:1px solid var(--mist)}
@@ -503,7 +536,9 @@ ${SHARED.navHTML(p.cat)}
     <h1 class="pp-name">${esc(dispName)}</h1>
     <div class="pp-price" data-usd="${price}">$${price}</div>
     <p class="pp-material">${esc(material)}</p>
+    ${sizeHTML(cat, props)}
     <div class="pp-buy">${buyBtn}</div>
+    <a class="pp-assure-a" href="/shipping">${TRUST_HTML}</a>
     ${actsHTML}
     <hr class="pp-divider">
     <p class="pp-desc">${esc(desc)}</p>
@@ -555,6 +590,7 @@ function ppShare(btn){
 <script>
 // Add to cart from a product landing page into the same amb_cart store the
 // index/shop drawer reads, then hand off to /shop which opens the drawer.
+function ppSz(b){b.parentNode.querySelectorAll('.pp-sz').forEach(function(x){x.classList.remove('sel');x.setAttribute('aria-pressed','false')});b.classList.add('sel');b.setAttribute('aria-pressed','true')}
 function ppAddCart(btn){
   try{
     var id=btn.dataset.id||'';   // product slug — string id for dedup
@@ -562,10 +598,11 @@ function ppAddCart(btn){
     var img=btn.dataset.img||'';
     var material=btn.dataset.material||'';
     var price=Number(btn.dataset.price)||0;
+    var sz=document.querySelector('.pp-sz.sel');var size=sz?sz.dataset.size:'';
     var cart=JSON.parse(localStorage.getItem('amb_cart')||'[]');
-    var ex=cart.find(function(x){return x.id===id;});
+    var ex=cart.find(function(x){return x.id===id&&(x.size||'')===size;});
     if(ex){ex.qty=(ex.qty||1)+1;}
-    else{cart.push({id:id,name:name,img:img,material:material,price:price,size:'',qty:1});}
+    else{cart.push({id:id,name:name,img:img,material:material,price:price,size:size,qty:1});}
     localStorage.setItem('amb_cart',JSON.stringify(cart));
   }catch(e){}
   // ?added=1 makes app.js openCart() on load, so the buyer sees their item.

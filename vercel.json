@@ -5,6 +5,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/collections",
+      "destination": "/shop",
+      "permanent": false
+    },
+    {
       "source": "/shop/rings",
       "destination": "/rings",
       "permanent": true

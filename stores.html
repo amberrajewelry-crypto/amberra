@@ -104,7 +104,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+SC:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+SC:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
 <script>try{localStorage.getItem('ck_choice')||document.documentElement.classList.add('ck-pre')}catch(e){}</script>
-<link rel="stylesheet" href="/style.css?v=20261130e">
+<link rel="stylesheet" href="/style.css?v=20261201d">
 <style>
 /* ═══ STORES PAGE ════════════════════════════════════════════════════════ */
 /* Hero entrance keyframes */
@@ -168,7 +168,17 @@
 .stores-empty p{font-size:10px;letter-spacing:.12em;text-transform:uppercase}
 
 /* Map */
-.stores-panel{display:none}
+/* Map full-screen (07.05) + boutique card floating over it (01.12): address, hours and phone visible again */
+.stores-main{position:relative}
+.stores-panel{position:absolute;z-index:5;left:40px;top:40px;width:380px;max-height:calc(100% - 80px);border:0;box-shadow:0 18px 50px rgba(42,37,32,.16)}
+.stores-panel-head{padding:30px 28px 18px}
+.stores-panel-head h1{font-size:30px;margin-bottom:0}
+.stores-search-row,.stores-loc-btn{display:none}
+.stores-list{padding:0}
+.store-card{padding:22px 28px 26px;border-bottom:0;cursor:default}
+.store-card:hover,.store-card.active{background:transparent}
+.store-card.active::before{display:none}
+#stores-map{filter:grayscale(.9) contrast(1.04)}
 #stores-map{width:100%;height:100%;background:var(--silk);z-index:1;display:block;border:0}
 
 /* Leaflet overrides for luxury feel */
@@ -186,17 +196,18 @@
 @media(max-width:900px){
   .stores-hero{padding:48px 24px 40px}
   .stores-main{flex-direction:column;height:auto}
-  .stores-panel{width:100%;border-right:none;border-bottom:1px solid var(--mist);max-height:360px}
+  .stores-panel{position:static;width:100%;max-height:none;box-shadow:none;border-right:none;border-bottom:1px solid var(--mist)}
   #stores-map{height:400px;flex:none}
 }
 @media(max-width:768px){
   .stores-hero{padding:36px 16px 28px}
   .stores-hero h1{letter-spacing:.1em;font-size:clamp(22px,7vw,36px)}
-  .stores-panel{max-height:320px}
+  .stores-panel{max-height:none}
   #stores-map{height:360px}
-  .stores-panel-head h1{font-size:16px}
-  .store-card{padding:14px 16px}
-  .store-card h3{font-size:13px}
+  .stores-panel-head{padding:26px 20px 14px}
+  .stores-panel-head h1{font-size:26px}
+  .store-card{padding:18px 20px 22px}
+  .store-card h3{font-size:22px}
 }
 </style>
 </head>
@@ -725,6 +736,6 @@ function accRegister(){ alert('Registration coming soon.'); }
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
 </button>
 
-<script src="/app.js?v=20261130e"></script>
+<script src="/app.js?v=20261201d"></script>
 </body>
 </html>
