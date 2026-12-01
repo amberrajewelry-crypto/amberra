@@ -418,14 +418,14 @@ ${breadcrumbSchema}
 }
 .pp-wrap{max-width:1360px;margin:0 auto;padding:24px 40px 56px;display:grid;grid-template-columns:1.45fr 1fr;gap:64px;align-items:start}
 .pp-img-wrap{position:relative;background:#F5F3F0;overflow:hidden;aspect-ratio:1/1;max-height:calc(100vh - 160px)}
-.pp-img-wrap img{width:100%;height:100%;object-fit:contain;padding:18px;transition:transform .7s ease}
+.pp-img-wrap img{width:100%;height:100%;object-fit:contain;padding:18px;transition:transform .7s cubic-bezier(.25,.1,.25,1)}
 .pp-gallery{min-width:0}
 .pp-thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
 .pp-thumb{flex:0 0 72px;width:72px;height:72px;padding:0;border:1px solid var(--mist);background:#fff;cursor:pointer;transition:border-color .2s}
 .pp-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .pp-thumb.on,.pp-thumb:hover{border-color:var(--black)}
 @media(max-width:760px){.pp-thumb{flex-basis:64px;width:64px;height:64px}}
-.pp-img-wrap:hover img{transform:scale(1.04)}
+.pp-img-wrap:hover img{transform:scale(1.03)}
 .pp-info{position:sticky;top:150px}
 .pp-breadcrumb{font:400 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--black);margin-bottom:14px}
 .pp-breadcrumb a{color:var(--black);text-decoration:none}
@@ -461,8 +461,8 @@ ${breadcrumbSchema}
 .pp-related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .pp-rel-card{text-decoration:none;display:block}
 .pp-rel-img{position:relative;background:#fff;overflow:hidden;aspect-ratio:1/1;margin-bottom:12px}
-.pp-rel-img img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .6s ease}
-.pp-rel-card:hover .pp-rel-img img{transform:scale(1.05)}
+.pp-rel-img img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .7s cubic-bezier(.25,.1,.25,1)}
+.pp-rel-card:hover .pp-rel-img img{transform:scale(1.03)}
 .pp-rel-name{font:400 16px/1.3 var(--serif);color:var(--black);margin:0 0 4px}
 .pp-rel-price{font:400 13.5px/1 var(--sans);color:var(--black)}
 .pp-trust{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:14px;background:var(--mist);border:1px solid var(--mist)}

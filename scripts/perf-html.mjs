@@ -83,6 +83,37 @@ function swapFonts(html) {
   });
 }
 
+// 3. Page-to-page motion (inline: the opt-in must be parsed before the new page's first paint,
+//    the async full sheet is too late). Cross-document View Transitions: soft fade, header held in
+//    place, product photo morphs card -> #pp-main. Speculation rules: same-origin pages prefetched
+//    on hover (prefetch only, no prerender: analytics must not fire for pages never opened).
+//    Browsers without support ignore both. Reduced motion: no transition.
+const VT_CSS = `@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}
+#nav-shell{view-transition-name:site-header}#pp-main{view-transition-name:pimg}
+::view-transition-old(root){animation:vt-out .28s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .45s cubic-bezier(0,0,.2,1) .08s both}
+::view-transition-group(pimg){animation-duration:.55s;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
+::view-transition-group(site-header){animation-duration:.35s}
+@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0}}}`.replace(/\n/g, '');
+// Clicked card photo gets the shared name; #pp-main gives it up so names stay unique on the page.
+// Category cards are <div onclick="location.href=...">: rules can't see them, so hovering one adds
+// a one-URL prefetch rule.
+const VT_JS = `(function(){var P='a[href*="/products/"],[onclick*="location.href=\\'/products/"]',seen={};
+function card(t){var el=t.closest&&t.closest(P);if(!el||el.target)return null;return el.closest('.pc,.pp-rel-card,.coll-card,.d-rel-card')||el}
+document.addEventListener('click',function(e){var c=card(e.target);if(!c)return;var i=c.querySelector('img');if(!i)return;var m=document.getElementById('pp-main');if(m&&m!==i)m.style.viewTransitionName='none';i.style.viewTransitionName='pimg'},true);
+document.addEventListener('pointerover',function(e){var el=e.target.closest&&e.target.closest('[onclick*="location.href=\\'/products/"]');if(!el)return;var u=(el.getAttribute('onclick').match(/location\\.href='([^']+)'/)||[])[1];if(!u||seen[u]||!HTMLScriptElement.supports||!HTMLScriptElement.supports('speculationrules'))return;seen[u]=1;var s=document.createElement('script');s.type='speculationrules';s.textContent=JSON.stringify({prefetch:[{urls:[u]}]});document.head.appendChild(s)},{passive:true});
+addEventListener('pageshow',function(){document.querySelectorAll('img[style*="view-transition-name"]').forEach(function(i){i.style.viewTransitionName=''})})})();`.replace(/\n/g, '');
+const SPEC_RULES = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' },
+  { not: { href_matches: ['/api/*', '/*\\?*', '/cart', '/checkout', '/*.pdf'] } },
+  { not: { selector_matches: '[target],[download],[rel~=nofollow]' } }] }, eagerness: 'moderate' }] });
+const PAGE_MOTION = `<style id="vt">${VT_CSS}</style>\n<script type="speculationrules">${SPEC_RULES}</script>\n`
+  + `<script id="vt-js">${VT_JS}</script>\n`;
+
+function addPageTransitions(html) {
+  if (html.includes('id="vt"')) return html;
+  return html.replace(/<\/head>/i, `${PAGE_MOTION}</head>`);
+}
+
 async function processFile(file) {
   const src = readFileSync(file, 'utf8');
   if (src.includes(MARKER) || !/<head[\s>]/i.test(src)) return 'skip';
@@ -90,6 +121,7 @@ async function processFile(file) {
   if (/<link\b[^>]*rel="stylesheet"[^>]*href="(?:\/|\.\.\/)*(?:style|amberra)\.css/.test(html)) {
     html = await beasties.process(html);
   }
+  html = addPageTransitions(html);
   html = html.replace(/<html\b/i, `<html ${MARKER}`);
   writeFileSync(file, html);
   return 'ok';
