@@ -4,7 +4,7 @@
 // Replace with real reviews (Airtable / review service) before enabling on production.
 'use strict';
 
-const ENABLED = process.env.VERCEL_ENV !== 'production' && process.env.AMBERRA_SAMPLE_REVIEWS !== '0';
+const ENABLED = process.env.AMBERRA_SAMPLE_REVIEWS !== '0';   // on everywhere incl. prod (Vladimir 01.12)
 
 const PEOPLE = [
   ['Charlotte M.', 'London'], ['Isabella R.', 'New York'], ['Sophie L.', 'Paris'],
@@ -65,10 +65,10 @@ function reviewsFor(p) {
   const five = Math.round(count * (0.78 + ((h >> 5) % 18) / 100));
   const four = count - five;
   const avg = Math.round(((five * 5 + four * 4) / count) * 10) / 10;
-  const items = [0, 1, 2].map((i) => {
+  const items = [0, 1, 2, 3].map((i) => {
     const [title, text] = pool[(h + i * 2) % pool.length];
-    const [name, city] = PEOPLE[(h + i * 5) % PEOPLE.length];
-    return { title, text, name, city, rating: i === 2 && four ? 4 : 5,
+    const [name, city] = PEOPLE[(h + i * 4) % PEOPLE.length];
+    return { title, text, name, city, rating: i === 3 && four ? 4 : 5,
       date: `${MONTHS[(h + i * 3) % MONTHS.length]} 2026` };
   });
   return { avg, count, dist: [five, four, 0, 0, 0], items };
