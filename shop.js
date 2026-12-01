@@ -170,7 +170,7 @@ function renderProducts(){
         <div class="pc-label">
           <span class="pcat">${p.cat.toUpperCase()}</span>
           <h3 class="pname">${p.name}</h3>
-          <p class="pmaterial">${p.material}</p>
+          <p class="pmaterial" title="${p.material}">${String(p.material||'').split(' · ').slice(0,2).join(' · ')}</p>
           <div class="pfoot"><span class="pprice">${window.formatPrice?window.formatPrice(p.price):'$'+p.price}</span></div>
         </div>
       </div>

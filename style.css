@@ -2194,3 +2194,6 @@ body:has(#cart-panel.open,#wish-panel.open,#req-modal.open,.srv-modal.open,#size
 .amb-langs{align-items:center}
 .amb-langs>span{display:inline-flex;align-items:center;min-height:44px}
 body.fab-foot .chat-btn,body.fab-foot .sound-btn{opacity:0;pointer-events:none;transform:translateY(24px)}
+
+/* Card material (01.12): stone + metal only, max 2 lines on phones */
+@media(max-width:900px){.pmaterial{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
