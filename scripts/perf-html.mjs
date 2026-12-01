@@ -111,7 +111,8 @@ addEventListener('pageshow',function(){document.querySelectorAll('img[style*="vi
 function init(){var vh=innerHeight,els=[].slice.call(document.querySelectorAll('.pc,.coll-card,.jg-card,.cc,.jc,.pp-rel-card')).filter(function(e){var r=e.getBoundingClientRect();return r.height>0&&r.top>vh});if(!els.length)return;
 var io=new IntersectionObserver(function(en){var k=0;en.forEach(function(x){if(!x.isIntersecting)return;var e=x.target,d=Math.min(k++,6)*60;io.unobserve(e);e.style.transitionDelay=d+'ms';e.classList.add('rv-in');setTimeout(function(){e.classList.remove('rv','rv-in');e.style.transitionDelay=''},700+d)})},{rootMargin:'0px 0px -6% 0px'});
 els.forEach(function(e){e.classList.add('rv');io.observe(e)})}
-if(document.readyState==='complete')init();else addEventListener('load',init)})();`.replace(/\n/g, '');
+if(document.readyState==='complete')init();else addEventListener('load',init)})();
+addEventListener('DOMContentLoaded',function(){var f=document.querySelector('footer');if(!f||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){document.body.classList.toggle('fab-foot',e[0].isIntersecting)},{rootMargin:'0px 0px -60px 0px'}).observe(f)});`.replace(/\n/g, '');
 const SPEC_RULES = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' },
   { not: { href_matches: ['/api/*', '/*\\?*', '/cart', '/checkout', '/*.pdf'] } },
   { not: { selector_matches: '[target],[download],[rel~=nofollow]' } }] }, eagerness: 'moderate' }] });
