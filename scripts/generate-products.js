@@ -5,6 +5,7 @@ const fs   = require('fs');
 const SHARED = require('./generate-categories.js'); // one header/footer for the whole site
 const path = require('path');
 const nimg = require('./img-norm');
+const { reviewsFor } = require('./sample-reviews');
 const { srcset } = nimg;
 const HERO_SIZES = '(max-width:900px) 92vw, 720px';
 const absImg = (i) => nimg(absImg0(i));
@@ -189,6 +190,35 @@ async function fetchProducts() {
 
 // ── HTML template ─────────────────────────────────────────────────────────────
 
+// Client reviews block + rating line under the price (sample data on preview only, see sample-reviews.js).
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.4 1.3 6.3L12 17l-5.6 3.1 1.3-6.3-4.8-4.4 6.4-.7z"/></svg>';
+const stars = (n, cls = 'pp-stars') => `<span class="${cls}" aria-hidden="true">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= Math.round(n) ? 'on' : ''}">${STAR}</i>`).join('')}</span>`;
+function ratingLine(r) {
+  if (!r) return '';
+  return `<a class="pp-rating" href="#reviews" aria-label="Rated ${r.avg} out of 5, ${r.count} reviews">${stars(r.avg)}<span class="pp-rating-n">${r.avg.toFixed(1)}</span><span class="pp-rating-c">${r.count} reviews</span></a>`;
+}
+function reviewsHTML(r) {
+  if (!r) return '';
+  const bars = r.dist.map((n, i) => `<li><span class="pp-rv-bl">${5 - i}</span><span class="pp-rv-bar"><span style="width:${Math.round((n / r.count) * 100)}%"></span></span><span class="pp-rv-bc">${n}</span></li>`).join('');
+  const items = r.items.map((x) => `<article class="pp-rv">
+      ${stars(x.rating)}<span class="sr-only">Rated ${x.rating} out of 5</span>
+      <h3 class="pp-rv-t">${esc(x.title)}</h3>
+      <p class="pp-rv-x">${esc(x.text)}</p>
+      <p class="pp-rv-by">${esc(x.name)} <span>·</span> ${esc(x.city)} <span>·</span> ${esc(x.date)}</p>
+    </article>`).join('');
+  return `
+<section class="pp-reviews" id="reviews" aria-labelledby="pp-rv-h">
+  <div class="pp-rv-sum">
+    <h2 class="pp-related-head" id="pp-rv-h">Client Reviews</h2>
+    <div class="pp-rv-score">${r.avg.toFixed(1)}</div>
+    ${stars(r.avg, 'pp-stars pp-stars-l')}
+    <p class="pp-rv-n">Based on ${r.count} reviews</p>
+    <ul class="pp-rv-bars" aria-label="Rating breakdown">${bars}</ul>
+  </div>
+  <div class="pp-rv-list">${items}</div>
+</section>`;
+}
+
 // Size picker above Add to Cart (same ranges as the shop drawer, shop.js buildSizeSelector).
 const RING_SIZE_RANGES = { 'XS–XL': ['5', '5.5', '6', '6.5', '7', '7.5', '8', '8.5', '9'],
   'XS–L': ['5', '5.5', '6', '6.5', '7', '7.5', '8'], 'M–XL': ['7', '7.5', '8', '8.5', '9'] };
@@ -363,6 +393,7 @@ function productHTML(p, slug) {
     data-material="${esc(material)}"
     data-price="${esc(String(price))}">Add to Cart — <span class="pp-cta-price" data-usd="${price}">$${price}</span></button>`;
 
+  const rv = reviewsFor({ ...p, slug });
   // ── "You May Also Like" — interlink product pages (same category first) ──
   const related = Array.isArray(p._related) ? p._related : [];
   const relatedHTML = related.length ? `
@@ -489,6 +520,7 @@ ${breadcrumbSchema}
 .pp-footer{text-align:center;padding:40px 32px 48px;margin-top:32px;background:linear-gradient(180deg,#33250f 0%,#56401a 50%,#7a5c22 100%);border-top:1px solid rgba(232,208,128,.35)}
 .pp-footer p{font:400 15px/1.7 var(--sans);color:rgba(255,255,255,.9);max-width:480px;margin:0 auto 16px}
 .pp-footer a{color:#F2E3A8;text-decoration:none}
+.pp-rating{display:inline-flex;align-items:center;gap:8px;margin:-2px 0 14px;text-decoration:none;color:var(--charcoal)}.pp-rating:hover .pp-rating-c{border-bottom-color:currentColor}.pp-stars{display:inline-flex;gap:2px;line-height:0}.pp-rating .pp-stars{margin-top:-2px}.pp-stars i{display:block;width:12px;height:12px}.pp-stars svg{width:100%;height:100%;fill:var(--mist)}.pp-stars i.on svg{fill:#B8941E}.pp-rating-n{font:500 12px/1 var(--sans);letter-spacing:.06em;color:var(--black)}.pp-rating-c{font:400 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .2s var(--ease-standard,ease)}.pp-reviews{max-width:1180px;margin:0 auto;padding:56px 32px 64px;display:grid;grid-template-columns:300px 1fr;gap:64px;border-top:1px solid var(--mist);scroll-margin-top:130px}.pp-rv-sum .pp-related-head{text-align:left;margin-bottom:28px}.pp-rv-score{font:300 64px/1 var(--serif);color:var(--black);margin-bottom:10px}.pp-stars-l i{width:16px;height:16px}.pp-rv-n{font:400 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--charcoal);margin:12px 0 26px}.pp-rv-bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}.pp-rv-bars li{display:grid;grid-template-columns:14px 1fr 24px;align-items:center;gap:12px;font:400 11px/1 var(--sans);color:var(--charcoal)}.pp-rv-bar{height:2px;background:var(--mist);position:relative;overflow:hidden}.pp-rv-bar span{position:absolute;inset:0 auto 0 0;background:var(--black)}.pp-rv-bc{text-align:right}.pp-rv-list{display:flex;flex-direction:column}.pp-rv{padding:0 0 30px;margin:0 0 30px;border-bottom:1px solid var(--mist)}.pp-rv:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}.pp-rv-t{font:italic 400 23px/1.25 var(--serif);color:var(--black);margin:14px 0 10px}.pp-rv-x{font:400 19px/1.6 var(--serif);color:var(--charcoal);margin:0 0 14px;max-width:62ch;text-wrap:pretty}.pp-rv-t{text-wrap:balance}.pp-rv-by{font:400 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--charcoal);margin:0}.pp-rv-by span{margin:0 6px;color:var(--stone)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:760px){.pp-reviews{grid-template-columns:1fr;gap:36px;padding:44px 20px 48px}.pp-rv-sum{text-align:center}.pp-rv-sum .pp-related-head{text-align:center}.pp-rv-bars{max-width:320px;margin:0 auto}.pp-rv-t{font-size:21px}.pp-rv-x{font-size:18px}}
 .pp-related{max-width:1180px;margin:0 auto;padding:0 32px 48px}
 .pp-related-head{font:400 14px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--black);text-align:center;margin:0 0 24px}
 .pp-related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
@@ -535,6 +567,7 @@ ${SHARED.navHTML(p.cat)}
     ${badgeHTML ? `<div class="pp-badge-wrap">${badgeHTML}</div>` : ''}
     <h1 class="pp-name">${esc(dispName)}</h1>
     <div class="pp-price" data-usd="${price}">$${price}</div>
+    ${ratingLine(rv)}
     <p class="pp-material">${esc(material)}</p>
     ${sizeHTML(cat, props)}
     <div class="pp-buy">${buyBtn}</div>
@@ -570,6 +603,7 @@ ${SHARED.navHTML(p.cat)}
     </div>
   </div>
 </main>
+${reviewsHTML(rv)}
 ${relatedHTML}
 ${SHARED.footerHTML()}
 ${SHARED.sharedModals()}
