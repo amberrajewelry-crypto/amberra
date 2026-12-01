@@ -2197,3 +2197,5 @@ body.fab-foot .chat-btn,body.fab-foot .sound-btn{opacity:0;pointer-events:none;t
 
 /* Card material (01.12): stone + metal only, max 2 lines on phones */
 @media(max-width:900px){.pmaterial{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
+/* Headings one line (01.12): script fits size; no forced narrow column */
+@media(max-width:1023px){.cat-h1{max-width:none}}
