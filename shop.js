@@ -41,6 +41,8 @@ let lastListKey='';
 const COLOR_KEYS=[['blue','Blue'],['butter','Butterscotch'],['cherry','Cherry'],['cognac','Cognac'],
   ['green','Green'],['honey','Honey'],['multi','Multi-color'],['mosaic','Multi-color'],['raw','Raw']];
 const PRICE_BANDS=[['u100','Under $100',0,99.99],['100-200','$100 – $200',100,200],['o200','Over $200',200.01,Infinity]];
+// Band labels follow the page currency (rupiah on /id/): amounts via formatPrice, words in the page language.
+function bandLabel(k,l){var fp=window.formatPrice,idr=window.getCurrency&&window.getCurrency()==='IDR';if(!fp||!(idr||window.getCurrency&&window.getCurrency()!=='USD'))return l;var w=idr?['Di bawah ','Di atas ']:['Under ','Over '];return k==='u100'?w[0]+fp(100):k==='o200'?w[1]+fp(200):fp(100)+' – '+fp(200)}
 function colorOf(p){
   const h=(p.name+' '+((p.props&&p.props.Stone)||'')+' '+(p.material||'')).toLowerCase();
   const hit=COLOR_KEYS.find(([k])=>h.includes(k));
@@ -70,7 +72,7 @@ function populateFacets(){
   });
   fillSelect('cat-color','All Colors',Object.keys(cc).sort((a,b)=>cc[b]-cc[a]).map(k=>[k,k,cc[k]]),activeColor);
   fillSelect('cat-metal','All Metals',['Sterling Silver','Gold-Plated','Rose Gold'].filter(k=>mc[k]).map(k=>[k,k,mc[k]]),activeMetal);
-  fillSelect('cat-price','All Prices',PRICE_BANDS.filter(([k])=>pc[k]).map(([k,l])=>[k,l,pc[k]]),activePrice);
+  fillSelect('cat-price','All Prices',PRICE_BANDS.filter(([k])=>pc[k]).map(([k,l])=>[k,bandLabel(k,l),pc[k]]),activePrice);
 }
 function applyFacets(list){
   if(activeColor!=='all')list=list.filter(p=>colorOf(p)===activeColor);

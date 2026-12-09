@@ -218,6 +218,54 @@ function decorate(doc, p, lang) {
   else (doc.querySelector('footer') || doc.body).insertAdjacentHTML('beforeend', switcher(p, lang));
 }
 
+// Rupiah on /id/ pages (Vladimir 09.12: ID version in rupiah, EN in dollars). Same rule as
+// currency.js and the inventory sheet: USD × 17,900 rounded to the nearest Rp 50.000.
+const IDR_RATE = 17900, IDR_STEP = 50000;
+const toIdr = usd => Math.round(Number(usd) * IDR_RATE / IDR_STEP) * IDR_STEP;
+const fmtIdr = usd => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(toIdr(usd));
+const PRICE_CURRENCY = { id: 'IDR' };
+// Dollar amounts inside translated copy ("di atas $1.000", "Hadiah di Bawah $100", "$39–$215").
+// Thousands separators may be "," (EN) or "." (ID); "AUD $…" is a different currency — kept.
+const DOLLAR = /(AUD\s?)?(?:US)?\$\s?(\d{1,3}(?:[.,]\d{3})+|\d+)(?![\d.,]*\d)/g;
+const swap = s => s.replace(DOLLAR, (m, aud, num) => (aud ? m : fmtIdr(Number(num.replace(/[.,]/g, '')))));
+function localizePrices(doc, lang) {
+  if (PRICE_CURRENCY[lang] !== 'IDR') return;
+  for (const el of doc.querySelectorAll('[data-usd]')) {
+    const usd = Number(el.getAttribute('data-usd'));
+    if (Number.isFinite(usd) && usd > 0) el.textContent = fmtIdr(usd);
+  }
+  const walker = doc.createTreeWalker(doc.documentElement, 4 /* NodeFilter.SHOW_TEXT */);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const par = n.parentNode && n.parentNode.nodeName;
+    if (par === 'SCRIPT' || par === 'STYLE') continue;
+    if (n.nodeValue.includes('$')) n.nodeValue = swap(n.nodeValue);
+  }
+  for (const el of doc.querySelectorAll('meta[content*="$"],[title*="$"],[alt*="$"],[aria-label*="$"],[placeholder*="$"]')) {
+    for (const a of ['content', 'title', 'alt', 'aria-label', 'placeholder']) {
+      const v = el.getAttribute(a);
+      if (v && v.includes('$')) el.setAttribute(a, swap(v));
+    }
+  }
+  const amt = doc.querySelector('meta[property="product:price:amount"]');
+  const cur = doc.querySelector('meta[property="product:price:currency"]');
+  if (amt && cur && cur.getAttribute('content') === 'USD') {
+    amt.setAttribute('content', String(toIdr(amt.getAttribute('content'))));
+    cur.setAttribute('content', 'IDR');
+  }
+  const conv = v => {
+    if (Array.isArray(v)) return v.map(conv);
+    if (typeof v === 'string') return v.includes('$') ? swap(v) : v;   // FAQ answers etc.
+    if (!v || typeof v !== 'object') return v;
+    const o = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, conv(x)]));
+    if (o.priceCurrency === 'USD' && o.price != null && o.price !== '') { o.price = String(toIdr(o.price)); o.priceCurrency = 'IDR'; }
+    if (o['@type'] === 'MonetaryAmount' && o.currency === 'USD') { o.value = String(toIdr(o.value)); o.currency = 'IDR'; }
+    return o;
+  };
+  for (const sc of doc.querySelectorAll('script[type="application/ld+json"]')) {
+    try { sc.textContent = JSON.stringify(conv(JSON.parse(sc.textContent))); } catch (e) { /* leave as is */ }
+  }
+}
+
 function build() {
   const files = pages();
   for (const f of files) PAGE_SET.add(urlPath(f));
@@ -264,6 +312,7 @@ function build() {
       if (og) og.setAttribute('content', canon);
       for (const el of doc.querySelectorAll('[data-i18n],[data-i18n-ph]')) { el.removeAttribute('data-i18n'); el.removeAttribute('data-i18n-ph'); }
       doc.documentElement.setAttribute('data-i18n-lang', lang);
+      localizePrices(doc, lang);
       decorate(doc, p, lang);
       const body = doc.body;
       doc.documentElement.setAttribute('data-i18nv', VER);
@@ -302,6 +351,7 @@ function build() {
       for (const [e, t] of map) rt[e] = t;
     }
     fs.mkdirSync(path.join(ROOT, 'i18n'), { recursive: true });
+    if (PRICE_CURRENCY[lang] === 'IDR') for (const k of Object.keys(rt)) if (rt[k].includes('$')) rt[k] = swap(rt[k]);
     fs.writeFileSync(path.join(ROOT, 'i18n', `${lang}.json`), JSON.stringify(rt));
   }
   const routes = fs.readFileSync(path.join(ROOT, 'middleware.js'), 'utf8');
