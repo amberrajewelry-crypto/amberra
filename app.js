@@ -126,6 +126,9 @@ function closeWishPanel(){
 
 // ── CART ───────────────────────────────────────────────────────────────────
 let cart=JSON.parse(localStorage.getItem('amb_cart')||'[]');
+// Carts saved before the domain move hold dead-host images (amberra-jewelry.com/img/NUM.jpg) —
+// same mapping as api/products.js normImg.
+cart.forEach(x=>{const m=String(x.img||'').match(/amberra-?jewelry\.com\/img\/(\d+)\.(?:jpe?g|png)$/i);if(m)x.img='/images/products/'+m[1]+'.webp';});
 let drawerProductId=null;
 function isInCart(id){return cart.some(x=>x.id===id)}
 function addToCart(id, size){
@@ -142,6 +145,9 @@ function addToCart(id, size){
 function addToCartFromDrawer(){
   if(!drawerProductId)return;
   const size=(typeof getSelectedSize==='function')?getSelectedSize():'';
+  // Size picker present but nothing chosen → ask for a size instead of adding a blank one.
+  const need=document.querySelector('#d-size .sz-btns');
+  if(need&&!size){need.closest('.d-size').classList.add('d-size-need');return;}
   addToCart(drawerProductId, size);
   const btn=document.getElementById('d-cart');
   if(btn){
@@ -815,6 +821,8 @@ function setLang(lang){
 function breatheTitle(){
   const t=document.querySelector('.hero-title');
   if(!t)return;
+  // <br> carries the word gap in the source ("remembers<br>forty") — textContent drops it.
+  t.querySelectorAll('br').forEach(b=>b.replaceWith(' '));
   const words=t.textContent.trim().split(/\s+/);
   if(words.length<2)return;
   t.innerHTML=words.map((w,i)=>`<span class="bw" style="animation-delay:${(-i*0.9).toFixed(2)}s">${w}</span>`).join(' ');
