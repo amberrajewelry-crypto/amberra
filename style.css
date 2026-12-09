@@ -372,7 +372,7 @@ html:has(body.page-home),body.page-home{background:#1c1308}
   transition:transform .55s var(--ease-standard),box-shadow .55s var(--ease-standard)}
 .pc:hover .pc-inner{transform:translateY(-5px);box-shadow:0 20px 48px rgba(60,40,10,.28),0 4px 10px rgba(60,40,10,.14)}
 .pc-img{flex-shrink:0;width:100%;aspect-ratio:1/1;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
-.pc-img img{width:65%;height:65%;object-fit:contain;display:block;transition:transform .8s var(--ease-standard);filter:drop-shadow(0 10px 20px rgba(60,40,10,.16))}
+.pc-img img{width:65%;height:65%;object-fit:contain;display:block;transition:transform .8s var(--ease-standard)}
 .pc.hx .pc-img img,.pc:hover .pc-img img{transform:scale(1.03)}
 /* rings read larger than other pieces at the same box: 35% smaller (85% -> 55%) */
 .pc-rings .pc-img img,.pc[data-cat="rings"] .pc-img img{width:55%;height:55%}.pc-rings .pc-img .pcs{margin:auto}
@@ -1379,7 +1379,7 @@ body.page-story #about{padding-top:calc(var(--nav-h) + 30px)}
 #bestsellers .pc-label .pcat{color:#D4B84A}
 #bestsellers .pc-inner{background:transparent}
 #bestsellers .pc{background:transparent;border:none}
-#bestsellers .pc-img{background:transparent}
+#bestsellers .pc-img{background:#fff}
 #bestsellers .pc:hover .pc-inner{box-shadow:none}
 /* тонкие диагональные браслеты мельче колец/серёг — увеличиваем для соразмерности */
 #bestsellers .pc-img{overflow:hidden}
@@ -2209,7 +2209,7 @@ body.fab-foot .chat-btn,body.fab-foot .sound-btn{opacity:0;pointer-events:none;t
 html :is(body.page-cat,body.page-shop,body) .pc-label .pname{order:1!important}
 html :is(body.page-cat,body.page-shop,body) .pc-label .pmaterial{order:2!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:13px;line-height:1.4;color:#5A544B!important}
 html :is(body.page-cat,body.page-shop,body) .pc-label .pfoot{order:3!important}
-#bestsellers .pc-img{background:transparent!important;box-shadow:none!important;border-radius:0!important}
+#bestsellers .pc-img{background:#fff!important;box-shadow:none!important;border-radius:0!important}
 html body #bestsellers .pc-label .pmaterial{color:#C9BEA6!important}
 .coll-card-img{background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);border-radius:0}
 .coll-card-img img{padding:22%}
