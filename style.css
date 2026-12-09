@@ -2223,3 +2223,26 @@ html body #bestsellers .pc-label .pmaterial{color:#C9BEA6!important}
   .sound-btn{bottom:calc(var(--ck-h,0px) + 58px)!important}
   .chat-btn svg,.sound-btn svg{width:18px;height:18px}
 }
+/* Category grids: fewer than 4 pieces stretch full width; an incomplete last row is centred (09.12) */
+@media(min-width:1101px){
+body.page-cat .prod-grid{grid-template-columns:repeat(8,1fr)}
+body.page-cat .prod-grid>.pc{grid-column:span 2}
+body.page-cat .prod-grid:has(>.pc:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+body.page-cat .prod-grid:has(>.pc:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
+body.page-cat .prod-grid:is(:has(>.pc:nth-child(3):last-child),:has(>.pc:nth-child(2):last-child))>.pc{grid-column:auto}
+body.page-cat .prod-grid>.pc:nth-child(4n+1):nth-last-child(2){grid-column:3/span 2}
+body.page-cat .prod-grid>.pc:nth-child(4n+1):last-child{grid-column:4/span 2}
+body.page-cat .prod-grid>.pc:nth-child(4n+1):nth-last-child(3){grid-column:2/span 2}
+}
+@media(min-width:701px) and (max-width:1100px){
+body.page-cat .prod-grid{grid-template-columns:repeat(6,1fr)}
+body.page-cat .prod-grid>.pc{grid-column:span 2}
+body.page-cat .prod-grid>.pc:nth-child(3n+1):last-child{grid-column:3/span 2}
+body.page-cat .prod-grid>.pc:nth-child(3n+1):nth-last-child(2){grid-column:2/span 2}
+}
+@media(max-width:700px){
+body.page-cat .prod-grid{grid-template-columns:repeat(4,1fr)}
+body.page-cat .prod-grid>.pc{grid-column:span 2}
+body.page-cat .prod-grid>.pc:nth-child(2n+1):last-child{grid-column:2/span 2}
+}
+#bestsellers .pc-label{align-items:center;text-align:center}

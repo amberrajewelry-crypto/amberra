@@ -788,7 +788,7 @@ function injectBestsellers(relFile, products) {
   const withSlug = products.filter(x => x.slug);
   // Curated: only pieces that cut out cleanly on the dark block (no white inside the silhouette).
   const CURATED = [
-    ['earrings', 'All-Seeing Eye Earrings · Milky'], ['pendants', 'Fruit of the Sun Pendant'],
+    ['earrings', 'Sunset Earrings'], ['pendants', 'Fruit of the Sun Pendant'],
     ['rings', 'Solar Sphere Ring · Red'], ['earrings', 'Circle of the Sun Earrings'],
     ['rings', 'All-Seeing Eye Ring · Cognac'], ['rings', 'Eternal Spiral Ring'],
   ];
