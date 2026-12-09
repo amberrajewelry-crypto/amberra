@@ -796,7 +796,9 @@ function injectBestsellers(relFile, products) {
   const list = CURATED.map(([c, n]) => pick(c, n)).filter(Boolean);
   const have = new Set(list);
   for (const x of withSlug) { if (list.length >= 6) break; if (!have.has(x)) list.push(x); } // fallback pad
-  const cards = list.map(p => staticShopCard(p)).join('\n      '); // below the fold: all lazy
+  // dark block: transparent cutouts (-bs) so no white tile sits on the gradient (law 09.12)
+  const cards = list.map(p => staticShopCard(p)).join('\n      ') // below the fold: all lazy
+    .replace(/-v-m(300|600)?\.webp/g, '-bs$1.webp');
   const out = html.slice(0, startClose) + '\n      ' + cards + '\n    ' + html.slice(ei);
   fs.writeFileSync(p, out, 'utf8');
   console.log(`✓  ${relFile} bestsellers injected (${list.length} cards)`);
