@@ -756,7 +756,8 @@ let TR_ACTIVE=TR;
 function t(k){return TR_ACTIVE[k]||TR[k]||k}
 // ISO country → UI language (content stays EN; only [data-i18n] UI chrome is translated).
 const COUNTRY_TO_LANG={US:'en',GB:'en',AU:'en',CA:'en',NZ:'en',IE:'en',ZA:'en',RU:'ru',BY:'ru',KZ:'ru',GE:'ka',DE:'de',AT:'de',CH:'de',LI:'de',FR:'fr',BE:'fr',LU:'fr',ES:'es',MX:'es',AR:'es',CO:'es',CL:'es',PE:'es',PT:'pt',BR:'pt',IT:'it',TR:'tr',CN:'zh',JP:'ja',KR:'ko',IN:'hi',ID:'id',AE:'ar',SA:'ar',EG:'ar',QA:'ar',UA:'uk'};
-function hasTrans(l){return typeof TRANSLATIONS!=='undefined'&&!!TRANSLATIONS[l];}
+// Site languages: EN + Indonesian only (09.12) — legacy TRANSLATIONS for others stay unused.
+function hasTrans(l){return (l==='en'||l==='id')&&typeof TRANSLATIONS!=='undefined'&&!!TRANSLATIONS[l];}
 // Priority: saved choice → geo-IP → navigator → 'en'. First visit triggers /api/geo (cached at edge 24h).
 async function initLang(){
   // Saved manual choice always wins.
@@ -788,7 +789,7 @@ function isLangComplete(lang){
 // geo-IP fallback via the edge-cached /api/geo. Returns null if unsupported.
 async function preferredLang(){
   const nav=(navigator.language||navigator.userLanguage||'').split('-')[0].toLowerCase();
-  if(nav&&typeof TRANSLATIONS!=='undefined'&&TRANSLATIONS[nav]) return nav;
+  if(nav&&hasTrans(nav)) return nav;
   try{
     // one shared request per page (currency.js uses the same promise)
     const g=await (window.__geoP=window.__geoP||fetch('/api/geo', { priority: 'low' }).then(r=>r.json()));

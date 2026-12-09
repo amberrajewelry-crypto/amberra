@@ -5,6 +5,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:lang(ru|de|fr|es|it|pt|tr|ar|zh|ja|ko|hi|ka)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ru|de|fr|es|it|pt|tr|ar|zh|ja|ko|hi|ka)/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
       "source": "/collections",
       "destination": "/shop",
       "permanent": false
@@ -30,7 +40,7 @@
       "permanent": true
     },
     {
-      "source": "/:lang(ru|de|fr|es|it|pt|tr|ar|zh|ja|ko|id|hi|ka)/shop/:cat(rings|earrings|pendants|bracelets)",
+      "source": "/:lang(id)/shop/:cat(rings|earrings|pendants|bracelets)",
       "destination": "/:lang/:cat",
       "permanent": true
     },

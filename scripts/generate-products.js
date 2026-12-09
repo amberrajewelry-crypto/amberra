@@ -21,7 +21,7 @@ const PAT      = process.env.AIRTABLE_PAT;
 const SITE     = 'https://www.amberrajewelry.com';
 const WA_URL   = 'https://wa.me/6287853867120';
 const TODAY    = new Date().toISOString().slice(0, 10);
-const LANGS    = ['en','ru','zh','ar','id','fr','de','es','pt','ja','ko','it','tr','hi','ka'];
+const LANGS    = ['en','id'];
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 

@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 I18N = ROOT / "data" / "i18n"
-LANGS = ["ru", "de", "fr", "es", "it", "pt", "tr", "id", "ar", "hi", "ka", "ja", "ko", "zh"]
+LANGS = ["id"]
 LANG_NAMES = {
     "ru": "Russian", "de": "German", "fr": "French", "es": "Spanish (neutral)",
     "it": "Italian", "pt": "Portuguese (Brazilian)", "tr": "Turkish", "id": "Indonesian",
