@@ -5,6 +5,11 @@
 # Uses `claude -p` (subscription) for translation; no paid APIs.
 set -euo pipefail
 
+# Vladimir 09.12.2026: no automatic translation to other languages without his command.
+# Cron reads this file from origin/main, so this guard disables the nightly run.
+# Manual run on command: I18N_SYNC_APPROVED=1 bash scripts/i18n-sync.sh
+if [ "${I18N_SYNC_APPROVED:-0}" != "1" ]; then echo "i18n-sync: disabled (needs Vladimir's command)"; exit 0; fi
+
 REPO="/home/claudebot/projects/amberra"
 WT="/home/claudebot/projects/.amberra-i18n-sync"
 GH_REPO="amberrajewelry-crypto/amberra"
