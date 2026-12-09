@@ -1,1795 +1,1631 @@
 [
   {
-    "id": 1,
-    "rec": "recZSBwZpsMIrPKf3",
-    "name": "All-Seeing Eye Ring",
-    "cat": "rings",
-    "price": 119,
-    "badge": null,
-    "img": "/images/products/48121833.webp",
-    "imgs": [
-      "/images/products/48121833.webp",
-      "/images/products/48121955-green.webp"
-    ],
-    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold Plating",
-    "desc": "A sacred symbol of awareness, intuition and inner vision. Natural Baltic amber, shown here in milky white (made to order), with cognac, green and blue in stock, framed in black rhodium and 18K gold-plated silver. Designed in Bali, crafted by our artisans.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Sacred",
-      "Colors": "In stock: Cognac, Green, Blue · Made to order: White (milky), Yellow, Emerald, Red (delivery time on request)",
-      "Plating": "Black Rhodium & 18K Gold · made to order: Fine Silver 999 & 18K Gold",
-      "Size": "Adjustable",
-      "Width": "3.3 cm",
-      "Packaging": "Gift box & velvet pouch included"
-    }
-  },
-  {
-    "id": 2,
-    "rec": "recOen1PBsWB0o326",
-    "name": "All-Seeing Eye Earrings",
-    "cat": "earrings",
-    "price": 125,
-    "badge": null,
-    "img": "/images/products/48121955.webp",
-    "imgs": [
-      "/images/products/48121955.webp",
-      "/images/products/48121955-1.webp",
-      "/images/products/48121955-2.webp",
-      "/images/products/48121955-3.webp",
-      "/images/products/48121955-4.webp",
-      "/images/products/48121955-5.webp",
-      "/images/products/48121955-6.webp",
-      "/images/products/48121955-7.webp",
-      "/images/products/48121955-8.webp",
-      "/images/products/48121955-9.webp",
-      "/images/products/48121955-green.webp"
-    ],
-    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold Plating",
-    "desc": "A sacred symbol of awareness, intuition and inner vision. Cognac Baltic amber, ancient sunlight held in resin, framed in black rhodium and 18K gold-plated silver. Designed in Bali, crafted by our artisans.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Sacred",
-      "Closure": "Lever backs",
-      "Colors": "In stock: Cognac, Green, Blue · Made to order: White (milky), Yellow, Emerald, Red (delivery time on request)",
-      "Plating": "Black Rhodium & 18K Gold",
-      "Length": "2.8 cm",
-      "Packaging": "Gift box & velvet pouch included"
-    }
-  },
-  {
-    "id": 3,
-    "rec": "recSCiK628H2MLJ2O",
-    "name": "Amber Blossom Earrings",
-    "cat": "earrings",
-    "price": 99,
-    "badge": null,
-    "img": "/images/products/48121827.webp",
-    "imgs": [
-      "/images/products/48121827.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Blossoming silver petals embrace a honey amber center. Nature's beauty, forever still.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Bloom",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 4,
-    "rec": "rec9svavgZvBn2MVI",
-    "name": "Amber Blossom Ring",
-    "cat": "rings",
-    "price": 69,
-    "badge": null,
-    "img": "/images/products/48121839.webp",
-    "imgs": [
-      "/images/products/48121839.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Petals of silver open to reveal a glowing amber center. A bloom frozen in time, warm as morning light.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Bloom"
-    }
-  },
-  {
-    "id": 5,
-    "rec": "recqVAl8ecdhjccsG",
-    "name": "Amber Clover Ring",
-    "cat": "rings",
-    "price": 89,
-    "badge": null,
-    "img": "/images/products/5.webp",
-    "imgs": [
-      "/images/products/5.webp"
-    ],
-    "material": "Natural Honey Amber · 18k Gold",
-    "desc": "A lucky clover carved entirely from honey amber on a golden band.",
-    "props": {
-      "Stone": "Natural Honey Amber",
-      "Metal": "18k Gold-Plated Silver",
-      "Collection": "Lucky"
-    }
-  },
-  {
-    "id": 6,
-    "rec": "recU8mSXyE5nCTV8W",
-    "name": "Amber Cuff",
-    "cat": "bracelets",
-    "price": 215,
-    "badge": null,
-    "img": "/images/products/6.webp",
-    "imgs": [
-      "/images/products/6.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "A bold silver cuff set with three graduated amber cabochons — power on your wrist.",
-    "props": {
-      "Stone": "Natural Amber ×3",
-      "Metal": "925 Sterling Silver"
-    }
-  },
-  {
-    "id": 7,
-    "rec": "rec9Kx89yFN0j2tLP",
-    "name": "Amber Drop Cluster Earrings",
-    "cat": "earrings",
-    "price": 145,
-    "badge": null,
-    "img": "/images/products/7.webp",
-    "imgs": [
-      "/images/products/7.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "A cluster of amber drops cascade from a silver hook — bold, organic, beautiful.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 8,
-    "rec": "receHRoiLKuAg4URq",
-    "name": "Amber Fringe Bracelet",
-    "cat": "bracelets",
-    "price": 192,
-    "badge": null,
-    "img": "/images/products/8.webp",
-    "imgs": [
-      "/images/products/8.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Fringe of amber drops on a silver chain — movement and light with every gesture.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver"
-    }
-  },
-  {
-    "id": 9,
-    "rec": "recOcBcuSeI3941bk",
-    "name": "Amber Leaf Earrings",
-    "cat": "earrings",
-    "price": 139,
-    "badge": null,
-    "img": "/images/products/9.webp",
-    "imgs": [
-      "/images/products/9.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Leaf-shaped silver frames each holding a glowing amber cabochon — botanical luxury.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Bloom",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 10,
-    "rec": "recw9lpMPwTPm0qWJ",
-    "name": "Amber Path",
-    "cat": "bracelets",
-    "price": 139,
-    "badge": null,
-    "img": "/images/products/49479917.webp",
-    "imgs": [
-      "/images/products/49479917.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "A winding path of amber stations across a delicate silver chain — the journey made beautiful.",
-    "props": {
-      "Stone": "Natural Baltic Amber ×7",
-      "Metal": "925 Sterling Silver"
-    }
-  },
-  {
-    "id": 11,
-    "rec": "recLySaP82DNoFxux",
-    "name": "Amber Strand Bracelet",
-    "cat": "bracelets",
-    "price": 185,
-    "badge": null,
-    "img": "/images/products/11.webp",
-    "imgs": [
-      "/images/products/11.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "A fluid strand of graduating amber stations on a fine silver chain — nature's elegance.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver"
-    }
-  },
-  {
-    "id": 12,
-    "rec": "recshC0J4lNyk31z6",
-    "name": "Aurora Sphere",
-    "cat": "earrings",
-    "price": 89,
-    "badge": null,
-    "img": "/images/products/48121969.webp",
-    "imgs": [
-      "/images/products/48121969.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Spheres of glowing amber that capture the swirling colors of the Northern Lights.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Aurora",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 13,
-    "rec": "recT15TKEmH5PIA5L",
-    "name": "Basket Weave Butter Earrings",
-    "cat": "earrings",
-    "price": 129,
-    "badge": null,
-    "img": "/images/products/13.webp",
-    "imgs": [
-      "/images/products/13.webp"
-    ],
-    "material": "Natural Butter Amber · 925 Sterling Silver",
-    "desc": "Woven silver baskets cradle luminous butter amber — light trapped in precious metal.",
-    "props": {
-      "Stone": "Natural Butter Amber",
-      "Metal": "925 Sterling Silver",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 14,
-    "rec": "recpYddSGLWi4dCEi",
-    "name": "Basket Weave Cognac Earrings",
-    "cat": "earrings",
-    "price": 129,
-    "badge": null,
-    "img": "/images/products/14.webp",
-    "imgs": [
-      "/images/products/14.webp"
-    ],
-    "material": "Natural Cognac Amber · 925 Sterling Silver",
-    "desc": "Silver filigree baskets hold warm cognac amber drops — handwoven by our artisans.",
-    "props": {
-      "Stone": "Natural Cognac Amber",
-      "Metal": "925 Sterling Silver",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 15,
-    "rec": "recyka7EkbuzFgR2u",
-    "name": "Basket Weave Green Earrings",
-    "cat": "earrings",
-    "price": 135,
-    "badge": null,
-    "img": "/images/products/15.webp",
-    "imgs": [
-      "/images/products/15.webp"
-    ],
-    "material": "Natural Green Amber · 925 Sterling Silver",
-    "desc": "Rare green Baltic amber cradled in woven silver baskets — precious as the forest itself.",
-    "props": {
-      "Stone": "Natural Green Amber",
-      "Metal": "925 Sterling Silver",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 16,
-    "rec": "recGzuSSWaSqfGXCp",
-    "name": "Blue Shell Ring",
-    "cat": "rings",
-    "price": 119,
-    "badge": null,
-    "img": "/images/products/16.webp",
-    "imgs": [
-      "/images/products/16.webp"
-    ],
-    "material": "Natural Blue Amber · 925 Sterling Silver",
-    "desc": "Blue Baltic amber in a sculptural silver bezel — rare ocean energy.",
-    "props": {
-      "Stone": "Natural Blue Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Ocean"
-    }
-  },
-  {
-    "id": 17,
-    "rec": "recLs3qnkQJylJBxd",
-    "name": "Butterfly Filigree Earrings",
-    "cat": "earrings",
-    "price": 169,
-    "badge": null,
-    "img": "/images/products/17.webp",
-    "imgs": [
-      "/images/products/17.webp"
-    ],
-    "material": "Natural Butter Amber · 925 Sterling Silver & Gold Filigree",
-    "desc": "Spread filigree wings of silver and gold surround a marquise amber center.",
-    "props": {
-      "Stone": "Butter Baltic Amber",
-      "Metal": "925 Sterling Silver & 24k Gold",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 18,
-    "rec": "recv5u60LPWGlAhAv",
-    "name": "Cherry Amber Bracelet",
-    "cat": "bracelets",
-    "price": 159,
-    "badge": null,
-    "img": "/images/products/18.webp",
-    "imgs": [
-      "/images/products/18.webp"
-    ],
-    "material": "Natural Cherry Amber · 925 Sterling Silver",
-    "desc": "Cherry amber stations on a fine silver chain — the warmth of a sunset captured.",
-    "props": {
-      "Stone": "Natural Cherry Amber",
-      "Metal": "925 Sterling Silver"
-    }
-  },
-  {
-    "id": 19,
-    "rec": "rec9YYjlR1Wdhxcym",
-    "name": "Cognac Link Bracelet",
-    "cat": "bracelets",
-    "price": 175,
-    "badge": null,
-    "img": "/images/products/19.webp",
-    "imgs": [
-      "/images/products/19.webp"
-    ],
-    "material": "Natural Cognac Amber · 925 Sterling Silver",
-    "desc": "Rich cognac amber links set in sterling silver — deep and luminous.",
-    "props": {
-      "Stone": "Natural Cognac Amber",
-      "Metal": "925 Sterling Silver"
-    }
-  },
-  {
-    "id": 20,
-    "rec": "rec1byQiyeq1fDeaS",
-    "name": "Cognac Teardrop Drop Earrings",
-    "cat": "earrings",
-    "price": 119,
-    "badge": null,
-    "img": "/images/products/20.webp",
-    "imgs": [
-      "/images/products/20.webp"
-    ],
-    "material": "Natural Cognac Amber · 925 Sterling Silver",
-    "desc": "Smooth cognac amber teardrops on fine silver hooks — timeless, warm, wearable.",
-    "props": {
-      "Stone": "Natural Cognac Amber",
-      "Metal": "925 Sterling Silver",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 21,
-    "rec": "rechoZNM4zSiTVnLr",
-    "name": "Cosmic Swirl Ring",
-    "cat": "rings",
-    "price": 135,
-    "badge": null,
-    "img": "/images/products/21.webp",
-    "imgs": [
-      "/images/products/21.webp"
-    ],
-    "material": "Natural Green Amber · 925 Sterling Silver & Gold",
-    "desc": "Oxidized silver swirls orbit a green amber center like ancient galaxies.",
-    "props": {
-      "Stone": "Natural Green Amber",
-      "Metal": "Oxidized Silver + 18k Gold",
-      "Collection": "Cosmos"
-    }
-  },
-  {
-    "id": 22,
-    "rec": "rechMHUGn1lvBE8AB",
-    "name": "Crab Drop Earrings",
-    "cat": "earrings",
-    "price": 195,
-    "badge": null,
-    "img": "/images/products/22.webp",
-    "imgs": [
-      "/images/products/22.webp"
-    ],
-    "material": "Natural Cognac Amber · 925 Sterling Silver & Gold",
-    "desc": "A whimsical golden crab holds a cognac amber body — collectible artisan jewelry.",
-    "props": {
-      "Stone": "Cognac Baltic Amber",
-      "Metal": "925 Sterling Silver & Gold",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 23,
-    "rec": "recRVpc6ejJQfRPWZ",
-    "name": "Divine Lotus",
-    "cat": "rings",
-    "price": 129,
-    "badge": null,
-    "img": "/images/products/48121947.webp",
-    "imgs": [
-      "/images/products/48121947.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "The sacred lotus rises from silver petals to cradle a luminous amber center. Handcrafted.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Lotus"
-    }
-  },
-  {
-    "id": 24,
-    "rec": "rec7eG2rPoVGiUEqv",
-    "name": "Earth of Stars",
+    "id": 95,
+    "rec": "recAVHA6xLxkFj1CU",
+    "name": "Sun Portal Necklace",
     "cat": "pendants",
-    "price": 329,
+    "price": 259,
     "badge": null,
-    "img": "/images/products/48454667.webp",
-    "imgs": [
-      "/images/products/48454667.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "The night sky of the Baltic forest — a constellation of amber lights set in sterling silver.",
+    "img": "/images/pendants/sun-portal-necklace-green.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "Gate of the Sun: opens the way to light, warmth and new possibilities.",
     "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Cosmos",
-      "Chain": "Not included"
-    }
-  },
-  {
-    "id": 25,
-    "rec": "recb2PjaE1Bn3t1W8",
-    "name": "Eastern Night Earrings",
-    "cat": "earrings",
-    "price": 109,
-    "badge": null,
-    "img": "/images/products/48121967.webp",
-    "imgs": [
-      "/images/products/48121967.webp"
-    ],
-    "material": "Natural Dark Amber · 925 Sterling Silver",
-    "desc": "Deep dark amber in an ornate silver setting — the mysterious beauty of an Eastern night sky.",
-    "props": {
-      "Stone": "Dark Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "East",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 26,
-    "rec": "rec85YqoT7ULZ9Jkq",
-    "name": "Eastern Night Pendant",
-    "cat": "pendants",
-    "price": 59,
-    "badge": null,
-    "img": "/images/products/48454661.webp",
-    "imgs": [
-      "/images/products/48454661.webp"
-    ],
-    "material": "Natural Dark Amber · 925 Sterling Silver",
-    "desc": "The deep mystery of an Eastern night — dark amber in delicate silver filigree.",
-    "props": {
-      "Stone": "Dark Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "East",
-      "Chain": "Not included"
-    }
-  },
-  {
-    "id": 27,
-    "rec": "recnUMEQbm8u2XVHQ",
-    "name": "Empire of the Sun Ring",
-    "cat": "rings",
-    "price": 95,
-    "badge": null,
-    "img": "/images/products/48121963.webp",
-    "imgs": [
-      "/images/products/48121963.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "An imperial crown of silver rays radiates from a golden amber center — the sun's undying empire.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
+      "Stone": "Baltic Amber · Green",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
       "Collection": "Solar"
     }
   },
   {
-    "id": 28,
-    "rec": "reczDh8aBQmb5K14R",
-    "name": "Empire of the Sun Bracelet",
-    "cat": "bracelets",
-    "price": 169,
-    "badge": null,
-    "img": "/images/products/48121837.webp",
-    "imgs": [
-      "/images/products/48121837.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Imperial amber stations linked in sterling silver — wear the power of the sun on your wrist.",
-    "props": {
-      "Stone": "Natural Baltic Amber ×5",
-      "Metal": "925 Sterling Silver"
-    }
-  },
-  {
-    "id": 29,
-    "rec": "reckhF1c27N9NV8HJ",
-    "name": "Empire of the Sun Earrings",
+    "id": 96,
+    "rec": "rec9YwWZFHInewpVO",
+    "name": "Sun Portal Earrings",
     "cat": "earrings",
-    "price": 119,
-    "badge": null,
-    "img": "/images/products/48121971.webp",
-    "imgs": [
-      "/images/products/48121971.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Sunburst earrings with amber centers — regal, golden, commanding. The sun's power at your ears.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Solar",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 30,
-    "rec": "recTdcobDkCr1Fw4C",
-    "name": "Eternal Circle Bracelet",
-    "cat": "bracelets",
-    "price": 129,
-    "badge": null,
-    "img": "/images/products/48061013.webp",
-    "imgs": [
-      "/images/products/48061013.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "A chain of perfect amber circles on silver — the eternal path around your wrist.",
-    "props": {
-      "Stone": "Natural Honey Amber ×6",
-      "Metal": "925 Sterling Silver"
-    }
-  },
-  {
-    "id": 31,
-    "rec": "recoYRxdevGbxztP4",
-    "name": "Eternal Circle Earrings",
-    "cat": "earrings",
-    "price": 119,
-    "badge": null,
-    "img": "/images/products/48061101.webp",
-    "imgs": [
-      "/images/products/48061101.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Matching circles of amber in a fine silver bezel — timeless, effortless, eternal.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Eternal",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 32,
-    "rec": "recpcjndezcdzgdFf",
-    "name": "Eternal Circle Pendant",
-    "cat": "pendants",
-    "price": 329,
-    "badge": null,
-    "img": "/images/products/48061029.webp",
-    "imgs": [
-      "/images/products/48061029.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "A grand circle of amber suspended in sterling silver — the eternal cycle made into a statement pendant.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Eternal",
-      "Chain": "Not included"
-    }
-  },
-  {
-    "id": 33,
-    "rec": "recLkFFFCJV9TL6iG",
-    "name": "Eternal Circle Ring",
-    "cat": "rings",
-    "price": 74,
-    "badge": null,
-    "img": "/images/products/48060949.webp",
-    "imgs": [
-      "/images/products/48060949.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "A perfect circle of amber on a delicate silver band — the eternal cycle, worn on your finger.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Eternal"
-    }
-  },
-  {
-    "id": 34,
-    "rec": "recMMVI5tGLeFb8Nz",
-    "name": "Filigree Medallion Drop Earrings",
-    "cat": "earrings",
-    "price": 165,
-    "badge": null,
-    "img": "/images/products/34.webp",
-    "imgs": [
-      "/images/products/34.webp"
-    ],
-    "material": "Natural Citrine Amber · Gold or Silver",
-    "desc": "A filigree medallion charm suspends above a large amber cushion drop — in gold and silver.",
-    "props": {
-      "Stone": "Citrine Baltic Amber",
-      "Metal": "24k Gold-Plated Silver · 925 Sterling Silver",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 35,
-    "rec": "recFTNsmt9nfEfAEl",
-    "name": "Forest Walk Bracelet",
-    "cat": "bracelets",
-    "price": 125,
-    "badge": null,
-    "img": "/images/products/35.webp",
-    "imgs": [
-      "/images/products/35.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Raw amber chips woven between silver links — nature at its most beautiful.",
-    "props": {
-      "Stone": "Natural Raw Amber",
-      "Metal": "925 Sterling Silver"
-    }
-  },
-  {
-    "id": 36,
-    "rec": "recpltbm2qBCMoROv",
-    "name": "Four Blessing Earrings",
-    "cat": "earrings",
-    "price": 74,
-    "badge": null,
-    "img": "/images/products/48121767.webp",
-    "imgs": [
-      "/images/products/48121767.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Four amber stones set at the four cardinal directions — a symbol of protection, worn with grace.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Sacred",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 37,
-    "rec": "rec8GhmmTbL6vYSfA",
-    "name": "Four Blessing Bracelet",
-    "cat": "bracelets",
-    "price": 79,
-    "badge": null,
-    "img": "/images/products/48122213.webp",
-    "imgs": [
-      "/images/products/48122213.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Four amber stations set at the four cardinal points — a symbol of protection on your wrist.",
-    "props": {
-      "Stone": "Natural Baltic Amber ×4",
-      "Metal": "925 Sterling Silver"
-    }
-  },
-  {
-    "id": 38,
-    "rec": "recu4EHE2c0vhuZAa",
-    "name": "Fruit of the Sun",
-    "cat": "pendants",
-    "price": 149,
-    "badge": null,
-    "img": "/images/products/48454663.webp",
-    "imgs": [
-      "/images/products/48454663.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "A fruit of light born from forty million years of solar energy — pure Baltic amber on silver.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Solar",
-      "Chain": "Not included"
-    }
-  },
-  {
-    "id": 39,
-    "rec": "recQEKQRy4RrnjUgK",
-    "name": "Full Moon",
-    "cat": "earrings",
-    "price": 59,
-    "badge": null,
-    "img": "/images/products/48061475.webp",
-    "imgs": [
-      "/images/products/48061475.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Round amber discs as luminous as a full moon. Wear the moonlight every day.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Moon",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 40,
-    "rec": "recOfMFPo7FMkyaPv",
-    "name": "Gold-Plated Cable Chain",
-    "cat": "chains",
-    "price": 99,
-    "badge": null,
-    "img": "/images/products/40.webp",
-    "imgs": [
-      "/images/products/40.webp"
-    ],
-    "material": "18k Gold-Plated Silver",
-    "desc": "The same elegant cable chain finished in warm 18k gold plating. Three lengths available — 40, 45 and 50 cm.",
-    "props": {
-      "Metal": "18k Gold-Plated 925 Sterling Silver"
-    }
-  },
-  {
-    "id": 41,
-    "rec": "recsNGop0thqeIBXL",
-    "name": "Golden Chain Bracelet",
-    "cat": "bracelets",
-    "price": 195,
-    "badge": null,
-    "img": "/images/products/41.webp",
-    "imgs": [
-      "/images/products/41.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Five hand-selected amber stations on a sterling chain — pure sterling silver elegance.",
-    "props": {
-      "Stone": "Natural Amber ×5",
-      "Metal": "925 Sterling Silver"
-    }
-  },
-  {
-    "id": 42,
-    "rec": "recX7oKmjUwdbO7NR",
-    "name": "Golden Teardrop Earrings",
-    "cat": "earrings",
-    "price": 135,
-    "badge": null,
-    "img": "/images/products/42.webp",
-    "imgs": [
-      "/images/products/42.webp"
-    ],
-    "material": "Natural Baltic Amber · 18k Gold",
-    "desc": "Warm amber teardrops in a gold bezel setting — the essence of quiet luxury.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "24k Gold-Plated Silver",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 43,
-    "rec": "recIJmozNE5Wnz7BN",
-    "name": "Halo Blue Drop Earrings",
-    "cat": "earrings",
-    "price": 149,
-    "badge": null,
-    "img": "/images/products/43.webp",
-    "imgs": [
-      "/images/products/43.webp"
-    ],
-    "material": "Natural Blue Amber · 925 Sterling Silver",
-    "desc": "A halo of fine silver wire encircles rare blue Baltic amber — ocean light made wearable.",
-    "props": {
-      "Stone": "Natural Blue Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Halo",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 44,
-    "rec": "recZommZ0s0SkuWcL",
-    "name": "Halo Butter Drop Earrings",
-    "cat": "earrings",
-    "price": 139,
-    "badge": null,
-    "img": "/images/products/44.webp",
-    "imgs": [
-      "/images/products/44.webp"
-    ],
-    "material": "Natural Butter Amber · Rose Gold",
-    "desc": "Luminous butter amber suspended in a rose gold halo — soft, eternal, radiant.",
-    "props": {
-      "Stone": "Natural Butter Amber",
-      "Metal": "18k Rose Gold-Plated Silver",
-      "Collection": "Halo",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 45,
-    "rec": "recSbjSZ4K5ZSGu1X",
-    "name": "Halo Cherry Drop Earrings",
-    "cat": "earrings",
-    "price": 145,
-    "badge": null,
-    "img": "/images/products/45.webp",
-    "imgs": [
-      "/images/products/45.webp"
-    ],
-    "material": "Natural Cherry Amber · 925 Sterling Silver",
-    "desc": "Deep cherry amber glows within its silver halo — the warmth of sunsets crystallized.",
-    "props": {
-      "Stone": "Natural Cherry Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Halo",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 46,
-    "rec": "rec2M9XyTf95RFaON",
-    "name": "Halo Green Drop Earrings",
-    "cat": "earrings",
-    "price": 149,
-    "badge": null,
-    "img": "/images/products/46.webp",
-    "imgs": [
-      "/images/products/46.webp"
-    ],
-    "material": "Natural Green Amber · Rose Gold",
-    "desc": "Rare green amber in a rose gold halo — nature's rarest color, elevated.",
-    "props": {
-      "Stone": "Natural Green Amber",
-      "Metal": "18k Rose Gold-Plated Silver",
-      "Collection": "Halo",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 47,
-    "rec": "recaoDTrUZzMoVpdL",
-    "name": "Harvest Bracelet",
-    "cat": "bracelets",
-    "price": 159,
-    "badge": null,
-    "img": "/images/products/47.webp",
-    "imgs": [
-      "/images/products/47.webp"
-    ],
-    "material": "Natural Cherry Amber · 925 Sterling Silver",
-    "desc": "Rich cherry amber rounds linked with fine silver — the warmth of ripe cherry amber.",
-    "props": {
-      "Stone": "Natural Cherry Amber",
-      "Metal": "925 Sterling Silver"
-    }
-  },
-  {
-    "id": 48,
-    "rec": "rec1JGX23INvpPRn3",
-    "name": "Honey Bead Bracelet",
-    "cat": "bracelets",
-    "price": 149,
-    "badge": null,
-    "img": "/images/products/48.webp",
-    "imgs": [
-      "/images/products/48.webp"
-    ],
-    "material": "Natural Honey Amber · 925 Sterling Silver",
-    "desc": "Round honey amber beads alternating with silver spacers — warmth on your wrist.",
-    "props": {
-      "Stone": "Natural Honey Amber",
-      "Metal": "925 Sterling Silver"
-    }
-  },
-  {
-    "id": 49,
-    "rec": "recWlMSkACKRkE1xE",
-    "name": "Iris Blue Gold Drop Earrings",
-    "cat": "earrings",
-    "price": 169,
-    "badge": null,
-    "img": "/images/products/49.webp",
-    "imgs": [
-      "/images/products/49.webp"
-    ],
-    "material": "Natural Blue Amber · 18k Gold",
-    "desc": "Iris petals of gold frame rare blue Baltic amber — a floral statement of rare beauty.",
-    "props": {
-      "Stone": "Natural Blue Amber",
-      "Metal": "24k Gold-Plated Silver",
-      "Collection": "Iris",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 50,
-    "rec": "recdJC4WU9pixfEMd",
-    "name": "Iris Flower Ring",
-    "cat": "rings",
-    "price": 159,
-    "badge": null,
-    "img": "/images/products/50.webp",
-    "imgs": [
-      "/images/products/50.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver & Gold",
-    "desc": "A blooming iris of filigree silver frames a central butter amber stone.",
-    "props": {
-      "Stone": "Natural Butter Amber",
-      "Metal": "925 Sterling Silver + 18k Gold",
-      "Collection": "Bloom"
-    }
-  },
-  {
-    "id": 51,
-    "rec": "recGRrLBngdNgyNVh",
-    "name": "Iris Green Gold Drop Earrings",
-    "cat": "earrings",
-    "price": 169,
-    "badge": null,
-    "img": "/images/products/51.webp",
-    "imgs": [
-      "/images/products/51.webp"
-    ],
-    "material": "Natural Green Amber · 18k Gold",
-    "desc": "Gold iris petals embrace green Baltic amber — nature's rarest colors united.",
-    "props": {
-      "Stone": "Natural Green Amber",
-      "Metal": "24k Gold-Plated Silver",
-      "Collection": "Iris",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 52,
-    "rec": "recuhsQk1HSKFNayQ",
-    "name": "Leaf Eye Drop Earrings",
-    "cat": "earrings",
-    "price": 169,
-    "badge": null,
-    "img": "/images/products/52.webp",
-    "imgs": [
-      "/images/products/52.webp"
-    ],
-    "material": "Natural Baltic Amber · Enamel · Rose Gold",
-    "desc": "An enamelled eye-shaped clasp releases a glowing amber sphere — mystical and feminine.",
-    "props": {
-      "Stone": "Baltic Amber",
-      "Metal": "Rose Gold-Plated Silver",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 54,
-    "rec": "recSXt3rl13S1asVw",
-    "name": "Long Cascade Earrings",
-    "cat": "earrings",
-    "price": 155,
-    "badge": null,
-    "img": "/images/products/54.webp",
-    "imgs": [
-      "/images/products/54.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Elongated amber drops on fine silver chains — a cascade of ancient light.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 55,
-    "rec": "recy8sp8sxR3MjRLW",
-    "name": "Lotus Butterfly Ring",
-    "cat": "rings",
-    "price": 145,
-    "badge": null,
-    "img": "/images/products/55.webp",
-    "imgs": [
-      "/images/products/55.webp"
-    ],
-    "material": "Natural Butter Amber · 925 Sterling Silver & Gold",
-    "desc": "Wings of filigree silver, heart of butter amber — the sacred lotus butterfly.",
-    "props": {
-      "Stone": "Natural Butter Amber",
-      "Metal": "925 Sterling Silver + 18k Gold",
-      "Collection": "Wings"
-    }
-  },
-  {
-    "id": 56,
-    "rec": "recX5XdWWAU3lLTM6",
-    "name": "Marquise Eye Drop Earrings",
-    "cat": "earrings",
-    "price": 155,
-    "badge": null,
-    "img": "/images/products/56.webp",
-    "imgs": [
-      "/images/products/56.webp"
-    ],
-    "material": "Natural Cognac Amber · Oxidized 925 Sterling Silver & Gold",
-    "desc": "Almond-shaped cognac amber drops in oxidized silver with gold accents.",
-    "props": {
-      "Stone": "Cognac Baltic Amber",
-      "Metal": "Oxidized 925 Sterling Silver & Gold",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 57,
-    "rec": "recg9tM200rF4dk4Y",
-    "name": "Mosaic Flame",
-    "cat": "pendants",
-    "price": 49,
-    "badge": null,
-    "img": "/images/products/49479833.webp",
-    "imgs": [
-      "/images/products/49479833.webp"
-    ],
-    "material": "Natural Multi-Amber · 925 Sterling Silver",
-    "desc": "A flame of multicolor amber fragments — each piece a story, together a masterwork.",
-    "props": {
-      "Stone": "Multi-color Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Mosaic",
-      "Chain": "Not included"
-    }
-  },
-  {
-    "id": 58,
-    "rec": "recR94hA1XPvcqsIA",
-    "name": "Mosaic Teardrop Earrings",
-    "cat": "earrings",
-    "price": 135,
-    "badge": null,
-    "img": "/images/products/58.webp",
-    "imgs": [
-      "/images/products/58.webp"
-    ],
-    "material": "Natural Baltic Amber · Enamel · Rose Gold",
-    "desc": "Folk-art mosaic enamel surrounds a glowing amber cabochon in a sweeping teardrop frame.",
-    "props": {
-      "Stone": "Baltic Amber",
-      "Metal": "Rose Gold-Plated Silver",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 59,
-    "rec": "recfDyjFyNRyDa10y",
-    "name": "Multi-Stone Bar Hoop Earrings",
-    "cat": "earrings",
-    "price": 129,
-    "badge": null,
-    "img": "/images/products/59.webp",
-    "imgs": [
-      "/images/products/59.webp"
-    ],
-    "material": "Natural Multi-Amber · 925 Sterling Silver or Rose Gold",
-    "desc": "A bar of multicolor Baltic amber in a curved hoop — in silver and rose gold.",
-    "props": {
-      "Stone": "Multi-color Baltic Amber",
-      "Metal": "925 Sterling Silver · Rose Gold",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 60,
-    "rec": "recFnCuxZisDIhMTs",
-    "name": "Multi-Stone Link Bracelet",
-    "cat": "bracelets",
-    "price": 195,
-    "badge": null,
-    "img": "/images/products/60.webp",
-    "imgs": [
-      "/images/products/60.webp"
-    ],
-    "material": "Natural Multi-Amber · 925 Sterling Silver",
-    "desc": "Multiple amber tones linked in sterling silver — a spectrum of Baltic light on your wrist.",
-    "props": {
-      "Stone": "Multi-color Baltic Amber",
-      "Metal": "925 Sterling Silver"
-    }
-  },
-  {
-    "id": 61,
-    "rec": "recO6kNGlDoXuxfXR",
-    "name": "Multicolor Code Bracelet",
-    "cat": "bracelets",
-    "price": 179,
-    "badge": null,
-    "img": "/images/products/48121977.webp",
-    "imgs": [
-      "/images/products/48121977.webp"
-    ],
-    "material": "Natural Multi-Amber · 925 Sterling Silver",
-    "desc": "Rainbow amber beads on a sterling silver chain — a bracelet that speaks every language of light.",
-    "props": {
-      "Stone": "Multi-color Baltic Amber",
-      "Metal": "925 Sterling Silver"
-    }
-  },
-  {
-    "id": 62,
-    "rec": "recaU6bsiQ0MQ8q35",
-    "name": "Multicolor Code Earrings",
-    "cat": "earrings",
-    "price": 119,
-    "badge": null,
-    "img": "/images/products/48121965.webp",
-    "imgs": [
-      "/images/products/48121965.webp"
-    ],
-    "material": "Natural Multi-Amber · 925 Sterling Silver",
-    "desc": "Cherry, citrine, and green amber arranged in a mosaic — a secret code only you can read.",
-    "props": {
-      "Stone": "Multi-color Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Mosaic",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 63,
-    "rec": "recGQ6GMJ6MNe32aj",
-    "name": "Multicolor Code Ring",
-    "cat": "rings",
-    "price": 89,
-    "badge": null,
-    "img": "/images/products/48121923.webp",
-    "imgs": [
-      "/images/products/48121923.webp"
-    ],
-    "material": "Natural Multi-Amber · 925 Sterling Silver",
-    "desc": "A mosaic of amber tones — cherry, citrine, green — encoded in sterling silver. Every color tells a story.",
-    "props": {
-      "Stone": "Multi-color Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Mosaic"
-    }
-  },
-  {
-    "id": 64,
-    "rec": "rec0qv1uhIxsDYpWr",
-    "name": "Ocean's Soul",
-    "cat": "rings",
-    "price": 169,
-    "badge": null,
-    "img": "/images/products/48455169.webp",
-    "imgs": [
-      "/images/products/48455169.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Deep ocean blues meet warm amber in a sculptural silver setting. Rare and mesmerising.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Ocean"
-    }
-  },
-  {
-    "id": 65,
-    "rec": "recv54lXMZiJJLjIy",
-    "name": "Orbit Hoop Earrings",
-    "cat": "earrings",
-    "price": 149,
-    "badge": null,
-    "img": "/images/products/65.webp",
-    "imgs": [
-      "/images/products/65.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Amber stations orbiting a silver hoop — movement, light, and ancient earth energy.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Closure": "Click-lock"
-    }
-  },
-  {
-    "id": 66,
-    "rec": "reciXsVbLIhr6METq",
-    "name": "Oval Station Bracelet",
-    "cat": "bracelets",
-    "price": 165,
-    "badge": null,
-    "img": "/images/products/66.webp",
-    "imgs": [
-      "/images/products/66.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Oval amber cabochons spaced along a delicate silver chain — understated luxury.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver"
-    }
-  },
-  {
-    "id": 67,
-    "rec": "recrUFC3xjkMj2hUm",
-    "name": "Petal Drop Earrings",
-    "cat": "earrings",
-    "price": 125,
-    "badge": null,
-    "img": "/images/products/67.webp",
-    "imgs": [
-      "/images/products/67.webp"
-    ],
-    "material": "Natural Butter Amber · 925 Sterling Silver",
-    "desc": "Silver petals fold around butter amber drops — nature's most delicate jewelry.",
-    "props": {
-      "Stone": "Natural Butter Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Bloom",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 68,
-    "rec": "recKsTtcMXQpvTptn",
-    "name": "Rainbow Code",
-    "cat": "rings",
-    "price": 89,
-    "badge": null,
-    "img": "/images/products/48175549.webp",
-    "imgs": [
-      "/images/products/48175549.webp"
-    ],
-    "material": "Natural Multi-Amber · 925 Sterling Silver",
-    "desc": "A spectrum of amber tones arranged like a secret code in fine sterling silver. Playful and elegant.",
-    "props": {
-      "Stone": "Multi-color Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Mosaic"
-    }
-  },
-  {
-    "id": 69,
-    "rec": "recP137rHGvTt1l5q",
-    "name": "Raw Amber Cuff Bracelet",
-    "cat": "bracelets",
     "price": 229,
     "badge": null,
-    "img": "/images/products/69.webp",
-    "imgs": [
-      "/images/products/69.webp"
-    ],
-    "material": "Natural Raw Amber · 925 Sterling Silver",
-    "desc": "Unpolished raw amber set into a sculptural silver cuff — nature undisturbed.",
+    "img": "/images/earrings/sun-portal-earrings-yellow.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "Gate of the Sun: opens the way to light, warmth and new possibilities.",
     "props": {
-      "Stone": "Natural Raw Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Raw Nature"
+      "Stone": "Baltic Amber · Yellow",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Solar"
     }
   },
   {
-    "id": 70,
-    "rec": "recvb0tPwUA2mm4Yp",
-    "name": "Raw Amber Oval Ring",
-    "cat": "rings",
-    "price": 189,
-    "badge": null,
-    "img": "/images/products/70.webp",
-    "imgs": [
-      "/images/products/70.webp"
-    ],
-    "material": "Raw Natural Amber · 925 Sterling Silver",
-    "desc": "Unpolished raw Baltic amber in a long oval frame — nature exactly as found.",
-    "props": {
-      "Stone": "Raw Natural Amber",
-      "Metal": "925 Sterling Silver or 18k Gold",
-      "Collection": "Raw Nature"
-    }
-  },
-  {
-    "id": 71,
-    "rec": "recFwMMLUs30IAtG9",
-    "name": "Raw Triangle Ring",
-    "cat": "rings",
-    "price": 175,
-    "badge": null,
-    "img": "/images/products/71.webp",
-    "imgs": [
-      "/images/products/71.webp"
-    ],
-    "material": "Raw Natural Amber · 925 Sterling Silver",
-    "desc": "A bold triangle of raw amber revealing forty million years of Baltic forest.",
-    "props": {
-      "Stone": "Raw Natural Amber",
-      "Metal": "Sterling Silver or 18k Gold",
-      "Collection": "Raw Nature"
-    }
-  },
-  {
-    "id": 72,
-    "rec": "rechhwSFGomf0DEPS",
-    "name": "Round Stud Blue Earrings",
+    "id": 97,
+    "rec": "recmP8MGIclxqSlkM",
+    "name": "Sun Mosaic Earrings",
     "cat": "earrings",
-    "price": 89,
+    "price": 109,
     "badge": null,
-    "img": "/images/products/72.webp",
-    "imgs": [
-      "/images/products/72.webp"
-    ],
-    "material": "Natural Blue Amber · Rose Gold",
-    "desc": "Perfectly round blue amber studs in rose gold — rare, minimal, luminous.",
+    "img": "/images/earrings/sun-mosaic-earrings-mix.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "Sunlight set in a golden mosaic: creativity, joy and the courage to be bright.",
     "props": {
-      "Stone": "Natural Blue Amber",
-      "Metal": "18k Rose Gold-Plated Silver",
-      "Closure": "Push backs"
+      "Stone": "Baltic Amber · Mix",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Solar"
     }
   },
   {
-    "id": 73,
-    "rec": "recwob7eMTH76QdXz",
-    "name": "Round Stud Butter Earrings",
-    "cat": "earrings",
-    "price": 79,
-    "badge": null,
-    "img": "/images/products/73.webp",
-    "imgs": [
-      "/images/products/73.webp"
-    ],
-    "material": "Natural Butter Amber · Rose Gold",
-    "desc": "Classic round butter amber studs on rose gold — the perfect everyday amber earring.",
-    "props": {
-      "Stone": "Natural Butter Amber",
-      "Metal": "18k Rose Gold-Plated Silver",
-      "Closure": "Push backs"
-    }
-  },
-  {
-    "id": 74,
-    "rec": "rec9klCejgPIKNJoS",
-    "name": "Sacred Yoni Earrings",
-    "cat": "earrings",
-    "price": 225,
-    "badge": null,
-    "img": "/images/products/48060929.webp",
-    "imgs": [
-      "/images/products/48060929.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Feminine sacred geometry in premium amber and sterling silver. A collector's statement piece.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Sacred",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 75,
-    "rec": "rec8lFwlpIl353xva",
-    "name": "Sacred Yoni Ring",
+    "id": 98,
+    "rec": "rec7Ak1aHZj9l0eHQ",
+    "name": "Night Sky Ring",
     "cat": "rings",
-    "price": 139,
+    "price": 69,
     "badge": null,
-    "img": "/images/products/48060935.webp",
-    "imgs": [
-      "/images/products/48060935.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "A sacred feminine symbol in amber and sterling silver. Carries the energy of creation and inner light.",
+    "img": "/images/rings/night-sky-ring.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rhodium-Plated",
+    "desc": "Deep night amber in a crown of stars: brings calm, protection of dreams and quiet inner strength.",
     "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
+      "Stone": "Baltic Amber · Dark Blue Marble",
+      "Metal": "925 Sterling Silver, Rhodium-Plated",
       "Collection": "Sacred"
     }
   },
   {
-    "id": 76,
-    "rec": "rec7LHTab7UUN7rP5",
-    "name": "Sculptural Drop Earrings",
+    "id": 99,
+    "rec": "recqtfNJOx9V24uJ7",
+    "name": "Night Sky Earrings",
+    "cat": "earrings",
+    "price": 99,
+    "badge": null,
+    "img": "/images/earrings/night-sky-earrings.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rhodium-Plated",
+    "desc": "Deep night amber in a crown of stars: brings calm, protection of dreams and quiet inner strength.",
+    "props": {
+      "Stone": "Baltic Amber · Dark Blue Marble",
+      "Metal": "925 Sterling Silver, Rhodium-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 100,
+    "rec": "recxfUqi0z1u6HsgU",
+    "name": "Fruit of the Sun Earrings",
+    "cat": "earrings",
+    "price": 289,
+    "badge": null,
+    "img": "/images/earrings/fruit-of-the-sun-earrings-yellow.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A golden blossom ripened in sunlight: brings abundance, sweetness of life and the joy of flourishing.",
+    "props": {
+      "Stone": "Baltic Amber · Yellow",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 101,
+    "rec": "rec5VKzI04FiAz4sc",
+    "name": "Fruit of the Sun Pendant",
+    "cat": "pendants",
+    "price": 149,
+    "badge": null,
+    "img": "/images/pendants/fruit-of-the-sun-pendant-yellow.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A golden blossom ripened in sunlight: brings abundance, sweetness of life and the joy of flourishing.",
+    "props": {
+      "Stone": "Baltic Amber · Yellow",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 102,
+    "rec": "recnI951Kp0oa2kil",
+    "name": "Soul of the Butterfly Ring",
+    "cat": "rings",
+    "price": 89,
+    "badge": null,
+    "img": "/images/rings/soul-of-the-butterfly-ring-milky.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver (999) & 18K Gold-Plated",
+    "desc": "A symbol of transformation: lightness, freedom and the courage to spread your wings towards the new.",
+    "props": {
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, Fine Silver (999) & 18K Gold-Plated",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 103,
+    "rec": "recUygkIwFvGuK58I",
+    "name": "Eternity Earrings · Silver",
+    "cat": "earrings",
+    "price": 139,
+    "badge": null,
+    "img": "/images/earrings/eternity-earrings-silver.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rhodium-Plated",
+    "desc": "A drop of ancient sunlight in a halo of light: brings lasting love, harmony and faith in your path.",
+    "props": {
+      "Stone": "Baltic Amber",
+      "Metal": "925 Sterling Silver, Rhodium-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 104,
+    "rec": "rec2VsXnwGrfJAmJ1",
+    "name": "Eternity Ring · Silver",
+    "cat": "rings",
+    "price": 79,
+    "badge": null,
+    "img": "/images/rings/eternity-ring-silver.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rhodium-Plated",
+    "desc": "A drop of ancient sunlight in a halo of light: brings lasting love, harmony and faith in your path.",
+    "props": {
+      "Stone": "Baltic Amber",
+      "Metal": "925 Sterling Silver, Rhodium-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 105,
+    "rec": "rec4Gbd2Crz4G1oac",
+    "name": "Eternity Earrings · Gold",
+    "cat": "earrings",
+    "price": 139,
+    "badge": null,
+    "img": "/images/earrings/eternity-earrings-gold.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "A drop of ancient sunlight in a halo of light: brings lasting love, harmony and faith in your path.",
+    "props": {
+      "Stone": "Baltic Amber",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 106,
+    "rec": "rec6GP1BippjOUpjZ",
+    "name": "Eternity Ring · Gold",
+    "cat": "rings",
+    "price": 79,
+    "badge": null,
+    "img": "/images/rings/eternity-ring-gold.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "A drop of ancient sunlight in a halo of light: brings lasting love, harmony and faith in your path.",
+    "props": {
+      "Stone": "Baltic Amber",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 107,
+    "rec": "rec3fqqX5bkHPQOrI",
+    "name": "Soul of the Butterfly Earrings",
+    "cat": "earrings",
+    "price": 139,
+    "badge": null,
+    "img": "/images/earrings/soul-of-the-butterfly-earrings-milky.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver (999) & 18K Gold-Plated",
+    "desc": "A symbol of transformation: lightness, freedom and the courage to spread your wings towards the new.",
+    "props": {
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, Fine Silver (999) & 18K Gold-Plated",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 108,
+    "rec": "recNjkXYjcm7r8yVT",
+    "name": "Sacred Yoni Ring · Emerald",
+    "cat": "rings",
+    "price": 129,
+    "badge": null,
+    "img": "/images/rings/sacred-yoni-ring-emerald.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver (999) & 18K Gold-Plated",
+    "desc": "A symbol of the feminine principle: creation, vital force and natural magnetism.",
+    "props": {
+      "Stone": "Baltic Amber · Emerald",
+      "Metal": "925 Sterling Silver, Fine Silver (999) & 18K Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 109,
+    "rec": "recAFGPGjl8mLm1ZM",
+    "name": "Sacred Yoni Earrings · Emerald",
+    "cat": "earrings",
+    "price": 209,
+    "badge": null,
+    "img": "/images/earrings/sacred-yoni-earrings-emerald.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver (999) & 18K Gold-Plated",
+    "desc": "A symbol of the feminine principle: creation, vital force and natural magnetism.",
+    "props": {
+      "Stone": "Baltic Amber · Emerald",
+      "Metal": "925 Sterling Silver, Fine Silver (999) & 18K Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 110,
+    "rec": "recPIE7g4QBf20FlC",
+    "name": "Sacred Rose Ring",
+    "cat": "rings",
+    "price": 109,
+    "badge": null,
+    "img": "/images/rings/sacred-rose-ring-red.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver (999) & 18K Gold-Plated",
+    "desc": "A symbol of love blooming in the warmth of amber: brings femininity, attraction and gentle inner strength.",
+    "props": {
+      "Stone": "Baltic Amber · Red",
+      "Metal": "925 Sterling Silver, Fine Silver (999) & 18K Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 111,
+    "rec": "recIO4ktTD3bVh3CV",
+    "name": "Sacred Rose Earrings",
     "cat": "earrings",
     "price": 169,
     "badge": null,
-    "img": "/images/products/76.webp",
-    "imgs": [
-      "/images/products/76.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Abstract sculptural silver forms with amber accents — art and adornment as one.",
+    "img": "/images/earrings/sacred-rose-earrings-red.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver (999) & 18K Gold-Plated",
+    "desc": "A symbol of love blooming in the warmth of amber: brings femininity, attraction and gentle inner strength.",
     "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Closure": "Lever backs"
+      "Stone": "Baltic Amber · Red",
+      "Metal": "925 Sterling Silver, Fine Silver (999) & 18K Gold-Plated",
+      "Collection": "Sacred"
     }
   },
   {
-    "id": 77,
-    "rec": "recsh3QphsntolHDV",
-    "name": "Silver Medallion Drop Earrings",
+    "id": 112,
+    "rec": "rectkt7Up9tETzBd6",
+    "name": "Empire of the Sun Earrings",
     "cat": "earrings",
-    "price": 155,
+    "price": 169,
     "badge": null,
-    "img": "/images/products/77.webp",
-    "imgs": [
-      "/images/products/77.webp"
-    ],
-    "material": "Natural Citrine Amber · 925 Sterling Silver",
-    "desc": "Filigree silver medallions suspending citrine amber teardrops — old world elegance reborn.",
+    "img": "/images/earrings/empire-of-the-sun-earrings-milky.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "Amber in an endless ancient pattern: brings inner power, confidence and the dignity of a queen.",
     "props": {
-      "Stone": "Citrine Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 78,
-    "rec": "rec4k4aaWrehmHfRc",
-    "name": "Solar Eclipse",
-    "cat": "rings",
-    "price": 129,
-    "badge": null,
-    "img": "/images/products/48121937.webp",
-    "imgs": [
-      "/images/products/48121937.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "A perfect circle of dark amber ringed by silver — the rare beauty of a solar eclipse captured in stone.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
       "Collection": "Solar"
     }
   },
   {
-    "id": 79,
-    "rec": "recbsdeyK7XJ8aaf4",
-    "name": "Solar Serpent Earrings",
+    "id": 113,
+    "rec": "recRSId0fNY6QTwQD",
+    "name": "Circle of the Sun Ring",
+    "cat": "rings",
+    "price": 189,
+    "badge": null,
+    "img": "/images/rings/circle-of-the-sun-ring-honey.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A symbol of life's fullness: solar energy, prosperity and a radiance everyone notices.",
+    "props": {
+      "Stone": "Baltic Amber · Honey",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 114,
+    "rec": "reclpnD3rXk9lGAuM",
+    "name": "Circle of the Sun Earrings",
     "cat": "earrings",
+    "price": 269,
+    "badge": null,
+    "img": "/images/earrings/circle-of-the-sun-earrings-honey.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A symbol of life's fullness: solar energy, prosperity and a radiance everyone notices.",
+    "props": {
+      "Stone": "Baltic Amber · Honey",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 115,
+    "rec": "recLA4wSPC9q4AkwM",
+    "name": "Amber Moon Ring",
+    "cat": "rings",
+    "price": 179,
+    "badge": null,
+    "img": "/images/rings/amber-moon-ring-white.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "A symbol of night light: brings calm, intuition and quiet feminine strength.",
+    "props": {
+      "Stone": "Baltic Amber · White",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 116,
+    "rec": "recvo6JDSuY8o1vBa",
+    "name": "Amber Moon Earrings",
+    "cat": "earrings",
+    "price": 269,
+    "badge": null,
+    "img": "/images/earrings/amber-moon-earrings-white.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "A symbol of night light: brings calm, intuition and quiet feminine strength.",
+    "props": {
+      "Stone": "Baltic Amber · White",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 117,
+    "rec": "rec0JSDXTiaiYLpMn",
+    "name": "Sacred Stream Ring · Blue",
+    "cat": "rings",
     "price": 129,
     "badge": null,
-    "img": "/images/products/48121961.webp",
-    "imgs": [
-      "/images/products/48121961.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Twin serpents of silver descend from amber crowns — ancient guardians, modern statement.",
+    "img": "/images/rings/sacred-stream-ring-blue.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A symbol of life's flow: brings purification, renewal and ease of change.",
     "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Solar",
-      "Closure": "Lever backs"
+      "Stone": "Baltic Amber · Blue",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Sacred"
     }
   },
   {
-    "id": 80,
-    "rec": "recqzmcptykO6gvap",
-    "name": "Solar Serpent Pendant",
-    "cat": "pendants",
-    "price": 99,
+    "id": 118,
+    "rec": "recO2qWdQM1p0GRA3",
+    "name": "Sacred Stream Earrings · Blue",
+    "cat": "earrings",
+    "price": 199,
     "badge": null,
-    "img": "/images/products/48121973.webp",
-    "imgs": [
-      "/images/products/48121973.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "A coiled serpent holds amber in its embrace — transformation, renewal, ancient wisdom.",
+    "img": "/images/earrings/sacred-stream-earrings-blue.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A symbol of life's flow: brings purification, renewal and ease of change.",
     "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Solar",
-      "Chain": "Not included"
+      "Stone": "Baltic Amber · Blue",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Sacred"
     }
   },
   {
-    "id": 81,
-    "rec": "recASRhTgX5TUwh6m",
-    "name": "Solar Serpent Ring",
+    "id": 119,
+    "rec": "recfGxbgpiG9ndUgD",
+    "name": "Sacred Stream Ring · Beige",
+    "cat": "rings",
+    "price": 129,
+    "badge": null,
+    "img": "/images/rings/sacred-stream-ring-beige.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A symbol of life's flow: brings purification, renewal and ease of change.",
+    "props": {
+      "Stone": "Baltic Amber · Beige",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 120,
+    "rec": "recgIxf6VSQl2ryZN",
+    "name": "Sacred Stream Earrings · Beige",
+    "cat": "earrings",
+    "price": 199,
+    "badge": null,
+    "img": "/images/earrings/sacred-stream-earrings-beige.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A symbol of life's flow: brings purification, renewal and ease of change.",
+    "props": {
+      "Stone": "Baltic Amber · Beige",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 121,
+    "rec": "recAjDwyocVxwLujr",
+    "name": "Solar Eclipse Ring",
+    "cat": "rings",
+    "price": 139,
+    "badge": null,
+    "img": "/images/rings/solar-eclipse-ring-gold.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A rare union of light and shadow: brings inner balance, depth and warm self-confidence.",
+    "props": {
+      "Stone": "Baltic Amber",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 122,
+    "rec": "recB6VILPC22hp9wN",
+    "name": "Solar Eclipse Earrings",
+    "cat": "earrings",
+    "price": 189,
+    "badge": null,
+    "img": "/images/earrings/solar-eclipse-earrings-gold.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A rare union of light and shadow: brings inner balance, depth and warm self-confidence.",
+    "props": {
+      "Stone": "Baltic Amber",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 123,
+    "rec": "recv0BTEa3XXEbM62",
+    "name": "Ocean's Soul Ring",
+    "cat": "rings",
+    "price": 159,
+    "badge": null,
+    "img": "/images/rings/ocean-s-soul-ring-blue.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rhodium-Plated",
+    "desc": "A symbol of depth and peace: calm, inner strength and the art of flowing easily with life.",
+    "props": {
+      "Stone": "Baltic Amber · Blue",
+      "Metal": "925 Sterling Silver, Rhodium-Plated",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 124,
+    "rec": "recCxaPhBqPkBYnJj",
+    "name": "Ocean's Soul Earrings",
+    "cat": "earrings",
+    "price": 239,
+    "badge": null,
+    "img": "/images/earrings/ocean-s-soul-earrings-blue.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rhodium-Plated",
+    "desc": "A symbol of depth and peace: calm, inner strength and the art of flowing easily with life.",
+    "props": {
+      "Stone": "Baltic Amber · Blue",
+      "Metal": "925 Sterling Silver, Rhodium-Plated",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 125,
+    "rec": "recp1JZiPh6BEIMwA",
+    "name": "Honey Moon Earrings",
+    "cat": "earrings",
+    "price": 119,
+    "badge": null,
+    "img": "/images/earrings/honey-moon-earrings-white.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "A round drop of milky amber holding gentle sunlight: brings tenderness, calm and sweet harmony.",
+    "props": {
+      "Stone": "Baltic Amber · White",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 126,
+    "rec": "recoeuAabDmMlydev",
+    "name": "Waxing Moon Earrings · Mix",
+    "cat": "earrings",
+    "price": 79,
+    "badge": null,
+    "img": "/images/earrings/waxing-moon-earrings-mix.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver-Plated (999)",
+    "desc": "A symbol of the waxing moon: new beginnings, wishes coming true and strength that grows with every day.",
+    "props": {
+      "Stone": "Baltic Amber · Mix",
+      "Metal": "925 Sterling Silver, Fine Silver-Plated (999)",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 127,
+    "rec": "rec2JRHlacAbxcGpr",
+    "name": "Waxing Moon Ring · Mix",
+    "cat": "rings",
+    "price": 59,
+    "badge": null,
+    "img": "/images/rings/waxing-moon-ring-mix.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A symbol of the waxing moon: new beginnings, wishes coming true and strength that grows with every day.",
+    "props": {
+      "Stone": "Baltic Amber · Mix",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 128,
+    "rec": "recMJft7LbzHwVd64",
+    "name": "Waxing Moon Ring · Lemon",
+    "cat": "rings",
+    "price": 59,
+    "badge": null,
+    "img": "/images/rings/waxing-moon-ring-lemon.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A symbol of the waxing moon: new beginnings, wishes coming true and strength that grows with every day.",
+    "props": {
+      "Stone": "Baltic Amber · Lemon",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 129,
+    "rec": "recBTSNyXa8j4ikT8",
+    "name": "Waxing Moon Earrings · Lemon",
+    "cat": "earrings",
+    "price": 79,
+    "badge": null,
+    "img": "/images/earrings/waxing-moon-earrings-lemon.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A symbol of the waxing moon: new beginnings, wishes coming true and strength that grows with every day.",
+    "props": {
+      "Stone": "Baltic Amber · Lemon",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 130,
+    "rec": "recY6n1C85uU1Qvaf",
+    "name": "Solar Sphere Ring · Red",
+    "cat": "rings",
+    "price": 59,
+    "badge": null,
+    "img": "/images/rings/solar-sphere-ring-red.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "A drop of sunlight in warm amber: brings light, freshness and harmony.",
+    "props": {
+      "Stone": "Baltic Amber · Red",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 131,
+    "rec": "recQmYEjR2kVvxhu6",
+    "name": "Solar Sphere Ring · Milky",
+    "cat": "rings",
+    "price": 59,
+    "badge": null,
+    "img": "/images/rings/solar-sphere-ring-milky.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver-Plated (999)",
+    "desc": "A drop of sunlight in warm amber: brings light, freshness and harmony.",
+    "props": {
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, Fine Silver-Plated (999)",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 132,
+    "rec": "recCqTnElLr5kP6Jk",
+    "name": "Solar Sphere Earrings",
+    "cat": "earrings",
+    "price": 49,
+    "badge": null,
+    "img": "/images/earrings/solar-sphere-earrings-blue.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "A drop of sunlight in warm amber: brings light, freshness and harmony.",
+    "props": {
+      "Stone": "Baltic Amber · Blue",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 133,
+    "rec": "recmrCKYGVBwPY7JW",
+    "name": "Dance of Fire Ring · Red",
     "cat": "rings",
     "price": 69,
     "badge": null,
-    "img": "/images/products/48121829.webp",
-    "imgs": [
-      "/images/products/48121829.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "A serpent of silver coils gracefully around warm amber — a symbol of transformation and ancient power.",
+    "img": "/images/rings/dance-of-fire-ring-red.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver-Plated (999)",
+    "desc": "Amber holding the warmth of an ancient flame: brings passion, vitality and the courage to shine.",
     "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
+      "Stone": "Baltic Amber · Red",
+      "Metal": "925 Sterling Silver, Fine Silver-Plated (999)",
       "Collection": "Solar"
     }
   },
   {
-    "id": 82,
-    "rec": "recxNH1HoPING4gB3",
-    "name": "Solar Thread Ring",
+    "id": 134,
+    "rec": "recS1WtUQYlIhm1Sp",
+    "name": "Dance of Fire Earrings · Red",
+    "cat": "earrings",
+    "price": 69,
+    "badge": null,
+    "img": "/images/earrings/dance-of-fire-earrings-red.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rhodium-Plated",
+    "desc": "Amber holding the warmth of an ancient flame: brings passion, vitality and the courage to shine.",
+    "props": {
+      "Stone": "Baltic Amber · Red",
+      "Metal": "925 Sterling Silver, Rhodium-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 135,
+    "rec": "recPK6uz19YAsgDZG",
+    "name": "Dance of Fire Ring · Milky",
     "cat": "rings",
-    "price": 99,
+    "price": 69,
     "badge": null,
-    "img": "/images/products/48121823.webp",
-    "imgs": [
-      "/images/products/48121823.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Fine threads of sterling silver weave around a central amber stone like rays of the sun.",
+    "img": "/images/rings/dance-of-fire-ring-milky.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "Amber holding the warmth of an ancient flame: brings passion, vitality and the courage to shine.",
     "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
       "Collection": "Solar"
     }
   },
   {
-    "id": 83,
-    "rec": "recgexkAYOwC31QrY",
-    "name": "Solar Thread Earrings",
+    "id": 136,
+    "rec": "recOftsPaALCWj1ZI",
+    "name": "Dance of Fire Earrings · Milky",
     "cat": "earrings",
-    "price": 159,
+    "price": 69,
     "badge": null,
-    "img": "/images/products/48121843.webp",
-    "imgs": [
-      "/images/products/48121843.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Delicate silver threads weave around amber drops — the sun's rays made wearable.",
+    "img": "/images/earrings/dance-of-fire-earrings-milky.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "Amber holding the warmth of an ancient flame: brings passion, vitality and the courage to shine.",
     "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Solar",
-      "Closure": "Lever backs"
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Solar"
     }
   },
   {
-    "id": 84,
-    "rec": "recMJGwaEfzIu38yz",
-    "name": "Spiral Orbit Earrings",
-    "cat": "earrings",
-    "price": 159,
-    "badge": null,
-    "img": "/images/products/84.webp",
-    "imgs": [
-      "/images/products/84.webp"
-    ],
-    "material": "Natural Green Amber · Oxidized 925 Sterling Silver & Gold",
-    "desc": "Concentric spirals of oxidized silver and gold orbit a glowing green amber center.",
-    "props": {
-      "Stone": "Green Baltic Amber",
-      "Metal": "Oxidized 925 Sterling Silver & Gold",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 85,
-    "rec": "recdhnP0KPEVHeZLQ",
-    "name": "Sterling Silver Cable Chain",
-    "cat": "chains",
+    "id": 137,
+    "rec": "recgm12YNQ9HjAptn",
+    "name": "Tear of Fire Ring",
+    "cat": "rings",
     "price": 89,
     "badge": null,
-    "img": "/images/products/85.webp",
-    "imgs": [
-      "/images/products/85.webp"
-    ],
-    "material": "925 Sterling Silver",
-    "desc": "A classic cable chain in polished sterling silver. Available in 40, 45 and 50 cm lengths. Perfect for any pendant.",
+    "img": "/images/rings/tear-of-fire-ring-red.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "A drop of cognac amber in a flame of gold: kindles your inner fire, courage and the strength to change.",
     "props": {
-      "Metal": "925 Sterling Silver"
+      "Stone": "Baltic Amber · Red",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Solar"
     }
   },
   {
-    "id": 86,
-    "rec": "recQgZ7I6zS3pfdVV",
-    "name": "Sunburst Tassel Earrings",
-    "cat": "earrings",
-    "price": 175,
-    "badge": null,
-    "img": "/images/products/86.webp",
-    "imgs": [
-      "/images/products/86.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "A sunburst of silver rays crowns a cascade of amber tassels — bold sculptural design.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Closure": "Lever backs"
-    }
-  },
-  {
-    "id": 87,
-    "rec": "recPO6Lou7DyGsfWq",
-    "name": "Sunrise Bracelet",
-    "cat": "bracelets",
-    "price": 148,
-    "badge": null,
-    "img": "/images/products/87.webp",
-    "imgs": [
-      "/images/products/87.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Honey amber beads in graduating tones on a delicate silver chain.",
-    "props": {
-      "Stone": "Natural Honey Amber",
-      "Metal": "925 Sterling Silver"
-    }
-  },
-  {
-    "id": 88,
-    "rec": "reca8FybhLYgSQl0n",
-    "name": "Teardrop Leaf Ring",
-    "cat": "rings",
-    "price": 95,
-    "badge": null,
-    "img": "/images/products/88.webp",
-    "imgs": [
-      "/images/products/88.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver & Gold",
-    "desc": "A teardrop of hammered silver cradles cognac amber on a sculptural band.",
-    "props": {
-      "Stone": "Natural Cognac Amber",
-      "Metal": "925 Sterling Silver + 18k Gold",
-      "Collection": "Nature"
-    }
-  },
-  {
-    "id": 89,
-    "rec": "recIlNpip3xVpXg9k",
-    "name": "Temple of Light",
-    "cat": "pendants",
-    "price": 129,
-    "badge": null,
-    "img": "/images/products/48121931.webp",
-    "imgs": [
-      "/images/products/48121931.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Inspired by the temples of Bali — ornate silver architecture surrounding a glowing amber core.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Temple",
-      "Chain": "Not included"
-    }
-  },
-  {
-    "id": 90,
-    "rec": "recHofC7frPReQ7n6",
-    "name": "The Guardian",
-    "cat": "pendants",
-    "price": 149,
-    "badge": null,
-    "img": "/images/products/48454709.webp",
-    "imgs": [
-      "/images/products/48454709.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "An ancient guardian symbol in amber and silver — worn for protection on your journey.",
-    "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Collection": "Sacred",
-      "Chain": "Not included"
-    }
-  },
-  {
-    "id": 91,
-    "rec": "recMWcch8ogZFNQKu",
-    "name": "Three-Petal Amber Earrings",
+    "id": 138,
+    "rec": "rec6xTLJiM6OFrDx3",
+    "name": "Tear of Fire Earrings",
     "cat": "earrings",
     "price": 109,
     "badge": null,
-    "img": "/images/products/91.webp",
-    "imgs": [
-      "/images/products/91.webp"
-    ],
-    "material": "Natural Multi-Amber · 925 Sterling Silver",
-    "desc": "Three marquise petals of cherry, citrine and green amber fan from a silver stem.",
+    "img": "/images/earrings/tear-of-fire-earrings-red.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "A drop of cognac amber in a flame of gold: kindles your inner fire, courage and the strength to change.",
     "props": {
-      "Stone": "Multi-color Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Closure": "Lever backs"
+      "Stone": "Baltic Amber · Red",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Solar"
     }
   },
   {
-    "id": 92,
-    "rec": "rechRXy5XsVt0Wodj",
-    "name": "Triple Stone Drop Earrings",
+    "id": 139,
+    "rec": "recCq6Rl2wHDXlG07",
+    "name": "Solar Serpent Ring · Milky",
+    "cat": "rings",
+    "price": 89,
+    "badge": null,
+    "img": "/images/rings/solar-serpent-ring-milky.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver (999) & 18K Gold-Plated",
+    "desc": "A symbol of wisdom and renewal: feminine magnetism and the art of changing while staying true to yourself.",
+    "props": {
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, Fine Silver (999) & 18K Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 140,
+    "rec": "recfdmuG94dc64qGu",
+    "name": "Solar Serpent Earrings · Milky",
+    "cat": "earrings",
+    "price": 129,
+    "badge": null,
+    "img": "/images/earrings/solar-serpent-earrings-milky.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver (999) & 18K Gold-Plated",
+    "desc": "A symbol of wisdom and renewal: feminine magnetism and the art of changing while staying true to yourself.",
+    "props": {
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, Fine Silver (999) & 18K Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 141,
+    "rec": "recXXvNxvMnmuEr1L",
+    "name": "Solar Serpent Pendant · Milky",
+    "cat": "pendants",
+    "price": 109,
+    "badge": null,
+    "img": "/images/pendants/solar-serpent-pendant-milky.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver (999) & 18K Gold-Plated",
+    "desc": "A symbol of wisdom and renewal: feminine magnetism and the art of changing while staying true to yourself.",
+    "props": {
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, Fine Silver (999) & 18K Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 142,
+    "rec": "recQyJFTuRSSmX5cQ",
+    "name": "Solar Serpent Ring · Turquoise",
+    "cat": "rings",
+    "price": 89,
+    "badge": null,
+    "img": "/images/rings/solar-serpent-ring-turquoise.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "A symbol of wisdom and renewal: feminine magnetism and the art of changing while staying true to yourself.",
+    "props": {
+      "Stone": "Baltic Amber · Turquoise",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 143,
+    "rec": "recaqrkiVi0KcRXgZ",
+    "name": "Solar Serpent Earrings · Turquoise",
+    "cat": "earrings",
+    "price": 129,
+    "badge": null,
+    "img": "/images/earrings/solar-serpent-earrings-turquoise.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "A symbol of wisdom and renewal: feminine magnetism and the art of changing while staying true to yourself.",
+    "props": {
+      "Stone": "Baltic Amber · Turquoise",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 144,
+    "rec": "recYpumu74oBMX3MF",
+    "name": "Solar Serpent Pendant · Turquoise",
+    "cat": "pendants",
+    "price": 109,
+    "badge": null,
+    "img": "/images/pendants/solar-serpent-pendant-turquoise.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "A symbol of wisdom and renewal: feminine magnetism and the art of changing while staying true to yourself.",
+    "props": {
+      "Stone": "Baltic Amber · Turquoise",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 145,
+    "rec": "recrlev8Zfog01are",
+    "name": "Eternal Spiral Ring",
+    "cat": "rings",
+    "price": 189,
+    "badge": null,
+    "img": "/images/rings/eternal-spiral-ring-green.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "A spiral of life and eternal energy: a powerful symbol of transformation.",
+    "props": {
+      "Stone": "Baltic Amber · Green",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 146,
+    "rec": "recNdo2EYg6rVZxXx",
+    "name": "Eternal Spiral Earrings",
+    "cat": "earrings",
+    "price": 159,
+    "badge": null,
+    "img": "/images/earrings/eternal-spiral-earrings-green.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "A spiral of life and eternal energy: a powerful symbol of transformation.",
+    "props": {
+      "Stone": "Baltic Amber · Green",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 147,
+    "rec": "recoHK7SfSEfn3hLL",
+    "name": "Bloom of Light Ring",
+    "cat": "rings",
+    "price": 79,
+    "badge": null,
+    "img": "/images/rings/bloom-of-light-ring-mix.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver-Plated (999)",
+    "desc": "A flower of three ambers — lemon, green and cherry: brings joy, renewal and the warmth of a sunny day.",
+    "props": {
+      "Stone": "Baltic Amber · Mix",
+      "Metal": "925 Sterling Silver, Fine Silver-Plated (999)",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 148,
+    "rec": "recN70AkEenNB3QbM",
+    "name": "Bloom of Light Earrings",
+    "cat": "earrings",
+    "price": 99,
+    "badge": null,
+    "img": "/images/earrings/bloom-of-light-earrings-mix.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver-Plated (999)",
+    "desc": "A flower of three ambers — lemon, green and cherry: brings joy, renewal and the warmth of a sunny day.",
+    "props": {
+      "Stone": "Baltic Amber · Mix",
+      "Metal": "925 Sterling Silver, Fine Silver-Plated (999)",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 149,
+    "rec": "recFLVa3m3FurnndV",
+    "name": "Multicolor Code Ring",
+    "cat": "rings",
+    "price": 99,
+    "badge": null,
+    "img": "/images/rings/multicolor-code-ring-mix.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "Three stones, three facets of your power: love, light and inner harmony united as one.",
+    "props": {
+      "Stone": "Baltic Amber · Mix",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 150,
+    "rec": "recerwkPA8R2RUDQn",
+    "name": "Mosaic Flame Ring",
+    "cat": "rings",
+    "price": 89,
+    "badge": null,
+    "img": "/images/rings/mosaic-flame-ring-milky.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A sun-warm amber heart in petals of sky-blue enamel: brings lightness, inspiration and the joy of colour.",
+    "props": {
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 151,
+    "rec": "reczC76EXB4VAyr1h",
+    "name": "Amber Blossom Ring",
+    "cat": "rings",
+    "price": 79,
+    "badge": null,
+    "img": "/images/rings/amber-blossom-ring-turquoise.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A symbol of spring blossoming: tenderness, inspiration and new life in every day.",
+    "props": {
+      "Stone": "Baltic Amber · Turquoise",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 152,
+    "rec": "rec9j63ngPeH9NrRI",
+    "name": "Amber Blossom Earrings",
+    "cat": "earrings",
+    "price": 119,
+    "badge": null,
+    "img": "/images/earrings/amber-blossom-earrings-turquoise.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A symbol of spring blossoming: tenderness, inspiration and new life in every day.",
+    "props": {
+      "Stone": "Baltic Amber · Turquoise",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 153,
+    "rec": "recP65qmbOT6qYuvl",
+    "name": "Magic Crab Ring · Cognac",
+    "cat": "rings",
+    "price": 99,
+    "badge": null,
+    "img": "/images/rings/magic-crab-ring-cognac.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "A guardian between sea and earth in solar amber: brings grounding, protection and the courage to follow your own path.",
+    "props": {
+      "Stone": "Baltic Amber · Cognac",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 154,
+    "rec": "recPrarkvsAUiVdrp",
+    "name": "Magic Crab Earrings · Cognac",
+    "cat": "earrings",
+    "price": 89,
+    "badge": null,
+    "img": "/images/earrings/magic-crab-earrings-cognac.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "A guardian between sea and earth in solar amber: brings grounding, protection and the courage to follow your own path.",
+    "props": {
+      "Stone": "Baltic Amber · Cognac",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 155,
+    "rec": "recgf1j2YOZLGMhNc",
+    "name": "Magic Crab Ring · White",
+    "cat": "rings",
+    "price": 99,
+    "badge": null,
+    "img": "/images/rings/magic-crab-ring-white.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "A guardian between sea and earth in solar amber: brings grounding, protection and the courage to follow your own path.",
+    "props": {
+      "Stone": "Baltic Amber · White",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 156,
+    "rec": "recCr4gqcm6HaK52p",
+    "name": "Magic Crab Earrings · White",
+    "cat": "earrings",
+    "price": 89,
+    "badge": null,
+    "img": "/images/earrings/magic-crab-earrings-white.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "A guardian between sea and earth in solar amber: brings grounding, protection and the courage to follow your own path.",
+    "props": {
+      "Stone": "Baltic Amber · White",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 157,
+    "rec": "recU3WRJShbQf2E0C",
+    "name": "Magic Crab Ring · Green",
+    "cat": "rings",
+    "price": 99,
+    "badge": null,
+    "img": "/images/rings/magic-crab-ring-green.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "A guardian between sea and earth in solar amber: brings grounding, protection and the courage to follow your own path.",
+    "props": {
+      "Stone": "Baltic Amber · Green",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 158,
+    "rec": "rechoz3htX14Otssu",
+    "name": "Magic Crab Earrings · Green",
+    "cat": "earrings",
+    "price": 89,
+    "badge": null,
+    "img": "/images/earrings/magic-crab-earrings-green.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "A guardian between sea and earth in solar amber: brings grounding, protection and the courage to follow your own path.",
+    "props": {
+      "Stone": "Baltic Amber · Green",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 159,
+    "rec": "rec5SZy6onx2iulPR",
+    "name": "All-Seeing Eye Ring · Milky",
+    "cat": "rings",
+    "price": 149,
+    "badge": null,
+    "img": "/images/rings/all-seeing-eye-ring-milky.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "The eye that sees the essence: protection, clarity and trust in your intuition.",
+    "props": {
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 160,
+    "rec": "recgGr1qQlUfDsCVi",
+    "name": "All-Seeing Eye Earrings · Milky",
     "cat": "earrings",
     "price": 149,
     "badge": null,
-    "img": "/images/products/92.webp",
-    "imgs": [
-      "/images/products/92.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Three polished amber boulders linked in a long, swaying silver drop — green or blue.",
+    "img": "/images/earrings/all-seeing-eye-earrings-milky.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "The eye that sees the essence: protection, clarity and trust in your intuition.",
     "props": {
-      "Stone": "Baltic Amber",
-      "Metal": "925 Sterling Silver",
-      "Closure": "Lever backs"
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Sacred"
     }
   },
   {
-    "id": 93,
-    "rec": "recikcvr1ixekIuOx",
-    "name": "Wave Filigree Drop Earrings",
+    "id": 161,
+    "rec": "recXJGZduKN9Iz0aw",
+    "name": "All-Seeing Eye Ring · Cognac",
+    "cat": "rings",
+    "price": 149,
+    "badge": null,
+    "img": "/images/rings/all-seeing-eye-ring-cognac.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "The eye that sees the essence: protection, clarity and trust in your intuition.",
+    "props": {
+      "Stone": "Baltic Amber · Cognac",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 162,
+    "rec": "recwTNScx2AS8MVn2",
+    "name": "All-Seeing Eye Earrings · Cognac",
     "cat": "earrings",
-    "price": 185,
+    "price": 149,
     "badge": null,
-    "img": "/images/products/93.webp",
-    "imgs": [
-      "/images/products/93.webp"
-    ],
-    "material": "Natural Baltic Amber · Oxidized 925 Sterling Silver · Crystals",
-    "desc": "Oversized wave-shaped filigree drops with butter amber center and crystal accents.",
+    "img": "/images/earrings/all-seeing-eye-earrings-cognac.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "The eye that sees the essence: protection, clarity and trust in your intuition.",
     "props": {
-      "Stone": "Butter Baltic Amber",
-      "Metal": "Oxidized 925 Sterling Silver",
-      "Closure": "Lever backs"
+      "Stone": "Baltic Amber · Cognac",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Sacred"
     }
   },
   {
-    "id": 94,
-    "rec": "rec3674incycYbz58",
-    "name": "Woven Amber Bracelet",
-    "cat": "bracelets",
-    "price": 178,
+    "id": 163,
+    "rec": "recAC0bxKvrDkQTCz",
+    "name": "All-Seeing Eye Ring · Emerald",
+    "cat": "rings",
+    "price": 149,
     "badge": null,
-    "img": "/images/products/94.webp",
-    "imgs": [
-      "/images/products/94.webp"
-    ],
-    "material": "Natural Baltic Amber · 925 Sterling Silver",
-    "desc": "Amber drops woven into a silver mesh band — texture, light, and ancient earth.",
+    "img": "/images/rings/all-seeing-eye-ring-emerald.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "The eye that sees the essence: protection, clarity and trust in your intuition.",
     "props": {
-      "Stone": "Natural Baltic Amber",
-      "Metal": "925 Sterling Silver"
+      "Stone": "Baltic Amber · Emerald",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 164,
+    "rec": "recDHLkCMFpHa7y1w",
+    "name": "All-Seeing Eye Earrings · Emerald",
+    "cat": "earrings",
+    "price": 149,
+    "badge": null,
+    "img": "/images/earrings/all-seeing-eye-earrings-emerald.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "The eye that sees the essence: protection, clarity and trust in your intuition.",
+    "props": {
+      "Stone": "Baltic Amber · Emerald",
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 165,
+    "rec": "recxV7LSU3jcaX7Mt",
+    "name": "Eternal Form Earrings",
+    "cat": "earrings",
+    "price": 89,
+    "badge": null,
+    "img": "/images/earrings/eternal-form-earrings-milky.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "Two discs of sun bound by a golden knot: harmony, inner balance and a bond that lasts forever.",
+    "props": {
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 166,
+    "rec": "recKife6isMFc6Fgb",
+    "name": "Four Blessings Earrings",
+    "cat": "earrings",
+    "price": 89,
+    "badge": null,
+    "img": "/images/earrings/four-blessings-earrings-yellow.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "Four petals, four gifts: protection, love, harmony and abundance in one piece.",
+    "props": {
+      "Stone": "Baltic Amber · Yellow",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 167,
+    "rec": "receFux7GXonuHMyB",
+    "name": "Four Blessings Bracelet",
+    "cat": "bracelets",
+    "price": 89,
+    "badge": null,
+    "img": "/images/bracelets/four-blessings-bracelet-yellow.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "Four petals, four gifts: protection, love, harmony and abundance in one piece.",
+    "props": {
+      "Stone": "Baltic Amber · Yellow",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 168,
+    "rec": "rec0IjIScgAs6puKc",
+    "name": "Sea Wave Earrings",
+    "cat": "earrings",
+    "price": 99,
+    "badge": null,
+    "img": "/images/earrings/sea-wave-earrings-blue.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A symbol of the deep sea: calm, renewal and the strength to follow your own current.",
+    "props": {
+      "Stone": "Baltic Amber · Blue",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 169,
+    "rec": "recCuOsuf7XCZpQpC",
+    "name": "Forma Earrings · Cognac",
+    "cat": "earrings",
+    "price": 89,
+    "badge": null,
+    "img": "/images/earrings/forma-earrings-cognac.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "Amber framed in pure golden lines: brings clarity, balance and the confidence of your own style.",
+    "props": {
+      "Stone": "Baltic Amber · Cognac",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 170,
+    "rec": "recXL6CkmiC7j3ra1",
+    "name": "Forma Earrings · Green",
+    "cat": "earrings",
+    "price": 89,
+    "badge": null,
+    "img": "/images/earrings/forma-earrings-green.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "Amber framed in pure golden lines: brings clarity, balance and the confidence of your own style.",
+    "props": {
+      "Stone": "Baltic Amber · Green",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 171,
+    "rec": "rec0wWG1reqUP067n",
+    "name": "Forma Earrings · Blue",
+    "cat": "earrings",
+    "price": 89,
+    "badge": null,
+    "img": "/images/earrings/forma-earrings-blue.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "Amber framed in pure golden lines: brings clarity, balance and the confidence of your own style.",
+    "props": {
+      "Stone": "Baltic Amber · Blue",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 172,
+    "rec": "rec91zlRP7v5htxgY",
+    "name": "Amber Sunrise Earrings",
+    "cat": "earrings",
+    "price": 109,
+    "badge": null,
+    "img": "/images/earrings/amber-sunrise-earrings-milky.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A sun disc with a fan of radiant enamel rays: awakens joy and the power of a new beginning.",
+    "props": {
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 173,
+    "rec": "rec6lt2ZWkXbHMSvQ",
+    "name": "Eastern Night Pendant",
+    "cat": "pendants",
+    "price": 69,
+    "badge": null,
+    "img": "/images/pendants/eastern-night-pendant-green.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver-Plated (999)",
+    "desc": "Deep amber in the lace of the night sky: brings mystery, intuition and the magic of new beginnings.",
+    "props": {
+      "Stone": "Baltic Amber · Green",
+      "Metal": "925 Sterling Silver, Fine Silver-Plated (999)",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 174,
+    "rec": "recT3rPf1u92btsj2",
+    "name": "Eastern Night Earrings",
+    "cat": "earrings",
+    "price": 109,
+    "badge": null,
+    "img": "/images/earrings/eastern-night-earrings-green.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver-Plated (999)",
+    "desc": "Deep amber in the lace of the night sky: brings mystery, intuition and the magic of new beginnings.",
+    "props": {
+      "Stone": "Baltic Amber · Green",
+      "Metal": "925 Sterling Silver, Fine Silver-Plated (999)",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 175,
+    "rec": "rec3dCQaGC1JbX4Gt",
+    "name": "Golden Nest Earrings · Blue",
+    "cat": "earrings",
+    "price": 109,
+    "badge": null,
+    "img": "/images/earrings/golden-nest-earrings-blue.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Gold-Plated",
+    "desc": "Amber sun held in woven golden threads: brings warmth, comfort and harmony to the home.",
+    "props": {
+      "Stone": "Baltic Amber · Blue",
+      "Metal": "925 Sterling Silver, Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 176,
+    "rec": "rech9caXSEjz0X39j",
+    "name": "Golden Nest Earrings · Green",
+    "cat": "earrings",
+    "price": 109,
+    "badge": null,
+    "img": "/images/earrings/golden-nest-earrings-green.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Gold-Plated",
+    "desc": "Amber sun held in woven golden threads: brings warmth, comfort and harmony to the home.",
+    "props": {
+      "Stone": "Baltic Amber · Green",
+      "Metal": "925 Sterling Silver, Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 177,
+    "rec": "recr3B7NmvItcKwOx",
+    "name": "Mystic Bloom Earrings · Milky",
+    "cat": "earrings",
+    "price": 139,
+    "badge": null,
+    "img": "/images/earrings/mystic-bloom-earrings-milky.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver (999) & 18K Gold-Plated",
+    "desc": "A symbol of the soul's dawn: femininity, mystery and gentle allure.",
+    "props": {
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, Fine Silver (999) & 18K Gold-Plated",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 178,
+    "rec": "recnpquRe0DRFOq6z",
+    "name": "Mystic Bloom Ring",
+    "cat": "rings",
+    "price": 89,
+    "badge": null,
+    "img": "/images/rings/mystic-bloom-ring-cognac.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver (999) & 18K Gold-Plated",
+    "desc": "A symbol of the soul's dawn: femininity, mystery and gentle allure.",
+    "props": {
+      "Stone": "Baltic Amber · Cognac",
+      "Metal": "925 Sterling Silver, Fine Silver (999) & 18K Gold-Plated",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 179,
+    "rec": "rechp7A5C1PoUssPY",
+    "name": "Mystic Bloom Earrings · Cognac",
+    "cat": "earrings",
+    "price": 139,
+    "badge": null,
+    "img": "/images/earrings/mystic-bloom-earrings-cognac.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver (999) & 18K Gold-Plated",
+    "desc": "A symbol of the soul's dawn: femininity, mystery and gentle allure.",
+    "props": {
+      "Stone": "Baltic Amber · Cognac",
+      "Metal": "925 Sterling Silver, Fine Silver (999) & 18K Gold-Plated",
+      "Collection": "Bloom"
+    }
+  },
+  {
+    "id": 180,
+    "rec": "recdlSD0vhQZZsuqP",
+    "name": "Sacred Yoni Ring · Milky",
+    "cat": "rings",
+    "price": 129,
+    "badge": null,
+    "img": "/images/rings/sacred-yoni-ring-milky.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium-Plated",
+    "desc": "A symbol of the feminine principle: creation, vital force and natural magnetism.",
+    "props": {
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, Black Rhodium-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 181,
+    "rec": "rec7rtVqVvAFrjAKZ",
+    "name": "Sacred Yoni Earrings · Milky",
+    "cat": "earrings",
+    "price": 209,
+    "badge": null,
+    "img": "/images/earrings/sacred-yoni-earrings-milky.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium-Plated",
+    "desc": "A symbol of the feminine principle: creation, vital force and natural magnetism.",
+    "props": {
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, Black Rhodium-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 182,
+    "rec": "recRP4xHkSPD1CDwF",
+    "name": "Sun Path Bracelet · Green",
+    "cat": "bracelets",
+    "price": 159,
+    "badge": null,
+    "img": "/images/bracelets/sun-path-bracelet-green.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "A sun path, link by link: brings luck to every step and light along the way.",
+    "props": {
+      "Stone": "Baltic Amber · Green",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 183,
+    "rec": "recZINvU7OVpB2uA0",
+    "name": "Sun Path Bracelet · Milky",
+    "cat": "bracelets",
+    "price": 159,
+    "badge": null,
+    "img": "/images/bracelets/sun-path-bracelet-milky.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver-Plated (999)",
+    "desc": "A sun path, link by link: brings luck to every step and light along the way.",
+    "props": {
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, Fine Silver-Plated (999)",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 184,
+    "rec": "recnQft8ZU5YiReTV",
+    "name": "Sun Path Bracelet · Mix",
+    "cat": "bracelets",
+    "price": 159,
+    "badge": null,
+    "img": "/images/bracelets/sun-path-bracelet-mix.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "A sun path, link by link: brings luck to every step and light along the way.",
+    "props": {
+      "Stone": "Baltic Amber · Mix",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 185,
+    "rec": "recSkzUSlozgIVHKS",
+    "name": "Sun Path Bracelet · Cherry",
+    "cat": "bracelets",
+    "price": 159,
+    "badge": null,
+    "img": "/images/bracelets/sun-path-bracelet-cherry.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "A sun path, link by link: brings luck to every step and light along the way.",
+    "props": {
+      "Stone": "Baltic Amber · Cherry",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 186,
+    "rec": "recpeH7TZqFterLGo",
+    "name": "Moon Path Bracelet · Red",
+    "cat": "bracelets",
+    "price": 129,
+    "badge": null,
+    "img": "/images/bracelets/moon-path-bracelet-red.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver-Plated (999)",
+    "desc": "A moon path, link by link: brings luck to every step and light along the way.",
+    "props": {
+      "Stone": "Baltic Amber · Red",
+      "Metal": "925 Sterling Silver, Fine Silver-Plated (999)",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 187,
+    "rec": "recgJNILwPxiVjaiN",
+    "name": "Moon Path Bracelet · Yellow",
+    "cat": "bracelets",
+    "price": 129,
+    "badge": null,
+    "img": "/images/bracelets/moon-path-bracelet-yellow.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rhodium-Plated",
+    "desc": "A moon path, link by link: brings luck to every step and light along the way.",
+    "props": {
+      "Stone": "Baltic Amber · Yellow",
+      "Metal": "925 Sterling Silver, Rhodium-Plated",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 188,
+    "rec": "recmjuw0yB3V6gxZp",
+    "name": "Moon Path Bracelet · Green",
+    "cat": "bracelets",
+    "price": 129,
+    "badge": null,
+    "img": "/images/bracelets/moon-path-bracelet-green.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Fine Silver-Plated (999)",
+    "desc": "A moon path, link by link: brings luck to every step and light along the way.",
+    "props": {
+      "Stone": "Baltic Amber · Green",
+      "Metal": "925 Sterling Silver, Fine Silver-Plated (999)",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 189,
+    "rec": "recnJSTvEa892lwgD",
+    "name": "Desert Lace Earrings",
+    "cat": "earrings",
+    "price": 69,
+    "badge": null,
+    "img": "/images/earrings/desert-lace-earrings-red.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · 18K Gold-Plated",
+    "desc": "A symbol of strength born in the desert heat: resilience, passion and the art of blooming where others give up.",
+    "props": {
+      "Stone": "Baltic Amber · Red",
+      "Metal": "925 Sterling Silver, 18K Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 190,
+    "rec": "recgpxopMzZbwyixQ",
+    "name": "Solar Thread Ring",
+    "cat": "rings",
+    "price": 109,
+    "badge": null,
+    "img": "/images/rings/solar-thread-ring-white.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "The sun on a golden thread: connection with yourself, inner light and confidence in every step.",
+    "props": {
+      "Stone": "Baltic Amber · White",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 191,
+    "rec": "recnEis9dHsUMM0jA",
+    "name": "Solar Thread Earrings",
+    "cat": "earrings",
+    "price": 149,
+    "badge": null,
+    "img": "/images/earrings/solar-thread-earrings-white.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "The sun on a golden thread: connection with yourself, inner light and confidence in every step.",
+    "props": {
+      "Stone": "Baltic Amber · White",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 192,
+    "rec": "recRho4Ebi9cs3Xum",
+    "name": "Sunset Ring",
+    "cat": "rings",
+    "price": 79,
+    "badge": null,
+    "img": "/images/rings/sunset-ring-green.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "Amber holding the last light of the sun: calm, warmth and the wisdom of a day well lived.",
+    "props": {
+      "Stone": "Baltic Amber · Green",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 193,
+    "rec": "recbVUK5jZARv6lCP",
+    "name": "Sunset Earrings",
+    "cat": "earrings",
+    "price": 89,
+    "badge": null,
+    "img": "/images/earrings/sunset-earrings-red.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "Amber holding the last light of the sun: calm, warmth and the wisdom of a day well lived.",
+    "props": {
+      "Stone": "Baltic Amber · Red",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 194,
+    "rec": "recRuZrsCBZSeGwy5",
+    "name": "Sun Chain",
+    "cat": "chains",
+    "price": 89,
+    "badge": null,
+    "img": "/images/chains/sun-chain-chain.webp",
+    "material": "925 Sterling Silver · Rose Gold-Plated",
+    "desc": "A thread of sunlight: connects the jewel with your energy and gives radiance.",
+    "props": {
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 195,
+    "rec": "recqVcs55UEbm67pB",
+    "name": "Moon Chain",
+    "cat": "chains",
+    "price": 89,
+    "badge": null,
+    "img": "/images/chains/moon-chain-chain-silver.webp",
+    "material": "925 Sterling Silver · Fine Silver-Plated (999)",
+    "desc": "A thread of moonlight: softness, intuition and calm strength.",
+    "props": {
+      "Metal": "925 Sterling Silver, Fine Silver-Plated (999)",
+      "Collection": "Sacred"
+    }
+  },
+  {
+    "id": 196,
+    "rec": "recSuPTBqKFFQUBp8",
+    "name": "Night & Sun Chain",
+    "cat": "chains",
+    "price": 79,
+    "badge": null,
+    "img": "/images/chains/night-sun-chain.webp",
+    "material": "925 Sterling Silver · Black Rhodium & 18K Gold-Plated",
+    "desc": "A union of darkness and light: balance, depth and inner radiance.",
+    "props": {
+      "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
+      "Collection": "Sacred"
     }
   }
 ]
