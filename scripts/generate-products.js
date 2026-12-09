@@ -843,8 +843,9 @@ function injectBestsellers(relFile, products) {
   const withSlug = products.filter(x => x.slug);
   // Curated, category-balanced order: each row = earrings · bracelet · ring. All transparent-bg.
   const CURATED = [
-    ['earrings', 'All-Seeing Eye'], ['bracelets', 'Empire of the Sun'], ['rings', 'All-Seeing Eye'],
-    ['earrings', 'Amber Blossom'],  ['bracelets', 'Four Blessing'],     ['rings', 'Amber Clover Ring'],
+    ['earrings', 'All-Seeing Eye Earrings · Milky'], ['bracelets', 'Sun Path Bracelet · Mix'],
+    ['rings', 'All-Seeing Eye Ring · Milky'], ['earrings', 'Amber Blossom Earrings'],
+    ['bracelets', 'Four Blessings Bracelet'], ['rings', 'Circle of the Sun Ring'],
   ];
   const pick = (cat, name) => withSlug.find(x => x.cat === cat && x.name === name);
   const list = CURATED.map(([c, n]) => pick(c, n)).filter(Boolean);
