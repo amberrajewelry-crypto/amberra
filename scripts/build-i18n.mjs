@@ -193,7 +193,7 @@ const SWITCH_CSS = '<style>.amb-langs{display:flex;flex-wrap:wrap;justify-conten
   // header variant: sits last in .nav-lb-r (mobile CSS hides children 1-3), inherits the icon colour (white on dark, black on .page-light)
   + '#nav-shell .amb-langs{padding:0 0 0 6px;gap:0 10px;flex-wrap:nowrap;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.14em;color:#fff}'
   + '#nav-shell .amb-langs a{display:inline-flex;align-items:center;min-height:46px;opacity:.6}#nav-shell .amb-langs span{display:inline-flex;align-items:center;min-height:46px}'
-  + 'body.page-light #nav-shell .amb-langs{color:#000}@media(max-width:768px){#nav-shell .nav-lb-r>.nav-ico-btn:first-child{display:flex!important}#nav-shell .amb-langs span{display:none}#nav-shell .amb-langs{padding:0}#nav-shell .amb-langs a{opacity:1}}</style>';
+  + 'body.page-light #nav-shell .amb-langs{color:#000}@media(max-width:768px){#nav-shell .nav-lb-r{gap:0}#nav-shell .nav-lb-r>.nav-ico-btn:first-child{display:flex!important}#nav-shell .amb-langs span{display:none}#nav-shell .amb-langs{padding:0}#nav-shell .amb-langs a{opacity:1}}@media(max-width:380px){#nav-shell .nav-lb-r>.nav-ico-btn{min-width:40px}}</style>';
 
 function decorate(doc, p, lang) {
   const head = doc.head;
