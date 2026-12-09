@@ -722,17 +722,45 @@ function normalizeAirtable(records) {
     if (f.Closure)    props.Closure    = f.Closure;
     if (f.Chain)      props.Chain      = f.Chain;
     return {
+      rec:      rec.id,   // Airtable record id — survives renames
       name:     f.Name || '',
       cat:      (f.Category || '').toLowerCase(),
       price:    f.Price || 0,
       badge:    f.Badge || null,
-      img:      f.Image || '',
+      img:      String(f.Image || '').replace(SITE, ''),   // own-site URLs stored as site paths
       material: normMaterial(f.Material || ''),
       desc:     f.Description || '',
       props,
     };
   });
   return uniquifyNames(mapped);
+}
+
+// Airtable is the source of names/prices/texts, but the snapshot also holds fields Airtable has
+// no columns for: stable numeric id (cart + api/create-payment), photo gallery (imgs) and extra
+// spec rows (Colors, Plating, Width…). Carry them over by Airtable record id (name+category for
+// snapshots written before 09.12) so a sync — or a rename — never drops them or changes the id.
+// The gallery is kept only while Airtable still points at the same photo number.
+const AIRTABLE_PROPS = new Set(['Stone', 'Metal', 'Collection', 'Closure', 'Chain']);
+const photoNum = (u) => (String(u || '').match(/(\d{5,})/) || [])[1] || '';
+function keepSnapshotExtras(records) {
+  let old = [];
+  try { old = loadLocalProducts(); } catch (e) { return records; }
+  const byKey = new Map(old.map((p) => [`${p.name}|${p.cat}`, p]));
+  const byRec = new Map(old.filter((p) => p.rec).map((p) => [p.rec, p]));
+  let nextId = Math.max(0, ...old.map((p) => Number(p.id) || 0)) + 1;
+  return records.map((p) => {
+    const o = byRec.get(p.rec) || byKey.get(`${p.name}|${p.cat}`);
+    const out = { id: o && o.id ? o.id : nextId++, ...p };
+    if (o) {
+      const extra = Object.fromEntries(Object.entries(o.props || {}).filter(([k]) => !AIRTABLE_PROPS.has(k)));
+      out.props = { ...p.props, ...extra };
+      // Same photo number → keep the snapshot's already-normalized local path (/images/products/N.webp).
+      if (photoNum(o.img) && photoNum(o.img) === photoNum(p.img)) out.img = o.img;
+      if (Array.isArray(o.imgs) && o.imgs.length && photoNum(o.imgs[0]) === photoNum(p.img)) out.imgs = o.imgs;
+    }
+    return out;
+  });
 }
 
 function loadLocalProducts() {
@@ -752,7 +780,7 @@ async function loadProducts() {
   if (PAT && process.env.SYNC_AIRTABLE) {
     try {
       console.log('📦 Fetching products from Airtable (SYNC_AIRTABLE)…');
-      const records = normalizeAirtable(await fetchProducts());
+      const records = keepSnapshotExtras(normalizeAirtable(await fetchProducts()));
       console.log(`✓  ${records.length} products fetched from Airtable`);
       const snap = path.join(__dirname, '..', 'data', 'products.json');
       fs.writeFileSync(snap, JSON.stringify(records, null, 2), 'utf8');

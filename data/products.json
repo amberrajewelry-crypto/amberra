@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "rec": "recZSBwZpsMIrPKf3",
     "name": "All-Seeing Eye Ring",
     "cat": "rings",
     "price": 119,
@@ -13,18 +14,19 @@
     "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold Plating",
     "desc": "A sacred symbol of awareness, intuition and inner vision. Natural Baltic amber, shown here in milky white (made to order), with cognac, green and blue in stock, framed in black rhodium and 18K gold-plated silver. Designed in Bali, crafted by our artisans.",
     "props": {
-      "Stone": "Baltic Amber",
-      "Colors": "In stock: Cognac, Green, Blue · Made to order: White (milky), Yellow, Emerald, Red (delivery time on request)",
+      "Stone": "Natural Baltic Amber",
       "Metal": "925 Sterling Silver",
+      "Collection": "Sacred",
+      "Colors": "In stock: Cognac, Green, Blue · Made to order: White (milky), Yellow, Emerald, Red (delivery time on request)",
       "Plating": "Black Rhodium & 18K Gold · made to order: Fine Silver 999 & 18K Gold",
       "Size": "Adjustable",
       "Width": "3.3 cm",
-      "Collection": "Sacred",
       "Packaging": "Gift box & velvet pouch included"
     }
   },
   {
     "id": 2,
+    "rec": "recOen1PBsWB0o326",
     "name": "All-Seeing Eye Earrings",
     "cat": "earrings",
     "price": 125,
@@ -46,18 +48,19 @@
     "material": "Baltic Amber · 925 Sterling Silver · Black Rhodium & 18K Gold Plating",
     "desc": "A sacred symbol of awareness, intuition and inner vision. Cognac Baltic amber, ancient sunlight held in resin, framed in black rhodium and 18K gold-plated silver. Designed in Bali, crafted by our artisans.",
     "props": {
-      "Stone": "Baltic Amber",
-      "Colors": "In stock: Cognac, Green, Blue · Made to order: White (milky), Yellow, Emerald, Red (delivery time on request)",
+      "Stone": "Natural Baltic Amber",
       "Metal": "925 Sterling Silver",
-      "Plating": "Black Rhodium & 18K Gold",
-      "Length": "2.8 cm",
       "Collection": "Sacred",
       "Closure": "Lever backs",
+      "Colors": "In stock: Cognac, Green, Blue · Made to order: White (milky), Yellow, Emerald, Red (delivery time on request)",
+      "Plating": "Black Rhodium & 18K Gold",
+      "Length": "2.8 cm",
       "Packaging": "Gift box & velvet pouch included"
     }
   },
   {
     "id": 3,
+    "rec": "recSCiK628H2MLJ2O",
     "name": "Amber Blossom Earrings",
     "cat": "earrings",
     "price": 99,
@@ -77,6 +80,7 @@
   },
   {
     "id": 4,
+    "rec": "rec9svavgZvBn2MVI",
     "name": "Amber Blossom Ring",
     "cat": "rings",
     "price": 69,
@@ -95,6 +99,7 @@
   },
   {
     "id": 5,
+    "rec": "recqVAl8ecdhjccsG",
     "name": "Amber Clover Ring",
     "cat": "rings",
     "price": 89,
@@ -113,6 +118,7 @@
   },
   {
     "id": 6,
+    "rec": "recU8mSXyE5nCTV8W",
     "name": "Amber Cuff",
     "cat": "bracelets",
     "price": 215,
@@ -130,6 +136,7 @@
   },
   {
     "id": 7,
+    "rec": "rec9Kx89yFN0j2tLP",
     "name": "Amber Drop Cluster Earrings",
     "cat": "earrings",
     "price": 145,
@@ -148,6 +155,7 @@
   },
   {
     "id": 8,
+    "rec": "receHRoiLKuAg4URq",
     "name": "Amber Fringe Bracelet",
     "cat": "bracelets",
     "price": 192,
@@ -165,6 +173,7 @@
   },
   {
     "id": 9,
+    "rec": "recOcBcuSeI3941bk",
     "name": "Amber Leaf Earrings",
     "cat": "earrings",
     "price": 139,
@@ -184,6 +193,7 @@
   },
   {
     "id": 10,
+    "rec": "recw9lpMPwTPm0qWJ",
     "name": "Amber Path",
     "cat": "bracelets",
     "price": 139,
@@ -201,6 +211,7 @@
   },
   {
     "id": 11,
+    "rec": "recLySaP82DNoFxux",
     "name": "Amber Strand Bracelet",
     "cat": "bracelets",
     "price": 185,
@@ -218,6 +229,7 @@
   },
   {
     "id": 12,
+    "rec": "recshC0J4lNyk31z6",
     "name": "Aurora Sphere",
     "cat": "earrings",
     "price": 89,
@@ -237,6 +249,7 @@
   },
   {
     "id": 13,
+    "rec": "recT15TKEmH5PIA5L",
     "name": "Basket Weave Butter Earrings",
     "cat": "earrings",
     "price": 129,
@@ -255,6 +268,7 @@
   },
   {
     "id": 14,
+    "rec": "recpYddSGLWi4dCEi",
     "name": "Basket Weave Cognac Earrings",
     "cat": "earrings",
     "price": 129,
@@ -273,6 +287,7 @@
   },
   {
     "id": 15,
+    "rec": "recyka7EkbuzFgR2u",
     "name": "Basket Weave Green Earrings",
     "cat": "earrings",
     "price": 135,
@@ -291,6 +306,7 @@
   },
   {
     "id": 16,
+    "rec": "recGzuSSWaSqfGXCp",
     "name": "Blue Shell Ring",
     "cat": "rings",
     "price": 119,
@@ -309,6 +325,7 @@
   },
   {
     "id": 17,
+    "rec": "recLs3qnkQJylJBxd",
     "name": "Butterfly Filigree Earrings",
     "cat": "earrings",
     "price": 169,
@@ -327,6 +344,7 @@
   },
   {
     "id": 18,
+    "rec": "recv5u60LPWGlAhAv",
     "name": "Cherry Amber Bracelet",
     "cat": "bracelets",
     "price": 159,
@@ -344,6 +362,7 @@
   },
   {
     "id": 19,
+    "rec": "rec9YYjlR1Wdhxcym",
     "name": "Cognac Link Bracelet",
     "cat": "bracelets",
     "price": 175,
@@ -361,6 +380,7 @@
   },
   {
     "id": 20,
+    "rec": "rec1byQiyeq1fDeaS",
     "name": "Cognac Teardrop Drop Earrings",
     "cat": "earrings",
     "price": 119,
@@ -379,6 +399,7 @@
   },
   {
     "id": 21,
+    "rec": "rechoZNM4zSiTVnLr",
     "name": "Cosmic Swirl Ring",
     "cat": "rings",
     "price": 135,
@@ -397,6 +418,7 @@
   },
   {
     "id": 22,
+    "rec": "rechMHUGn1lvBE8AB",
     "name": "Crab Drop Earrings",
     "cat": "earrings",
     "price": 195,
@@ -415,6 +437,7 @@
   },
   {
     "id": 23,
+    "rec": "recRVpc6ejJQfRPWZ",
     "name": "Divine Lotus",
     "cat": "rings",
     "price": 129,
@@ -433,6 +456,7 @@
   },
   {
     "id": 24,
+    "rec": "rec7eG2rPoVGiUEqv",
     "name": "Earth of Stars",
     "cat": "pendants",
     "price": 329,
@@ -452,6 +476,7 @@
   },
   {
     "id": 25,
+    "rec": "recb2PjaE1Bn3t1W8",
     "name": "Eastern Night Earrings",
     "cat": "earrings",
     "price": 109,
@@ -471,6 +496,7 @@
   },
   {
     "id": 26,
+    "rec": "rec85YqoT7ULZ9Jkq",
     "name": "Eastern Night Pendant",
     "cat": "pendants",
     "price": 59,
@@ -490,6 +516,7 @@
   },
   {
     "id": 27,
+    "rec": "recnUMEQbm8u2XVHQ",
     "name": "Empire of the Sun Ring",
     "cat": "rings",
     "price": 95,
@@ -508,6 +535,7 @@
   },
   {
     "id": 28,
+    "rec": "reczDh8aBQmb5K14R",
     "name": "Empire of the Sun Bracelet",
     "cat": "bracelets",
     "price": 169,
@@ -525,6 +553,7 @@
   },
   {
     "id": 29,
+    "rec": "reckhF1c27N9NV8HJ",
     "name": "Empire of the Sun Earrings",
     "cat": "earrings",
     "price": 119,
@@ -544,6 +573,7 @@
   },
   {
     "id": 30,
+    "rec": "recTdcobDkCr1Fw4C",
     "name": "Eternal Circle Bracelet",
     "cat": "bracelets",
     "price": 129,
@@ -561,6 +591,7 @@
   },
   {
     "id": 31,
+    "rec": "recoYRxdevGbxztP4",
     "name": "Eternal Circle Earrings",
     "cat": "earrings",
     "price": 119,
@@ -580,6 +611,7 @@
   },
   {
     "id": 32,
+    "rec": "recpcjndezcdzgdFf",
     "name": "Eternal Circle Pendant",
     "cat": "pendants",
     "price": 329,
@@ -599,6 +631,7 @@
   },
   {
     "id": 33,
+    "rec": "recLkFFFCJV9TL6iG",
     "name": "Eternal Circle Ring",
     "cat": "rings",
     "price": 74,
@@ -617,6 +650,7 @@
   },
   {
     "id": 34,
+    "rec": "recMMVI5tGLeFb8Nz",
     "name": "Filigree Medallion Drop Earrings",
     "cat": "earrings",
     "price": 165,
@@ -635,6 +669,7 @@
   },
   {
     "id": 35,
+    "rec": "recFTNsmt9nfEfAEl",
     "name": "Forest Walk Bracelet",
     "cat": "bracelets",
     "price": 125,
@@ -652,6 +687,7 @@
   },
   {
     "id": 36,
+    "rec": "recpltbm2qBCMoROv",
     "name": "Four Blessing Earrings",
     "cat": "earrings",
     "price": 74,
@@ -671,6 +707,7 @@
   },
   {
     "id": 37,
+    "rec": "rec8GhmmTbL6vYSfA",
     "name": "Four Blessing Bracelet",
     "cat": "bracelets",
     "price": 79,
@@ -688,6 +725,7 @@
   },
   {
     "id": 38,
+    "rec": "recu4EHE2c0vhuZAa",
     "name": "Fruit of the Sun",
     "cat": "pendants",
     "price": 149,
@@ -707,6 +745,7 @@
   },
   {
     "id": 39,
+    "rec": "recQEKQRy4RrnjUgK",
     "name": "Full Moon",
     "cat": "earrings",
     "price": 59,
@@ -726,6 +765,7 @@
   },
   {
     "id": 40,
+    "rec": "recOfMFPo7FMkyaPv",
     "name": "Gold-Plated Cable Chain",
     "cat": "chains",
     "price": 99,
@@ -742,6 +782,7 @@
   },
   {
     "id": 41,
+    "rec": "recsNGop0thqeIBXL",
     "name": "Golden Chain Bracelet",
     "cat": "bracelets",
     "price": 195,
@@ -759,6 +800,7 @@
   },
   {
     "id": 42,
+    "rec": "recX7oKmjUwdbO7NR",
     "name": "Golden Teardrop Earrings",
     "cat": "earrings",
     "price": 135,
@@ -777,6 +819,7 @@
   },
   {
     "id": 43,
+    "rec": "recIJmozNE5Wnz7BN",
     "name": "Halo Blue Drop Earrings",
     "cat": "earrings",
     "price": 149,
@@ -796,6 +839,7 @@
   },
   {
     "id": 44,
+    "rec": "recZommZ0s0SkuWcL",
     "name": "Halo Butter Drop Earrings",
     "cat": "earrings",
     "price": 139,
@@ -815,6 +859,7 @@
   },
   {
     "id": 45,
+    "rec": "recSbjSZ4K5ZSGu1X",
     "name": "Halo Cherry Drop Earrings",
     "cat": "earrings",
     "price": 145,
@@ -834,6 +879,7 @@
   },
   {
     "id": 46,
+    "rec": "rec2M9XyTf95RFaON",
     "name": "Halo Green Drop Earrings",
     "cat": "earrings",
     "price": 149,
@@ -853,6 +899,7 @@
   },
   {
     "id": 47,
+    "rec": "recaoDTrUZzMoVpdL",
     "name": "Harvest Bracelet",
     "cat": "bracelets",
     "price": 159,
@@ -870,6 +917,7 @@
   },
   {
     "id": 48,
+    "rec": "rec1JGX23INvpPRn3",
     "name": "Honey Bead Bracelet",
     "cat": "bracelets",
     "price": 149,
@@ -887,6 +935,7 @@
   },
   {
     "id": 49,
+    "rec": "recWlMSkACKRkE1xE",
     "name": "Iris Blue Gold Drop Earrings",
     "cat": "earrings",
     "price": 169,
@@ -906,6 +955,7 @@
   },
   {
     "id": 50,
+    "rec": "recdJC4WU9pixfEMd",
     "name": "Iris Flower Ring",
     "cat": "rings",
     "price": 159,
@@ -924,6 +974,7 @@
   },
   {
     "id": 51,
+    "rec": "recGRrLBngdNgyNVh",
     "name": "Iris Green Gold Drop Earrings",
     "cat": "earrings",
     "price": 169,
@@ -943,6 +994,7 @@
   },
   {
     "id": 52,
+    "rec": "recuhsQk1HSKFNayQ",
     "name": "Leaf Eye Drop Earrings",
     "cat": "earrings",
     "price": 169,
@@ -961,6 +1013,7 @@
   },
   {
     "id": 54,
+    "rec": "recSXt3rl13S1asVw",
     "name": "Long Cascade Earrings",
     "cat": "earrings",
     "price": 155,
@@ -979,6 +1032,7 @@
   },
   {
     "id": 55,
+    "rec": "recy8sp8sxR3MjRLW",
     "name": "Lotus Butterfly Ring",
     "cat": "rings",
     "price": 145,
@@ -997,6 +1051,7 @@
   },
   {
     "id": 56,
+    "rec": "recX5XdWWAU3lLTM6",
     "name": "Marquise Eye Drop Earrings",
     "cat": "earrings",
     "price": 155,
@@ -1015,6 +1070,7 @@
   },
   {
     "id": 57,
+    "rec": "recg9tM200rF4dk4Y",
     "name": "Mosaic Flame",
     "cat": "pendants",
     "price": 49,
@@ -1034,6 +1090,7 @@
   },
   {
     "id": 58,
+    "rec": "recR94hA1XPvcqsIA",
     "name": "Mosaic Teardrop Earrings",
     "cat": "earrings",
     "price": 135,
@@ -1052,6 +1109,7 @@
   },
   {
     "id": 59,
+    "rec": "recfDyjFyNRyDa10y",
     "name": "Multi-Stone Bar Hoop Earrings",
     "cat": "earrings",
     "price": 129,
@@ -1070,6 +1128,7 @@
   },
   {
     "id": 60,
+    "rec": "recFnCuxZisDIhMTs",
     "name": "Multi-Stone Link Bracelet",
     "cat": "bracelets",
     "price": 195,
@@ -1087,6 +1146,7 @@
   },
   {
     "id": 61,
+    "rec": "recO6kNGlDoXuxfXR",
     "name": "Multicolor Code Bracelet",
     "cat": "bracelets",
     "price": 179,
@@ -1104,6 +1164,7 @@
   },
   {
     "id": 62,
+    "rec": "recaU6bsiQ0MQ8q35",
     "name": "Multicolor Code Earrings",
     "cat": "earrings",
     "price": 119,
@@ -1123,6 +1184,7 @@
   },
   {
     "id": 63,
+    "rec": "recGQ6GMJ6MNe32aj",
     "name": "Multicolor Code Ring",
     "cat": "rings",
     "price": 89,
@@ -1141,6 +1203,7 @@
   },
   {
     "id": 64,
+    "rec": "rec0qv1uhIxsDYpWr",
     "name": "Ocean's Soul",
     "cat": "rings",
     "price": 169,
@@ -1159,6 +1222,7 @@
   },
   {
     "id": 65,
+    "rec": "recv54lXMZiJJLjIy",
     "name": "Orbit Hoop Earrings",
     "cat": "earrings",
     "price": 149,
@@ -1177,6 +1241,7 @@
   },
   {
     "id": 66,
+    "rec": "reciXsVbLIhr6METq",
     "name": "Oval Station Bracelet",
     "cat": "bracelets",
     "price": 165,
@@ -1194,6 +1259,7 @@
   },
   {
     "id": 67,
+    "rec": "recrUFC3xjkMj2hUm",
     "name": "Petal Drop Earrings",
     "cat": "earrings",
     "price": 125,
@@ -1213,6 +1279,7 @@
   },
   {
     "id": 68,
+    "rec": "recKsTtcMXQpvTptn",
     "name": "Rainbow Code",
     "cat": "rings",
     "price": 89,
@@ -1231,6 +1298,7 @@
   },
   {
     "id": 69,
+    "rec": "recP137rHGvTt1l5q",
     "name": "Raw Amber Cuff Bracelet",
     "cat": "bracelets",
     "price": 229,
@@ -1249,6 +1317,7 @@
   },
   {
     "id": 70,
+    "rec": "recvb0tPwUA2mm4Yp",
     "name": "Raw Amber Oval Ring",
     "cat": "rings",
     "price": 189,
@@ -1267,6 +1336,7 @@
   },
   {
     "id": 71,
+    "rec": "recFwMMLUs30IAtG9",
     "name": "Raw Triangle Ring",
     "cat": "rings",
     "price": 175,
@@ -1285,6 +1355,7 @@
   },
   {
     "id": 72,
+    "rec": "rechhwSFGomf0DEPS",
     "name": "Round Stud Blue Earrings",
     "cat": "earrings",
     "price": 89,
@@ -1303,6 +1374,7 @@
   },
   {
     "id": 73,
+    "rec": "recwob7eMTH76QdXz",
     "name": "Round Stud Butter Earrings",
     "cat": "earrings",
     "price": 79,
@@ -1321,6 +1393,7 @@
   },
   {
     "id": 74,
+    "rec": "rec9klCejgPIKNJoS",
     "name": "Sacred Yoni Earrings",
     "cat": "earrings",
     "price": 225,
@@ -1340,6 +1413,7 @@
   },
   {
     "id": 75,
+    "rec": "rec8lFwlpIl353xva",
     "name": "Sacred Yoni Ring",
     "cat": "rings",
     "price": 139,
@@ -1358,6 +1432,7 @@
   },
   {
     "id": 76,
+    "rec": "rec7LHTab7UUN7rP5",
     "name": "Sculptural Drop Earrings",
     "cat": "earrings",
     "price": 169,
@@ -1376,6 +1451,7 @@
   },
   {
     "id": 77,
+    "rec": "recsh3QphsntolHDV",
     "name": "Silver Medallion Drop Earrings",
     "cat": "earrings",
     "price": 155,
@@ -1394,6 +1470,7 @@
   },
   {
     "id": 78,
+    "rec": "rec4k4aaWrehmHfRc",
     "name": "Solar Eclipse",
     "cat": "rings",
     "price": 129,
@@ -1412,6 +1489,7 @@
   },
   {
     "id": 79,
+    "rec": "recbsdeyK7XJ8aaf4",
     "name": "Solar Serpent Earrings",
     "cat": "earrings",
     "price": 129,
@@ -1431,6 +1509,7 @@
   },
   {
     "id": 80,
+    "rec": "recqzmcptykO6gvap",
     "name": "Solar Serpent Pendant",
     "cat": "pendants",
     "price": 99,
@@ -1450,6 +1529,7 @@
   },
   {
     "id": 81,
+    "rec": "recASRhTgX5TUwh6m",
     "name": "Solar Serpent Ring",
     "cat": "rings",
     "price": 69,
@@ -1468,6 +1548,7 @@
   },
   {
     "id": 82,
+    "rec": "recxNH1HoPING4gB3",
     "name": "Solar Thread Ring",
     "cat": "rings",
     "price": 99,
@@ -1486,6 +1567,7 @@
   },
   {
     "id": 83,
+    "rec": "recgexkAYOwC31QrY",
     "name": "Solar Thread Earrings",
     "cat": "earrings",
     "price": 159,
@@ -1505,6 +1587,7 @@
   },
   {
     "id": 84,
+    "rec": "recMJGwaEfzIu38yz",
     "name": "Spiral Orbit Earrings",
     "cat": "earrings",
     "price": 159,
@@ -1523,6 +1606,7 @@
   },
   {
     "id": 85,
+    "rec": "recdhnP0KPEVHeZLQ",
     "name": "Sterling Silver Cable Chain",
     "cat": "chains",
     "price": 89,
@@ -1539,6 +1623,7 @@
   },
   {
     "id": 86,
+    "rec": "recQgZ7I6zS3pfdVV",
     "name": "Sunburst Tassel Earrings",
     "cat": "earrings",
     "price": 175,
@@ -1557,6 +1642,7 @@
   },
   {
     "id": 87,
+    "rec": "recPO6Lou7DyGsfWq",
     "name": "Sunrise Bracelet",
     "cat": "bracelets",
     "price": 148,
@@ -1574,6 +1660,7 @@
   },
   {
     "id": 88,
+    "rec": "reca8FybhLYgSQl0n",
     "name": "Teardrop Leaf Ring",
     "cat": "rings",
     "price": 95,
@@ -1592,6 +1679,7 @@
   },
   {
     "id": 89,
+    "rec": "recIlNpip3xVpXg9k",
     "name": "Temple of Light",
     "cat": "pendants",
     "price": 129,
@@ -1611,6 +1699,7 @@
   },
   {
     "id": 90,
+    "rec": "recHofC7frPReQ7n6",
     "name": "The Guardian",
     "cat": "pendants",
     "price": 149,
@@ -1630,6 +1719,7 @@
   },
   {
     "id": 91,
+    "rec": "recMWcch8ogZFNQKu",
     "name": "Three-Petal Amber Earrings",
     "cat": "earrings",
     "price": 109,
@@ -1648,6 +1738,7 @@
   },
   {
     "id": 92,
+    "rec": "rechRXy5XsVt0Wodj",
     "name": "Triple Stone Drop Earrings",
     "cat": "earrings",
     "price": 149,
@@ -1666,6 +1757,7 @@
   },
   {
     "id": 93,
+    "rec": "recikcvr1ixekIuOx",
     "name": "Wave Filigree Drop Earrings",
     "cat": "earrings",
     "price": 185,
@@ -1684,6 +1776,7 @@
   },
   {
     "id": 94,
+    "rec": "rec3674incycYbz58",
     "name": "Woven Amber Bracelet",
     "cat": "bracelets",
     "price": 178,
