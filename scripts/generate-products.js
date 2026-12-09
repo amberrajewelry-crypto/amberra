@@ -426,7 +426,7 @@ ${breadcrumbSchema}
 }
 .pp-wrap{max-width:1360px;margin:0 auto;padding:24px 40px 56px;display:grid;grid-template-columns:1.45fr 1fr;gap:64px;align-items:start}
 .pp-img-wrap{position:relative;background:#fff;overflow:hidden;aspect-ratio:1/1;max-height:calc(100vh - 160px)}
-.pp-img-wrap img{width:100%;height:100%;object-fit:contain;padding:18px;transition:transform .7s cubic-bezier(.25,.1,.25,1)}
+.pp-img-wrap img{width:100%;height:100%;object-fit:contain;padding:22.5%;transition:transform .7s cubic-bezier(.25,.1,.25,1)}
 .pp-gallery{min-width:0}
 .pp-thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
 .pp-thumb{flex:0 0 72px;width:72px;height:72px;padding:0;border:1px solid var(--mist);background:#fff;cursor:pointer;transition:border-color .2s}
