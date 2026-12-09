@@ -10,7 +10,7 @@ const { srcset } = nimg;
 const absImg = (i) => nimg(absImg0(i));
 const ROOT = process.cwd();
 const SITE = 'https://www.amberrajewelry.com';
-const CSSVER   = '20261128f';
+const CSSVER   = require('../data/asset-version.json').v;
 
 const { toSlug, assignSlugs } = require('./slug');
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
@@ -82,7 +82,7 @@ ${picks.map(card).join('\n')}
 </section>`
       : '';
 
-    const main = `<section id="coll-hero" style="text-align:center;padding:72px 6vw 18px">
+    const main = `<section id="coll-hero" style="text-align:center;padding:calc(var(--nav-h) + 64px) 6vw 18px">
   <span class="s-lbl">${c.lbl}</span>
   <h1 class="s-title" style="margin-top:12px">${c.label}</h1>
 </section>

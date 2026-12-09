@@ -2203,3 +2203,23 @@ body.fab-foot .chat-btn,body.fab-foot .sound-btn{opacity:0;pointer-events:none;t
 /* size not chosen (audit 09.12) */
 .d-size-need .d-size-lbl{color:#A3271F}
 .d-size-need::after{content:'Please choose a size';display:block;margin-top:8px;font:400 12px/1 var(--sans);color:#A3271F}
+
+/* ── 09.12 visual: one product-card style everywhere (shop tile = reference) ── */
+.pc-label{display:flex;flex-direction:column}
+html :is(body.page-cat,body.page-shop,body) .pc-label .pname{order:1!important}
+html :is(body.page-cat,body.page-shop,body) .pc-label .pmaterial{order:2!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:13px;line-height:1.4;color:#5A544B!important}
+html :is(body.page-cat,body.page-shop,body) .pc-label .pfoot{order:3!important}
+#bestsellers .pc-img{background:#F5F3F0}
+html body #bestsellers .pc-label .pmaterial{color:#C9BEA6!important}
+.coll-card-img{background:#F5F3F0;border-radius:0;box-shadow:none}
+.coll-card-img img{padding:22%}
+.coll-card-rings .coll-card-img img{padding:24%}
+.coll-card-name{font-family:var(--sans);font-size:16px;line-height:1.35;margin-top:6px}
+.coll-card-price{font-size:14px;margin-top:4px}
+/* mobile: floating buttons smaller and tucked into the corner so they don't cover card text */
+@media (max-width:768px){
+  .chat-btn,.sound-btn{width:40px!important;height:40px!important;right:10px!important;left:auto!important}
+  .chat-btn{bottom:calc(var(--ck-h,0px) + 12px)!important}
+  .sound-btn{bottom:calc(var(--ck-h,0px) + 58px)!important}
+  .chat-btn svg,.sound-btn svg{width:18px;height:18px}
+}
