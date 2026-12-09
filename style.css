@@ -1874,7 +1874,7 @@ body.shell-std .art-prod-btn{color:#fff}
 /* Category pages — Bulgari-style quiet cards (28.11) */
 :is(body.page-cat,body.page-shop) .prod-grid{column-gap:2px;row-gap:44px}
 :is(body.page-cat,body.page-shop) .pc,:is(body.page-cat,body.page-shop) .pc-inner{border:none!important;box-shadow:none!important;background:transparent!important}
-:is(body.page-cat,body.page-shop) .pc-img{background:#F5F3F0!important}
+:is(body.page-cat,body.page-shop) .pc-img{background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)!important}
 :is(body.page-cat,body.page-shop) .pc-label{padding:16px 4px 0;background:transparent!important;text-align:left}
 :is(body.page-cat,body.page-shop) .pc-label .pmaterial{order:0;font-family:var(--sans);font-size:13px;font-weight:400;line-height:1.4;color:#6B655C!important;margin:0 0 6px;letter-spacing:0}
 :is(body.page-cat,body.page-shop) .pc-label .pname{font-family:var(--sans);font-size:16px;font-weight:400;line-height:1.4;letter-spacing:0;margin:0 0 8px;color:#1a0c02!important}
@@ -2209,9 +2209,9 @@ body.fab-foot .chat-btn,body.fab-foot .sound-btn{opacity:0;pointer-events:none;t
 html :is(body.page-cat,body.page-shop,body) .pc-label .pname{order:1!important}
 html :is(body.page-cat,body.page-shop,body) .pc-label .pmaterial{order:2!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:13px;line-height:1.4;color:#5A544B!important}
 html :is(body.page-cat,body.page-shop,body) .pc-label .pfoot{order:3!important}
-#bestsellers .pc-img{background:#F5F3F0}
+#bestsellers .pc-img{background:#fff}
 html body #bestsellers .pc-label .pmaterial{color:#C9BEA6!important}
-.coll-card-img{background:#F5F3F0;border-radius:0;box-shadow:none}
+.coll-card-img{background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);border-radius:0}
 .coll-card-img img{padding:22%}
 .coll-card-rings .coll-card-img img{padding:24%}
 .coll-card-name{font-family:var(--sans);font-size:16px;line-height:1.35;margin-top:6px}
