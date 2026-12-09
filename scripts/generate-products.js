@@ -98,8 +98,10 @@ function aboutBlock(p) {
     ? `${p.name} is a ${noun} set with Baltic amber${col ? ` in a ${col === 'Mix' ? 'mix of' : ''}${col === 'Mix' ? ' colors' : col.toLowerCase() + ' tone'}` : ''}.`
     : `${p.name} is a ${noun} without stones.`;
   const s2 = /925/.test(metal) ? ` The metal is 925 sterling silver${plating ? ' with ' + plating : ''}.` : '';
+  // Confirmed by Vladimir 09.12: pieces are made by AMBERRA's own craftsmen.
+  const s4 = ' Handcrafted by AMBERRA artisans.';
   const s3 = hasAmber ? ' Amber is a natural material, so the tone and pattern of each stone differ slightly from the photo.' : '';
-  return `<div class="pp-about"><h2 class="pp-about-h">About this piece</h2><p>${esc(s1 + s2 + s3)}</p>`
+  return `<div class="pp-about"><h2 class="pp-about-h">About this piece</h2><p>${esc(s1 + s2 + s3 + s4)}</p>`
     + `</div>` + infoBlock(/silver|925/i.test(metal));
 }
 
