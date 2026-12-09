@@ -4,7 +4,7 @@ import sys, os, numpy as np, onnxruntime as ort
 from PIL import Image
 from scipy import ndimage as nd
 sess = ort.InferenceSession(os.path.expanduser('~/.u2net/isnet-general-use.onnx'))
-WHITE = 243
+WHITE = int(os.environ.get('WHITE', '243'))
 GREY_LO, GREY_SAT = int(os.environ.get('GLO', '185')), int(os.environ.get('GSAT', '20'))
 VOID = int(os.environ.get('VOID', '1500'))  # px: white pockets larger than this are see-through
 def isnet(rgb):
