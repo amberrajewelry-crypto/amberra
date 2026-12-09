@@ -29,9 +29,14 @@ export function pickLang(acceptLanguage) {
   return hit ? hit.lang : 'en';
 }
 
+// Repo files that ship with the static output but must never be public
+// (notes, strategy, build scripts, agent config, scraped research).
+export const PRIVATE = /^\/(?:\.claude|\.firecrawl|\.playwright-mcp|docs|scripts|graphify-out|screenshots)(?:\/|$)|^\/[^/]+\.(?:md|csv|ya?ml|py|sh|mjs)$|^\/(?:entities\.json|package(?:-lock)?\.json)$/i;
+
 export default function middleware(request) {
-  if (request.method !== 'GET') return;
   const url = new URL(request.url);
+  if (PRIVATE.test(url.pathname)) return new Response('Not Found', { status: 404 });
+  if (request.method !== 'GET') return;
   const path = url.pathname.replace(/\/$/, '') || '/';
   if (!ROOT_PAGES.has(path) && !SECTION.test(path)) return;
   const ua = request.headers.get('user-agent') || '';

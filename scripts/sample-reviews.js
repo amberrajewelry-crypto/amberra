@@ -4,7 +4,8 @@
 // Replace with real reviews (Airtable / review service) before enabling on production.
 'use strict';
 
-const ENABLED = process.env.AMBERRA_SAMPLE_REVIEWS !== '0';   // on everywhere incl. prod (Vladimir 01.12)
+// Off by default since 09.12 (audit: invented reviews break Google review policy). Set AMBERRA_SAMPLE_REVIEWS=1 for a design preview.
+const ENABLED = process.env.AMBERRA_SAMPLE_REVIEWS === '1';
 
 const PEOPLE = [
   ['Charlotte M.', 'London'], ['Isabella R.', 'New York'], ['Sophie L.', 'Paris'],

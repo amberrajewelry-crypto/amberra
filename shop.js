@@ -249,13 +249,13 @@ function buildSizeSelector(p){
   if(cat==='rings'){
     const range=props.Size||'XS–XL';
     const sizes=RING_SIZE_RANGES[range]||['5','5.5','6','6.5','7','7.5','8','8.5','9'];
-    const defaultIdx=Math.floor(sizes.length/2);
+    const defaultIdx=-1;   // no preselected ring size (audit 09.12)
     const btns=sizes.map((s,i)=>
       `<button class="sz-btn${i===defaultIdx?' sel':''}" onclick="selSz(this)" title="EU ${RING_EU[s]||''}">${s}</button>`
     ).join('');
-    const defEU=RING_EU[sizes[defaultIdx]]||'';
+    const defEU='';
     return `<div class="d-size">
-      <div class="d-size-head"><span class="d-size-lbl">Ring Size <span style="color:var(--stone);font-size:8px">(US)</span></span><span class="d-size-eu" id="d-eu">EU ${defEU}</span></div>
+      <div class="d-size-head"><span class="d-size-lbl">Ring Size <span style="color:var(--stone);font-size:8px">(US)</span></span><span class="d-size-eu" id="d-eu">${defEU}</span></div>
       <div class="sz-btns">${btns}</div>
     </div>`;
   }
@@ -264,7 +264,7 @@ function buildSizeSelector(p){
     if(elastic) return `<div class="d-size"><span class="d-size-lbl">Size</span><span class="sz-onesize">One Size · Elastic Fit</span></div>`;
     const sizes=['XS · 15cm','S · 16cm','M · 17cm','L · 18cm','XL · 19cm'];
     const btns=sizes.map((s,i)=>
-      `<button class="sz-btn${i===2?' sel':''}" onclick="selSz(this)">${s}</button>`
+      `<button class="sz-btn" onclick="selSz(this)">${s}</button>`
     ).join('');
     return `<div class="d-size"><span class="d-size-lbl">Bracelet Size</span><div class="sz-btns">${btns}</div></div>`;
   }
@@ -289,6 +289,7 @@ function buildSizeSelector(p){
 function selSz(el){
   const wrap=el.closest('.sz-btns');
   wrap.querySelectorAll('.sz-btn').forEach(b=>b.classList.remove('sel'));
+  const ds=el.closest('.d-size');if(ds)ds.classList.remove('d-size-need');
   el.classList.add('sel');
   // Update EU display for rings
   const eu=document.getElementById('d-eu');

@@ -233,12 +233,12 @@ function sizeHTML(cat, props) {
   if (cat === 'rings') {
     const range = String(props.Size || 'XS–XL').replace('-', '–');
     const sizes = RING_SIZE_RANGES[range] || RING_SIZE_RANGES['XS–XL'];
-    const d = Math.floor(sizes.length / 2);
-    return group('Ring size (US)', sizes.map((v) => ({ v: `US ${v}`, l: v, t: `EU ${RING_EU[v] || ''}` })), d);
+    // No preselected size: a default ring size quietly ships the wrong fit (audit 09.12).
+    return group('Ring size (US)', sizes.map((v) => ({ v: `US ${v}`, l: v, t: `EU ${RING_EU[v] || ''}` })), -1);
   }
   if (cat === 'bracelets') {
     if (String(props.Length || '').toLowerCase().includes('elastic')) return one('One size · elastic fit');
-    return group('Bracelet size', ['XS · 15cm', 'S · 16cm', 'M · 17cm', 'L · 18cm', 'XL · 19cm'].map((v) => ({ v, l: v })), 2);
+    return group('Bracelet size', ['XS · 15cm', 'S · 16cm', 'M · 17cm', 'L · 18cm', 'XL · 19cm'].map((v) => ({ v, l: v })), -1);
   }
   if (cat === 'pendants' || cat === 'necklaces' || cat === 'chains') {
     const m = String(props.Chain || '').match(/(\d+)/);
@@ -512,7 +512,7 @@ ${breadcrumbSchema}
 .pp-pk{font:400 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--black)}
 .pp-pv{font:400 14.5px/1 var(--sans);color:var(--black)}
 .pp-badge-wrap{margin-bottom:10px}
-.pp-size{margin:4px 0 18px}.pp-size-head{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}.pp-size-lbl{font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--black)}.pp-size-one{font:400 13px/1.4 var(--sans);color:var(--charcoal)}.pp-size-guide{margin-left:auto;font:400 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--charcoal);text-decoration:underline;text-underline-offset:3px}.pp-sz-btns{display:flex;flex-wrap:wrap;gap:8px}.pp-sz{min-width:48px;min-height:44px;padding:0 12px;border:1px solid var(--stone);background:#fff;color:var(--black);font:400 13px/1 var(--sans);cursor:pointer;transition:border-color .2s var(--ease-standard),background .2s var(--ease-standard),color .2s var(--ease-standard)}.pp-sz:hover{border-color:var(--black)}.pp-sz.sel{background:var(--black);border-color:var(--black);color:#fff}.pp-assure-a{display:block;text-decoration:none;color:inherit}.pp-assure{list-style:none;margin:12px 0 4px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font:400 12px/1.5 var(--sans);letter-spacing:.04em;color:var(--charcoal)}.pp-assure li{position:relative}.pp-assure li+li::before{content:'·';position:absolute;left:-11px}
+.pp-size{margin:4px 0 18px}.pp-size-need .pp-size-lbl{color:#A3271F}.pp-size-need .pp-size-head::after{content:'Please choose a size';order:2;font:400 12px/1 var(--sans);color:#A3271F}.pp-size-need .pp-size-guide{order:3}.pp-size-head{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}.pp-size-lbl{font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--black)}.pp-size-one{font:400 13px/1.4 var(--sans);color:var(--charcoal)}.pp-size-guide{margin-left:auto;font:400 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--charcoal);text-decoration:underline;text-underline-offset:3px}.pp-sz-btns{display:flex;flex-wrap:wrap;gap:8px}.pp-sz{min-width:48px;min-height:44px;padding:0 12px;border:1px solid var(--stone);background:#fff;color:var(--black);font:400 13px/1 var(--sans);cursor:pointer;transition:border-color .2s var(--ease-standard),background .2s var(--ease-standard),color .2s var(--ease-standard)}.pp-sz:hover{border-color:var(--black)}.pp-sz.sel{background:var(--black);border-color:var(--black);color:#fff}.pp-assure-a{display:block;text-decoration:none;color:inherit}.pp-assure{list-style:none;margin:12px 0 4px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font:400 12px/1.5 var(--sans);letter-spacing:.04em;color:var(--charcoal)}.pp-assure li{position:relative}.pp-assure li+li::before{content:'·';position:absolute;left:-11px}
 .pp-cta{display:block;width:100%;padding:15px;background:var(--charcoal);color:var(--white);font:400 12.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-align:center;border:none;cursor:pointer;transition:background .2s}
 .pp-cta:hover{background:var(--amber)}
 .pp-cta-ghost{display:block;width:100%;padding:13px;background:transparent;color:var(--black);font:400 12.5px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;text-align:center;text-decoration:none;border:1px solid var(--mist);margin-top:8px;transition:border-color .2s,color .2s}
@@ -624,7 +624,7 @@ function ppShare(btn){
 <script>
 // Add to cart from a product landing page into the same amb_cart store the
 // index/shop drawer reads, then hand off to /shop which opens the drawer.
-function ppSz(b){b.parentNode.querySelectorAll('.pp-sz').forEach(function(x){x.classList.remove('sel');x.setAttribute('aria-pressed','false')});b.classList.add('sel');b.setAttribute('aria-pressed','true')}
+function ppSz(b){var g=b.closest('.pp-size');if(g)g.classList.remove('pp-size-need');b.parentNode.querySelectorAll('.pp-sz').forEach(function(x){x.classList.remove('sel');x.setAttribute('aria-pressed','false')});b.classList.add('sel');b.setAttribute('aria-pressed','true')}
 function ppAddCart(btn){
   try{
     var id=btn.dataset.id||'';   // product slug — string id for dedup
@@ -633,6 +633,8 @@ function ppAddCart(btn){
     var material=btn.dataset.material||'';
     var price=Number(btn.dataset.price)||0;
     var sz=document.querySelector('.pp-sz.sel');var size=sz?sz.dataset.size:'';
+    var grp=document.querySelector('.pp-sz-btns');
+    if(grp&&!sz){var g=grp.closest('.pp-size');g.classList.add('pp-size-need');g.scrollIntoView({block:'center',behavior:'smooth'});return;}
     var cart=JSON.parse(localStorage.getItem('amb_cart')||'[]');
     var ex=cart.find(function(x){return x.id===id&&(x.size||'')===size;});
     if(ex){ex.qty=(ex.qty||1)+1;}
