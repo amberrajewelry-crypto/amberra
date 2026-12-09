@@ -786,11 +786,11 @@ function injectBestsellers(relFile, products) {
   if (si === -1 || ei === -1) return;
   const startClose = html.indexOf('-->', si) + 3;
   const withSlug = products.filter(x => x.slug);
-  // Curated, category-balanced order: each row = earrings · bracelet · ring. All transparent-bg.
+  // Curated: only pieces that cut out cleanly on the dark block (no white inside the silhouette).
   const CURATED = [
-    ['earrings', 'All-Seeing Eye Earrings · Milky'], ['bracelets', 'Sun Path Bracelet · Mix'],
-    ['rings', 'All-Seeing Eye Ring · Milky'], ['earrings', 'Circle of the Sun Earrings'],
-    ['pendants', 'Solar Serpent Pendant · Milky'], ['rings', 'Circle of the Sun Ring'],
+    ['earrings', 'All-Seeing Eye Earrings · Milky'], ['pendants', 'Fruit of the Sun Pendant'],
+    ['rings', 'Solar Sphere Ring · Red'], ['earrings', 'Circle of the Sun Earrings'],
+    ['rings', 'All-Seeing Eye Ring · Cognac'], ['rings', 'Eternal Spiral Ring'],
   ];
   const pick = (cat, name) => withSlug.find(x => x.cat === cat && x.name === name);
   const list = CURATED.map(([c, n]) => pick(c, n)).filter(Boolean);
@@ -798,7 +798,7 @@ function injectBestsellers(relFile, products) {
   for (const x of withSlug) { if (list.length >= 6) break; if (!have.has(x)) list.push(x); } // fallback pad
   // dark block: transparent cutouts (-bs) so no white tile sits on the gradient (law 09.12)
   const cards = list.map(p => staticShopCard(p)).join('\n      ') // below the fold: all lazy
-    .replace(/-v-m(300|600)?\.webp/g, '-bs$1.webp');
+    .replace(/-u-m(300|600)?\.webp/g, '-ubs$1.webp');
   const out = html.slice(0, startClose) + '\n      ' + cards + '\n    ' + html.slice(ei);
   fs.writeFileSync(p, out, 'utf8');
   console.log(`✓  ${relFile} bestsellers injected (${list.length} cards)`);
