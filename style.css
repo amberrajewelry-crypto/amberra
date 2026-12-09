@@ -372,7 +372,7 @@ html:has(body.page-home),body.page-home{background:#1c1308}
   transition:transform .55s var(--ease-standard),box-shadow .55s var(--ease-standard)}
 .pc:hover .pc-inner{transform:translateY(-5px);box-shadow:0 20px 48px rgba(60,40,10,.28),0 4px 10px rgba(60,40,10,.14)}
 .pc-img{flex-shrink:0;width:100%;aspect-ratio:1/1;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
-.pc-img img{width:65%;height:65%;object-fit:contain;display:block;transition:transform .8s var(--ease-standard)}
+.pc-img img{width:55%;height:55%;object-fit:contain;display:block;transition:transform .8s var(--ease-standard)}
 .pc.hx .pc-img img,.pc:hover .pc-img img{transform:scale(1.03)}
 /* rings read larger than other pieces at the same box: 35% smaller (85% -> 55%) */
 .pc-rings .pc-img .pcs{margin:auto}
@@ -625,8 +625,8 @@ footer{background:linear-gradient(180deg,#33250f 0%,#56401a 50%,#7a5c22 100%);co
 .d-bg{position:absolute;inset:0;background:rgba(12,12,12,.55);backdrop-filter:blur(6px)}
 .d-panel{position:relative;width:min(1100px,96vw);max-height:90vh;display:grid;grid-template-columns:minmax(0,1fr) min(480px,46%);grid-template-rows:minmax(0,1fr) auto;background:var(--white);overflow:hidden;border-radius:14px;box-shadow:0 30px 80px rgba(12,12,12,.30);transform:translateY(18px) scale(.985);opacity:0;transition:transform .45s var(--ease-standard),opacity .35s var(--ease-standard)}
 #drawer.open .d-panel{transform:translateY(0) scale(1);opacity:1}
-.d-img{grid-column:1;grid-row:1;min-height:0;height:100%;overflow:hidden;position:relative;background:var(--cream);display:flex;align-items:center;justify-content:center}
-.d-img img{width:100%;height:100%;object-fit:contain;padding:0}
+.d-img{grid-column:1;grid-row:1;min-height:0;height:100%;overflow:hidden;position:relative;background:#fff;display:flex;align-items:center;justify-content:center}
+.d-img img{width:55%;height:55%;object-fit:contain;padding:0}
 /* reveal photo on drawer open */
 #drawer .d-img img{opacity:0;transform:scale(.96)}
 #drawer.open .d-img img{opacity:1;transform:scale(1);transition:opacity .5s var(--ease-standard)}
