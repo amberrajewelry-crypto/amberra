@@ -1627,5 +1627,37 @@
       "Metal": "925 Sterling Silver, Black Rhodium & 18K Gold-Plated",
       "Collection": "Sacred"
     }
+  },
+  {
+    "id": 197,
+    "rec": "recIJsTo65C0YvNkH",
+    "name": "Heart of the Sun Bracelet · Milky",
+    "cat": "bracelets",
+    "price": 159,
+    "badge": null,
+    "img": "/images/bracelets/heart-of-the-sun-bracelet-milky-w.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "A symbol of an open heart: love, warmth and the courage to share your light.",
+    "props": {
+      "Stone": "Baltic Amber · Milky",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Solar"
+    }
+  },
+  {
+    "id": 198,
+    "rec": "recYQRN2O8uicKQIN",
+    "name": "Heart of the Sun Bracelet · Cognac",
+    "cat": "bracelets",
+    "price": 159,
+    "badge": null,
+    "img": "/images/bracelets/heart-of-the-sun-bracelet-cognac-w.webp",
+    "material": "Baltic Amber · 925 Sterling Silver · Rose Gold-Plated",
+    "desc": "A symbol of an open heart: love, warmth and the courage to share your light.",
+    "props": {
+      "Stone": "Baltic Amber · Cognac",
+      "Metal": "925 Sterling Silver, Rose Gold-Plated",
+      "Collection": "Solar"
+    }
   }
 ]
