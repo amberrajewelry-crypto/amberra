@@ -6,6 +6,7 @@ const SHARED = require('./generate-categories.js'); // one header/footer for the
 const path = require('path');
 const nimg = require('./img-norm');
 const { reviewsFor } = require('./sample-reviews');
+const { attachExtras, variantLabel } = require('./catalog-extra');
 const { srcset } = nimg;
 const HERO_SIZES = '(max-width:900px) 92vw, 720px';
 const absImg = (i) => nimg(absImg0(i));
@@ -338,6 +339,37 @@ function productHTML(p, slug) {
     data-material="${esc(material)}"
     data-price="${esc(String(price))}">Add to Cart — <span class="pp-cta-price" data-usd="${price}">$${price}</span></button>`;
 
+  // ── Colour/metal variants of the same design (Bulgari-style swatches) ──
+  const variants = Array.isArray(p._variants) ? p._variants : [];
+  const swatchHTML = variants.length ? `<div class="pp-var">
+      <div class="pp-var-head"><span class="pp-var-lbl">Color</span><span class="pp-var-cur">${esc(variantLabel(p))}</span></div>
+      <div class="pp-var-list">${variants.map(v => {
+        const vi = relImg(absImg(v.img));
+        const lbl = variantLabel(v);
+        const img = `<img src="${esc(thumbOf(vi))}" alt="" loading="lazy" width="56" height="56">`;
+        return v === p
+          ? `<span class="pp-var-sw on" aria-current="true" title="${esc(lbl)}">${img}<span class="sr-only">${esc(lbl)}</span></span>`
+          : `<a class="pp-var-sw" href="/products/${esc(v.slug)}" title="${esc(lbl)}">${img}<span class="sr-only">${esc(lbl)}</span></a>`;
+      }).join('')}</div>
+    </div>` : '';
+  // ── Stock from the inventory sheet: handmade pieces are mostly single ──
+  const stockHTML = p.stock === 1 ? `<p class="pp-stock">Only one piece available</p>` : '';
+  // ── "Complete the Set": the other piece types of the same design ──
+  const setItems = Array.isArray(p._set) ? p._set : [];
+  const fam = p._family;
+  const setHTML = setItems.length ? `
+<section class="pp-related pp-set">
+  <h2 class="pp-related-head">Complete the Set</h2>
+  <div class="pp-related-grid">
+    ${setItems.map(r => `<a class="pp-rel-card" href="/products/${esc(r.slug)}">
+      <div class="pp-rel-img"><img src="${esc(relImg(absImg(r.img)))}"${srcset(relImg(absImg(r.img)))} alt="${esc(displayName(r))} — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
+      <div class="pp-rel-name">${esc(displayName(r))}</div>
+      <div class="pp-rel-price" data-usd="${r.price}">$${r.price}</div>
+    </a>`).join('')}
+  </div>
+  ${fam ? `<p class="pp-set-more"><a href="/collections/${esc(fam.slug)}">Discover the ${esc(fam.name)} Collection</a></p>` : ''}
+</section>` : '';
+
   const rv = reviewsFor({ ...p, slug });
   // ── "You May Also Like" — interlink product pages (same category first) ──
   const related = Array.isArray(p._related) ? p._related : [];
@@ -467,6 +499,9 @@ ${breadcrumbSchema}
 .pp-footer a{color:#F2E3A8;text-decoration:none}
 .pp-rating{display:inline-flex;align-items:center;gap:8px;margin:-2px 0 14px;text-decoration:none;color:var(--charcoal)}.pp-rating:hover .pp-rating-c{border-bottom-color:currentColor}.pp-stars{display:inline-flex;gap:2px;line-height:0}.pp-rating .pp-stars{margin-top:-2px}.pp-stars i{display:block;width:12px;height:12px}.pp-stars svg{width:100%;height:100%;fill:var(--mist)}.pp-stars i.on svg{fill:#B8941E}.pp-rating-n{font:500 12px/1 var(--sans);letter-spacing:.06em;color:var(--black)}.pp-rating-c{font:400 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .2s var(--ease-standard,ease)}.pp-reviews{max-width:1180px;margin:0 auto;padding:56px 32px 64px;display:grid;grid-template-columns:300px 1fr;gap:64px;border-top:1px solid var(--mist);scroll-margin-top:130px}.pp-rv-sum .pp-related-head{text-align:left;margin-bottom:28px}.pp-rv-score{font:300 64px/1 var(--serif);color:var(--black);margin-bottom:10px}.pp-stars-l i{width:16px;height:16px}.pp-rv-n{font:400 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--charcoal);margin:12px 0 26px}.pp-rv-bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}.pp-rv-bars li{display:grid;grid-template-columns:14px 1fr 24px;align-items:center;gap:12px;font:400 11px/1 var(--sans);color:var(--charcoal)}.pp-rv-bar{height:2px;background:var(--mist);position:relative;overflow:hidden}.pp-rv-bar span{position:absolute;inset:0 auto 0 0;background:var(--black)}.pp-rv-bc{text-align:right}.pp-rv-list{display:flex;flex-direction:column}.pp-rv{padding:0 0 30px;margin:0 0 30px;border-bottom:1px solid var(--mist)}.pp-rv:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}.pp-rv-t{font:italic 400 23px/1.25 var(--serif);color:var(--black);margin:14px 0 10px}.pp-rv-x{font:400 19px/1.6 var(--serif);color:var(--charcoal);margin:0 0 14px;max-width:62ch;text-wrap:pretty}.pp-rv-t{text-wrap:balance}.pp-rv-by{font:400 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--charcoal);margin:0}.pp-rv-by span{margin:0 6px;color:var(--stone)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:760px){.pp-reviews{grid-template-columns:1fr;gap:36px;padding:44px 20px 48px}.pp-rv-sum{text-align:center}.pp-rv-sum .pp-related-head{text-align:center}.pp-rv-bars{max-width:320px;margin:0 auto}.pp-rv-t{font-size:21px}.pp-rv-x{font-size:18px}}
 .pp-related{max-width:1180px;margin:0 auto;padding:0 32px 48px}
+.pp-set{padding-top:48px}.pp-set-more{text-align:center;margin:28px 0 0}.pp-set-more a{font:400 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--black);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px;display:inline-flex;align-items:center;min-height:44px}.pp-set-more a:hover{color:var(--amber-ink)}
+.pp-var{margin:0 0 16px}.pp-var-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}.pp-var-lbl{font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--black)}.pp-var-cur{font:400 13px/1 var(--sans);color:var(--charcoal)}.pp-var-list{display:flex;flex-wrap:wrap;gap:8px}.pp-var-sw{display:block;width:56px;height:56px;border:1px solid var(--mist);background:#fff;transition:border-color .2s}.pp-var-sw img{width:100%;height:100%;object-fit:contain;display:block}.pp-var-sw:hover,.pp-var-sw.on{border-color:var(--black)}
+.pp-stock{font:400 13px/1.4 var(--sans);letter-spacing:.04em;color:var(--charcoal);margin:-6px 0 12px}
 .pp-related-head{font:400 14px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--black);text-align:center;margin:0 0 24px}
 .pp-related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .pp-rel-card{text-decoration:none;display:block}
@@ -514,7 +549,9 @@ ${SHARED.navHTML(p.cat)}
     <div class="pp-price" data-usd="${price}">$${price}</div>
     ${ratingLine(rv)}
     <p class="pp-material">${esc(material)}</p>
+    ${swatchHTML}
     ${sizeHTML(cat, props)}
+    ${stockHTML}
     <div class="pp-buy">${buyBtn}</div>
     <a class="pp-assure-a" href="/shipping">${TRUST_HTML}</a>
     ${actsHTML}
@@ -548,6 +585,7 @@ ${SHARED.navHTML(p.cat)}
     </div>
   </div>
 </main>
+${setHTML}
 ${reviewsHTML(rv)}
 ${relatedHTML}
 ${SHARED.footerHTML()}
@@ -587,7 +625,8 @@ function ppAddCart(btn){
     localStorage.setItem('amb_cart',JSON.stringify(cart));
   }catch(e){}
   // ?added=1 makes app.js openCart() on load, so the buyer sees their item.
-  location.href='/shop?added=1';
+  // stay in the page language: /id/products/… → /id/shop (rupiah), EN → /shop
+  location.href=(location.pathname.indexOf('/id/')===0?'/id':'')+'/shop?added=1';
 }
 </script>
 
@@ -845,12 +884,17 @@ async function main() {
     if (p.name && nameCounts[p.name.toLowerCase()] > 1) p.dup = true;
   }
 
+  // Inventory sheet: family (set block + swatches) and stock.
+  attachExtras(products);
+
   // Related products for "You May Also Like": same category first, then pad.
+  // Pieces already shown as swatches or in "Complete the Set" are skipped.
   const withSlug = products.filter(p => p.slug);
   for (const p of withSlug) {
-    const same = withSlug.filter(q => q !== p && q.cat === p.cat).slice(0, 4);
+    const shown = new Set([p, ...(p._variants || []), ...(p._set || [])]);
+    const same = withSlug.filter(q => !shown.has(q) && q.cat === p.cat).slice(0, 4);
     if (same.length < 4) {
-      const pad = withSlug.filter(q => q !== p && q.cat !== p.cat && !same.includes(q)).slice(0, 4 - same.length);
+      const pad = withSlug.filter(q => !shown.has(q) && q.cat !== p.cat && !same.includes(q)).slice(0, 4 - same.length);
       p._related = same.concat(pad);
     } else {
       p._related = same;

@@ -1,10 +1,16 @@
-// currency.js — USD base; auto-AUD for Australian visitors (geo via Vercel edge header).
+// currency.js — USD base on EN pages; rupiah (IDR) on /id/ pages; auto-AUD for Australian EN visitors.
 // DISPLAY ONLY: cart numeric base stays USD everywhere (amb_cart, data-price, crypto invoice).
 // A price node opts in by carrying data-usd="<usdInteger>"; JS-rendered surfaces call formatPrice.
 (function () {
   var cur = 'USD', rate = 1;
+  // Indonesian pages (/id/…) show rupiah: fixed rate of the inventory sheet, rounded to the
+  // nearest Rp 50.000 — the same rule as scripts/build-i18n.mjs, so static and JS prices match.
+  var IDR_RATE = 17900, IDR_STEP = 50000;
+  var isId = (document.documentElement.getAttribute('lang') || '').toLowerCase() === 'id';
+  if (isId) { cur = 'IDR'; }
   var CFG = {
     USD: { locale: 'en-US', code: 'USD' },
+    IDR: { locale: 'id-ID', code: 'IDR' },
     // en-US (not en-AU) so AUD renders the unambiguous "A$" symbol; en-AU would show a bare "$".
     AUD: { locale: 'en-US', code: 'AUD' }
   };
@@ -13,9 +19,10 @@
 
   window.formatPrice = function (usd) {
     var c = CFG[cur] || CFG.USD;
+    var v = cur === 'IDR' ? Math.round(Number(usd) * IDR_RATE / IDR_STEP) * IDR_STEP : Number(usd) * rate;
     return new Intl.NumberFormat(c.locale, {
       style: 'currency', currency: c.code, maximumFractionDigits: 0
-    }).format(Number(usd) * rate);
+    }).format(v);
   };
 
   // Reformat every static price node that declares its USD value, then re-render any
@@ -31,6 +38,7 @@
   }
 
   window.initCurrency = function () {
+    if (isId) { apply(); return Promise.resolve(); }   // rupiah on /id/, never geo-switched
     return (window.__geoP = window.__geoP || fetch('/api/geo', { priority: 'low' }).then(function (r) { return r.json(); })).then(function (g) {
       if (!g || g.country !== 'AU') return;            // only AU switches to AUD, for now
       return fetch('/api/rates', { priority: 'low' }).then(function (r) { return r.json(); }).then(function (rates) {

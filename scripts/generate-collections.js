@@ -13,6 +13,7 @@ const SITE = 'https://www.amberrajewelry.com';
 const CSSVER   = require('../data/asset-version.json').v;
 
 const { toSlug, assignSlugs } = require('./slug');
+const { attachExtras } = require('./catalog-extra');
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
 
 function loadProducts() {
@@ -111,6 +112,59 @@ ${JSON.stringify({
     sitemapUrls.push('/collections/' + c.slug);
   }
 
+  // ── Design families sold as more than one piece type (inventory sheet) ──
+  // One landing per family, e.g. /collections/sun-portal: meaning + every piece.
+  const families = [...attachExtras(products).values()].filter(f => f.cats.size > 1)
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const TYPE = { rings: 'Rings', earrings: 'Earrings', pendants: 'Pendants', bracelets: 'Bracelets', chains: 'Chains' };
+  for (const f of families) {
+    const label = `The ${f.name} Collection`;
+    const url = SITE + '/collections/' + f.slug;
+    const types = [...f.cats].map(c => TYPE[c] || c);
+    const meaning = String(f.items[0].desc || '').trim();
+    let desc = `${label} by AMBERRA: ${types.join(', ').toLowerCase()} in 925 sterling silver with natural Baltic amber. ${meaning}`;
+    if (desc.length > 160) desc = desc.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,:;]$/, '') + '…';
+    let top = top0
+      .split(SITE + '/our-story').join(url)
+      .replace(/<title>[^<]*<\/title>/, `<title>${label} — AMBERRA Jewelry Bali</title>`)
+      .replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(desc)}"`)
+      .replace(/(og:title" content=")[^"]*"/, `$1${esc(label)} — AMBERRA"`)
+      .replace(/(href=")(style\.css|amberra\.css)/g, '$1/$2')
+      .replace(/(src=")(app|shop|amberra-nav|chat-widget)\.js/g, '$1/$2.js')
+      .replace(/\?v=[0-9a-z]+/g, '?v=' + CSSVER);
+    const more = families.filter(x => x !== f);
+    const main = `<section id="coll-hero" style="text-align:center;padding:calc(var(--nav-h) + 64px) 6vw 18px">
+  <span class="s-lbl">${esc(types.join(' · '))}</span>
+  <h1 class="s-title" style="margin-top:12px">${esc(label)}</h1>
+</section>
+<section style="max-width:640px;margin:0 auto;padding:12px 6vw 40px">
+  ${meaning ? `<p class="s-body" style="margin-bottom:22px">${esc(meaning)}</p>` : ''}
+  <p class="s-body">Every piece of ${esc(f.name)} is handmade in 925 sterling silver with natural Baltic amber, designed in Bali and crafted by our artisans. Wear them together as a set, or each on its own.</p>
+</section>
+<section id="coll-grid" style="max-width:1200px;margin:0 auto;padding:8px 6vw 72px">
+  <div class="coll-grid">
+${f.items.map(card).join('\n')}
+  </div>
+</section>
+<section style="max-width:900px;margin:0 auto;padding:8px 6vw 64px;text-align:center">
+  <span class="s-lbl">More Collections</span>
+  <p class="s-body" style="margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px">${more.map(x => `<a href="/collections/${esc(x.slug)}" style="color:inherit;text-decoration:none;border-bottom:1px solid currentColor;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px">${esc(x.name)}</a>`).join('')}</p>
+  <p style="margin-top:28px"><a class="btn-s" href="/shop">Explore All Pieces</a></p>
+</section>`;
+    const ld = `
+<script type="application/ld+json">
+${JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: label, description: desc, url,
+  mainEntity: { '@type': 'ItemList', numberOfItems: f.items.length,
+    itemListElement: f.items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/products/' + p.slug, name: p.name })) },
+}, null, 0)}
+</script>`;
+    top = top.replace('</head>', ld + '\n</head>');
+    fs.writeFileSync(path.join(ROOT, 'collections', f.slug + '.html'), top + '\n' + main + '\n' + bottom);
+    sitemapUrls.push('/collections/' + f.slug);
+  }
+  console.log(`  ✓ ${families.length} design-family collection pages`);
+
   // keep collection URLs in sitemap
   const smPath = path.join(ROOT, 'sitemap.xml');
   try {
@@ -120,6 +174,6 @@ ${JSON.stringify({
     sm = sm.replace('</urlset>', entries + '\n</urlset>');
     fs.writeFileSync(smPath, sm);
   } catch (e) { console.warn('sitemap update skipped:', e.message); }
-  console.log(`Done: ${COLLS.length} collection pages.`);
+  console.log(`Done: ${COLLS.length} theme + ${sitemapUrls.length - COLLS.length} family collection pages.`);
 }
 build();
