@@ -185,11 +185,15 @@ function hreflangBlock(p) {
 function switcher(p, cur) {
   const u = l => `${l === 'en' ? '' : '/' + l}${p === '/' ? (l === 'en' ? '/' : '') : p}`;
   const a = ['en', ...LANGS].map(l => l === cur
-    ? `<span aria-current="true">${NAMES[l]}</span>`
-    : `<a href="${u(l)}" hreflang="${l}" lang="${l}" onclick="document.cookie='amb_lang=${l};path=/;max-age=31536000;samesite=lax'">${NAMES[l]}</a>`).join('');
+    ? `<span aria-current="true" title="${NAMES[l]}">${l.toUpperCase()}</span>`
+    : `<a href="${u(l)}" hreflang="${l}" lang="${l}" title="${NAMES[l]}" aria-label="${NAMES[l]}" onclick="document.cookie='amb_lang=${l};path=/;max-age=31536000;samesite=lax'">${l.toUpperCase()}</a>`).join('');
   return `<nav class="amb-langs" translate="no">${a}</nav>`;
 }
-const SWITCH_CSS = '<style>.amb-langs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:18px 16px 26px;font-family:var(--serif,"Cormorant Garamond",serif);font-size:13px;line-height:1.6}.amb-langs a,.amb-langs span{color:inherit;text-decoration:none;opacity:.75}.amb-langs a:hover{opacity:1}.amb-langs span{opacity:1}</style>';
+const SWITCH_CSS = '<style>.amb-langs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:18px 16px 26px;font-family:var(--serif,"Cormorant Garamond",serif);font-size:13px;line-height:1.6}.amb-langs a,.amb-langs span{color:inherit;text-decoration:none;opacity:.75}.amb-langs a:hover{opacity:1}.amb-langs span{opacity:1}'
+  // header variant: sits last in .nav-lb-r (mobile CSS hides children 1-3), inherits the icon colour (white on dark, black on .page-light)
+  + '#nav-shell .amb-langs{padding:0 0 0 6px;gap:0 10px;flex-wrap:nowrap;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.14em;color:#fff}'
+  + '#nav-shell .amb-langs a{display:inline-flex;align-items:center;min-height:46px;opacity:.6}#nav-shell .amb-langs span{display:inline-flex;align-items:center;min-height:46px}'
+  + 'body.page-light #nav-shell .amb-langs{color:#000}@media(max-width:768px){#nav-shell .nav-lb-r>.nav-ico-btn:first-child{display:flex!important}#nav-shell .amb-langs span{display:none}#nav-shell .amb-langs{padding:0}#nav-shell .amb-langs a{opacity:1}}</style>';
 
 function decorate(doc, p, lang) {
   const head = doc.head;
@@ -209,8 +213,9 @@ function decorate(doc, p, lang) {
   const pin = `<script>try{localStorage.setItem('amb_lang','en')}catch(e){}</script>`;
   head.insertAdjacentHTML('afterbegin', pin);
   head.insertAdjacentHTML('beforeend', hreflangBlock(p) + SWITCH_CSS);
-  const foot = doc.querySelector('footer') || doc.body;
-  foot.insertAdjacentHTML('beforeend', switcher(p, lang));
+  const bar = doc.querySelector('#nav-shell .nav-lb-r');
+  if (bar) bar.insertAdjacentHTML('beforeend', switcher(p, lang));
+  else (doc.querySelector('footer') || doc.body).insertAdjacentHTML('beforeend', switcher(p, lang));
 }
 
 function build() {
