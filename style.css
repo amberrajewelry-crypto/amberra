@@ -2246,3 +2246,6 @@ body.page-cat .prod-grid>.pc{grid-column:span 2}
 body.page-cat .prod-grid>.pc:nth-child(2n+1):last-child{grid-column:2/span 2}
 }
 #bestsellers .pc-label{align-items:center;text-align:center}
+/* Header menu fit on tablets/small laptops: 9 links overflowed the viewport at 769-1180px (09.12) */
+@media(min-width:769px){#nav-shell .nav-main{padding:0}}@media(min-width:769px) and (max-width:1240px){#nav-shell .nl{font-size:12.5px;letter-spacing:.1em;padding:0 9px}}
+@media(min-width:769px) and (max-width:960px){#nav-shell .nl{font-size:11px;letter-spacing:.07em;padding:0 6px}}
