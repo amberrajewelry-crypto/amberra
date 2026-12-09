@@ -77,87 +77,30 @@ function amberColor(prod) { const hay = `${prod.name} ${(prod.props && prod.prop
 // pages don't share identical "About" paragraphs (avoids near-duplicate demotion).
 function pick(seed, arr) { let h = 0; for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0; return arr[h % arr.length]; }
 
-// Unique-ish "About this piece" block (~55-75 words of genuine, varied copy)
-// lifting product pages above the thin-content threshold without boilerplate dupes.
-const CAT_INTRO = {
-  rings: [
-    'Designed for everyday wear, this ring pairs the warmth of natural amber with a hand-finished band.',
-    'This ring frames a single piece of natural amber, sized to sit comfortably and catch the light as you move.',
-    'A ring built around one warm cabochon of amber, finished by hand so no two pieces are exactly alike.',
-    'A hand-forged silver band cradles a single amber stone — quiet enough for every day, warm enough to notice.',
-    'This ring makes an easy promise or anniversary piece: one warm stone, a hand-shaped band, nothing mass-produced.',
-    'Sculpted around a natural amber cabochon, the band is finished by hand so it sits close and comfortable.'
-  ],
-  earrings: [
-    'These earrings carry the glow of natural amber close to the face, light enough for all-day wear.',
-    'A pair of earrings that let natural amber catch the light with every turn of the head.',
-    'Lightweight earrings that pair the honeyed warmth of amber with a secure, comfortable fitting.',
-    'Hand-forged in sterling silver, these earrings frame natural amber for a warm, everyday glow.',
-    'Light on the ear and warm in tone, this pair brings natural Baltic amber into daily wear.',
-    'A pair made one at a time, letting the amber color lead and the silver stay quietly in support.'
-  ],
-  pendants: [
-    'This pendant centers a single piece of natural amber, ready to layer or wear on its own.',
-    'A pendant that lets one warm piece of amber rest at the collarbone, hung on a fine chain.',
-    'Worn close to the heart, this pendant turns a fossil of ancient resin into an everyday piece.',
-    'One warm amber cabochon in hand-worked silver, easy to layer or wear alone.',
-    'A pendant sized to sit at the collarbone, framing natural amber in quiet sterling silver.',
-    'This pendant carries a single stone of Baltic amber, ready to pair with any AMBERRA chain.'
-  ],
-  bracelets: [
-    'This bracelet wraps the wrist in the warm tones of natural amber, finished for comfortable daily wear.',
-    'A bracelet that brings the glow of amber to the wrist, sized to move with you.',
-    'Natural amber set into a bracelet made to be worn and layered, from day to evening.',
-    'Warm amber and hand-worked silver wrap the wrist, light enough to forget you are wearing it.',
-    'A bracelet built to layer with a watch or bangles, centered on natural Baltic amber.',
-    'This piece sets natural amber along the wrist, hand-finished to sit and move comfortably.'
-  ],
-  chains: [
-    'A finished chain made to carry your favorite amber pendant, or to be worn on its own.',
-    'This chain is crafted to pair with amber pendants and sit smoothly against the skin.'
-  ]
-};
-const COLOR_LINE = {
-  honey: 'Its honey tone is the classic face of Baltic amber — warm, golden and translucent.',
-  cognac: 'The cognac shade runs deep and warm, like late sunlight held inside the stone.',
-  cherry: 'Its cherry-red depth gives the piece a grounded, dramatic character.',
-  green: 'The green hue links it to nature and renewal, one of amber\'s rarer moods.',
-  blue: 'Rare blue amber lends a sense of mystery and depth few stones can match.',
-  butterscotch: 'The soft, opaque butterscotch tone feels calm and creamy against the skin.',
-  mosaic: 'Its mosaic pattern layers several amber tones into one lively surface.',
-  raw: 'Left raw and unpolished, the amber keeps the texture of the resin as it was found.'
-};
-const CRAFT_LINE = [
-  'Each piece is handcrafted and shipped worldwide.',
-  'Made by hand by our artisans, it arrives ready to gift.',
-  'Handcrafted from genuine Baltic amber, then finished by hand.',
-  'Worked by hand from start to finish, it ships worldwide with a certificate of authenticity.',
-  'Finished by hand and boxed ready to gift, with free tracked shipping over $1,000.',
-  'One of a kind, hand-finished by our silversmiths and shipped worldwide.',
-  'Hand-set and polished by our artisans, it arrives gift-ready with tracked delivery.'
-];
+// "About this piece": facts only, built from the catalog data (type, stone color, plating).
+// No marketing claims that the source table does not state.
+const ABOUT_NOUN = { rings: 'ring', earrings: 'pair of earrings', pendants: 'pendant', bracelets: 'bracelet', chains: 'chain' };
+function stoneColor(p) { return (((p.props && p.props.Stone) || '').split(' · ')[1] || '').trim(); }
+function platingPhrase(metal) {
+  const m = String(metal || '').replace(/^925 Sterling Silver,?\s*/i, '');
+  if (!m) return '';
+  return m.replace(/-Plated/g, '').replace(/Fine Silver \(999\)/, 'fine silver (999)')
+    .replace(/Fine Silver/, 'fine silver').replace(/Rose Gold/, 'rose gold').replace(/Black Rhodium/, 'black rhodium')
+    .replace(/Rhodium/, 'rhodium').replace(/(\d+K) Gold/, '$1 gold').replace(/^Gold/, 'gold') + ' plating';
+}
 function aboutBlock(p) {
-  const seed = p.name + p.cat;
-  const intro = pick(seed, CAT_INTRO[p.cat] || CAT_INTRO.pendants);
-  const col = amberColor(p);
-  const COLOR_FALLBACK = [
-    'Every piece of natural amber carries its own inclusions and tone, so yours is one of a kind.',
-    'No two pieces of natural amber are alike — the color and tiny inclusions make each one unique.',
-    'Formed from resin millions of years old, each amber cabochon has a tone and pattern all its own.',
-    'The warm, translucent color comes from the amber itself, so every piece has its own character.',
-    'Held to the light, the amber glows from within — a depth no dyed or pressed stone can imitate.',
-    'Tiny natural inclusions trapped in the resin are the fingerprint of genuine Baltic amber.',
-    'The stone shifts from gold to honey as the light moves, the way only natural amber does.',
-    'Each cabochon is cut from a single piece of raw Baltic amber, so its tone is entirely its own.'
-  ];
-  const colLine = COLOR_LINE[col] || pick(seed + (p.material || '') + 'f', COLOR_FALLBACK);
-  const metal = String((p.props && p.props.Metal) || '').toLowerCase();
-  const metalLine = /silver|925/.test(metal) ? ' It is set in 925 sterling silver, hallmarked for lasting wear.'
-    : /gold/.test(metal) ? ' It is finished in warm gold-tone metal to echo the amber.' : '';
-  const craft = pick(seed + 'c', CRAFT_LINE);
-  const body = `${intro} ${colLine}${metalLine} ${craft}`;
-  return `<div class="pp-about"><h2 class="pp-about-h">About this piece</h2><p>${esc(body)}</p>`
-    + `</div>` + infoBlock(/silver|925/.test(metal));
+  const noun = ABOUT_NOUN[p.cat] || 'piece';
+  const col = stoneColor(p);
+  const metal = (p.props && p.props.Metal) || '';
+  const hasAmber = /amber/i.test(p.material || '');
+  const plating = platingPhrase(metal);
+  const s1 = hasAmber
+    ? `${p.name} is a ${noun} set with Baltic amber${col ? ` in a ${col === 'Mix' ? 'mix of' : ''}${col === 'Mix' ? ' colors' : col.toLowerCase() + ' tone'}` : ''}.`
+    : `${p.name} is a ${noun} without stones.`;
+  const s2 = /925/.test(metal) ? ` The metal is 925 sterling silver${plating ? ' with ' + plating : ''}.` : '';
+  const s3 = hasAmber ? ' Amber is a natural material, so the tone and pattern of each stone differ slightly from the photo.' : '';
+  return `<div class="pp-about"><h2 class="pp-about-h">About this piece</h2><p>${esc(s1 + s2 + s3)}</p>`
+    + `</div>` + infoBlock(/silver|925/i.test(metal));
 }
 
 // Policy copy taken verbatim from faq.html (care, returns) and services.html (certificate).
@@ -295,8 +238,8 @@ function productHTML(p, slug) {
   if (title.length > 60) title = `${titleName} — AMBERRA`;
   if (title.length > 60) title = titleName.slice(0, 57).trim() + '…';
   // Meta description target 120–160: richer tail lifts short descs into range, cap trims long.
-  let metaDesc = `${desc}${stone ? ' ' + stone + '.' : ''} Handmade in 925 sterling silver with natural Baltic amber.`;
-  if (metaDesc.length < 120) metaDesc += ' Ships worldwide.';
+  let metaDesc = `${dispName}: ${desc}${stone ? ' ' + stone + '.' : ''} 925 sterling silver.`;
+  if (metaDesc.length < 120) metaDesc += ' Worldwide tracked shipping from Bali.';
   if (metaDesc.length > 160) metaDesc = metaDesc.slice(0, 157).replace(/\s+\S*$/, '') + '…';
 
   // Only EN pages exist — advertise en + x-default, not 14 languages that 404.
@@ -312,7 +255,7 @@ function productHTML(p, slug) {
     brand:       { '@type': 'Brand', name: 'AMBERRA' },
     material,
     mpn:         sku,
-    color:       amberColor(p) ? amberColor(p).charAt(0).toUpperCase() + amberColor(p).slice(1) + ' Amber' : 'Natural Amber',
+    ...(stoneColor(p) ? { color: stoneColor(p) } : {}),
     additionalProperty: Object.entries(props || {}).map(([k, v]) => ({ '@type': 'PropertyValue', name: k, value: String(v) })),
     category:    catLabel,
     url:         canonical,
