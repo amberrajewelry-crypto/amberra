@@ -1741,7 +1741,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 }
 
 /* ── Brand video — iconic piece (30.07) ── */
-.brand-video{position:relative;z-index:2;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;background:#0a0703 url(/images/signature-video-poster-1130.webp) center/cover no-repeat}
+.brand-video{position:relative;z-index:2;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;background:#0a0703 url(/images/signature-poster-1080-1210.webp) center/cover no-repeat}
 .brand-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 1.4s var(--ease-standard)}
 .brand-vid.is-playing{opacity:1}
 .brand-video-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,7,3,.42) 0%,rgba(10,7,3,0) 30%,rgba(10,7,3,.12) 52%,rgba(10,7,3,.88) 100%);pointer-events:none}
@@ -1755,7 +1755,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 }
 @media (prefers-reduced-motion:reduce){
   .brand-vid{display:none}
-  .brand-video{background-image:url(/images/signature-video-poster-1130.webp);background-size:cover;background-position:center}
+  .brand-video{background-image:url(/images/signature-poster-1080-1210.webp);background-size:cover;background-position:center}
 }
 
 /* ── Scroll-snap removed 16.08: locking felt jerky, free scroll is gentler ── */
@@ -2261,7 +2261,7 @@ body.page-cat .prod-grid>.pc:nth-child(2n+1):last-child{grid-column:2/span 2}
 body.page-home{overflow-x:clip}
 .brand-video.bv-reveal{display:block;min-height:0;height:auto;overflow:visible;background:transparent}
 .bv-reveal .bv-stage{position:relative;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:flex-end;background:#0a0703}
-.bv-reveal .bv-window{position:absolute;inset:0;overflow:hidden;background:#0a0703 url(/images/signature-video-poster-1130.webp) center/cover no-repeat}
+.bv-reveal .bv-window{position:absolute;inset:0;overflow:hidden;background:#0a0703 url(/images/signature-poster-1080-1210.webp) center/cover no-repeat}
 .bv-reveal .brand-vid{transform:scale(var(--bv-zoom,1));transform-origin:50% 50%}
 .bv-reveal .brand-video-veil{opacity:var(--bv-veil,1)}
 .bv-reveal .brand-video-copy{animation:none;opacity:var(--bv-copy,1);transform:translateY(calc((1 - var(--bv-copy,1)) * 36px))}
