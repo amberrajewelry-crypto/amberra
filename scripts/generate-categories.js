@@ -201,7 +201,7 @@ const HUB = {
  metaTitle: 'Baltic Amber Jewelry in Sterling Silver | AMBERRA',
  metaDesc: 'Handmade Baltic amber jewelry in 925 sterling silver — rings, earrings, pendants & bracelets in cherry, cognac, honey, green & blue amber. Handcrafted.',
  intro: [
- 'AMBERRA is a handcrafted jewelry house, designed in Bali. Every piece pairs genuine Baltic amber — a 40-million-year-old fossil resin — with 925 sterling silver, shaped one at a time by our artisans.',
+ 'AMBERRA is a handcrafted jewelry house, illuminated in Bali. Every piece pairs genuine Baltic amber — a 40-million-year-old fossil resin — with 925 sterling silver, shaped one at a time by our artisans.',
  'Explore amber by type — rings, earrings, pendants, bracelets and chains — or by color, from deep cherry and cognac to golden honey, green and rare blue amber. Each piece is one of a kind and arrives with a certificate of authenticity.'
  ],
  faq: [
@@ -259,10 +259,10 @@ const ARTISAN = {
  label: 'Artisan Jewelry',
  h1: 'Artisan Jewelry, Made by Real Hands',
  metaTitle: 'Artisan Jewelry — Handmade by Our Makers | AMBERRA',
- metaDesc: 'Artisan jewelry from a small independent studio — natural Baltic amber and 925 sterling silver, designed in Bali and made by hand, one piece at a time.',
+ metaDesc: 'Artisan jewelry from a small independent studio — natural Baltic amber and 925 sterling silver, illuminated in Bali and made by hand, one piece at a time.',
  intro: [
  'AMBERRA is artisan jewelry in the true sense: a small independent studio, not a factory brand. Every design is drawn by hand, and every piece is made by the same makers who have worked silver and amber for years — not stamped out on a production line.',
- 'We work in two honest materials, natural Baltic amber and solid 925 sterling silver, designed in Bali and finished by hand. Because a person makes each piece, no two are identical, and every order arrives with a certificate of authenticity.'
+ 'We work in two honest materials, natural Baltic amber and solid 925 sterling silver, illuminated in Bali and finished by hand. Because a person makes each piece, no two are identical, and every order arrives with a certificate of authenticity.'
  ],
  faq: [
  ['What is artisan jewelry?', 'Artisan jewelry is jewelry designed and made by skilled makers by hand, in small numbers, rather than mass-produced by machine in a factory. An artisan piece is shaped, set and finished individually, so each one carries small natural variations and the character of the person who made it. It usually uses genuine materials — at AMBERRA, natural Baltic amber and solid 925 sterling silver — rather than plated base metal or imitation stones. Buying artisan jewelry means owning something closer to a one-of-a-kind object than an identical unit, and it directly supports the makers keeping traditional handcraft alive. Every AMBERRA piece is handmade and ships with a certificate of authenticity.'],
@@ -346,7 +346,7 @@ const SECTIONS = {
  'AMBERRA is independent and deliberately small. We are not a marketplace storefront reselling anonymous factory stock under our name; the people who draw the designs work alongside the people who cut the silver and set the amber. That closeness is the whole point — nothing is briefed out to a line that never sees the finished piece.',
  'Working small has a cost: we make in modest numbers and some pieces sell out. But it is the only way we know to keep quality honest and to keep the craft, and the makers, at the center of the brand rather than at the end of a supply chain.'
  ]],
- ['Designed in Bali', [
+ ['Illuminated in Bali', [
  'AMBERRA was founded in Bali, and that is where our designs still begin — sketched by hand before a single piece is made. Bali is a place with a deep, living relationship to craft and to the sea, and that sensibility runs through the work: warm, organic, unhurried.',
  'The amber itself travels much further. It is genuine Baltic amber, fossil resin from the forests that grew around the Baltic Sea some 40 million years ago — a material with its own long story, brought together with hand-worked 925 sterling silver.'
  ]],
@@ -364,8 +364,8 @@ const SECTIONS = {
  'Amber is not a single color. Depending on how the resin formed and how light passes through it, a stone can be deep cherry red, warm cognac, golden honey, cool green, rare blue, creamy butterscotch, or a mosaic of many tones at once. Every color in the AMBERRA collection is natural to the stone.',
  'Explore by color to find the tone that suits you — from the everyday warmth of honey and cognac to the collector rarity of blue amber.'
  ]],
- ['Designed in Bali, Crafted by Hand', [
- 'Every AMBERRA piece is designed in Bali and made by hand by our artisans, who shape, set and finish each design one at a time. This is slow, human work — filigree, granulation and hand-forged settings that a factory line cannot reproduce. It is why no two pieces are ever identical.'
+ ['Illuminated in Bali, Crafted by Hand', [
+ 'Every AMBERRA piece is illuminated in Bali and made by hand by our artisans, who shape, set and finish each design one at a time. This is slow, human work — filigree, granulation and hand-forged settings that a factory line cannot reproduce. It is why no two pieces are ever identical.'
  ]],
  ['925 Sterling Silver & Gold', [
  'We set our amber in 925 sterling silver — 92.5% pure silver, the international standard for fine jewelry — with selected pieces finished in 18k or 24k gold plating. Sterling silver is durable, hypoallergenic and the perfect cool counterpoint to amber’s warmth.'
@@ -773,7 +773,7 @@ function footerHTML() {
  <div class="ft ft-5">
  <div>
  <div class="fb">AMBERRA</div>
- <p class="fd">Natural Baltic amber jewelry,<br>designed in Bali by our artisans.<br>Each piece is unique — like its wearer.</p>
+ <p class="fd">Natural Baltic amber jewelry,<br>illuminated in Bali by our artisans.<br>Each piece is unique — like its wearer.</p>
  <div class="fs">
  <a href="https://instagram.com/amberra.jewelry" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
  <a href="https://wa.me/6287853867120" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
@@ -989,7 +989,7 @@ const GIFT_TIERS = [
 function giftsPage(products) {
  const url = `${SITE}/gifts`;
  const metaTitle = 'Amber Jewelry Gifts by Budget | AMBERRA';
- const metaDesc = 'Natural Baltic amber and 925 sterling silver gifts under $100, $100–$200 and over $200. Every piece arrives gift-ready. Designed in Bali, crafted by our artisans.';
+ const metaDesc = 'Natural Baltic amber and 925 sterling silver gifts under $100, $100–$200 and over $200. Every piece arrives gift-ready. Illuminated in Bali, crafted by our artisans.';
  const tiers = GIFT_TIERS.map(t => ({ ...t, items: products.filter(p => t.test(Number(p.price) || 0)).sort((a, b) => a.price - b.price) }))
  .filter(t => t.items.length);
  const schema = { '@context': 'https://schema.org', '@graph': [

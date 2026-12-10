@@ -139,7 +139,7 @@ ${JSON.stringify({
 </section>
 <section style="max-width:640px;margin:0 auto;padding:12px 6vw 40px">
   ${meaning ? `<p class="s-body" style="margin-bottom:22px">${esc(meaning)}</p>` : ''}
-  <p class="s-body">Every piece of ${esc(f.name)} is handmade in 925 sterling silver with natural Baltic amber, designed in Bali and crafted by our artisans. Wear them together as a set, or each on its own.</p>
+  <p class="s-body">Every piece of ${esc(f.name)} is handmade in 925 sterling silver with natural Baltic amber, illuminated in Bali and crafted by our artisans. Wear them together as a set, or each on its own.</p>
 </section>
 <section id="coll-grid" style="max-width:1200px;margin:0 auto;padding:8px 6vw 72px">
   <div class="coll-grid">

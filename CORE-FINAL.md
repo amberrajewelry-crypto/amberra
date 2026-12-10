@@ -4,7 +4,7 @@ _Ширина ядра — не чужие камни, а ЦВЕТА янтар�
 _Каждая страница: точный US-ключ (Keyword Planner geo 2840) → Title → H1 → H2 → FAQ → анкоры. Смежные: MASTER-CORE, PLAN-IMPROVEMENT, STRATEGY._
 
 **Реальность (мозг):** страницы строим ТОЛЬКО под то, что реально есть в товаре. Чужие камни (citrine/garnet/amethyst/turquoise) = нет инвентаря → не делаем (тонко/непродаваемо). Если захотим их объём — это решение о РАСШИРЕНИИ товарной линейки, не SEO.
-**Title тип:** `Amber {Type} in Sterling Silver — Handcrafted in Bali | AMBERRA` · **цвет:** `{Color} Amber Jewelry in Sterling Silver — Bali | AMBERRA`.
+**Title тип:** `Amber {Type} in Sterling Silver — Illuminated in Bali | AMBERRA` · **цвет:** `{Color} Amber Jewelry in Sterling Silver — Bali | AMBERRA`.
 **Правило:** H1 ≠ Title, точный ключ. H2 = реальные ключи. Lead: ключ в 1-м предложении. ≥5 внутр. ссылок. FAQ 4–6 (FAQPage) — добавляем когда дойдём до статей.
 
 ---
@@ -30,8 +30,8 @@ _Каждая страница: точный US-ключ (Keyword Planner geo 28
 ## СЛОЙ 0 — КОРЕНЬ
 
 ### `/` — handcrafted jewelry (27 100, LOW⭐) [P0]
-- **Title:** Handcrafted Amber Jewelry, Made in Bali — 925 Sterling Silver | AMBERRA
-- **H1:** Handcrafted Jewelry, Made in Bali
+- **Title:** Handcrafted Amber Jewelry, Illuminated in Bali — 925 Sterling Silver | AMBERRA
+- **H1:** Handcrafted Jewelry, Illuminated in Bali
 - **H2:** Handmade Baltic Amber Jewelry · Amber Rings, Earrings & Necklaces · Amber by Color (Cherry · Cognac · Green · Blue) · Sterling Silver Amber Jewelry (925) · Handcrafted Fine Jewelry (2 900) · Our Balinese Artisans
 - **OUT:** `/amber` («baltic amber jewelry») · тип-хабы («amber {type}») · топ-цвета («cherry amber») · `/sterling-silver-amber-jewelry` · бренд-коллекции
 - **Слов:** 900–1200
@@ -53,7 +53,7 @@ _Каждая страница: точный US-ключ (Keyword Planner geo 28
 ## СЛОЙ 2 — ОСЬ ТИПА (Amber {Type}; существующие /rings…)
 
 ### `/rings` — amber ring (1 900) + sterling silver amber ring (590) [P0]
-- **Title:** Amber Rings in Sterling Silver — Handcrafted in Bali | AMBERRA
+- **Title:** Amber Rings in Sterling Silver — Illuminated in Bali | AMBERRA
 - **H1:** Amber Rings
 - **H2:** Sterling Silver Amber Rings · Cherry Amber Rings · Cognac & Honey Amber Rings · Green & Blue Amber Rings · Raw Amber Rings (70) · Gold-Plated Amber Rings · US Ring Size
 - **OUT:** `/amber` (up) · `/amber/cherry` `/amber/cognac`… (цвет-споки «{color} amber rings») · related · `/sterling-silver-amber-jewelry`
@@ -86,7 +86,7 @@ _Каждая страница: точный US-ключ (Keyword Planner geo 28
 ## СЛОЙ 4 — МЕТАЛЛ и КОЛЛЕКЦИИ
 
 ### `/sterling-silver-amber-jewelry` — sterling silver amber (тип+металл) [P1]
-- **Title:** Sterling Silver Amber Jewelry (925) — Handcrafted in Bali | AMBERRA
+- **Title:** Sterling Silver Amber Jewelry (925) — Illuminated in Bali | AMBERRA
 - **H1:** Sterling Silver Amber Jewelry · **H2:** 925 Silver Amber Rings/Earrings/Pendants · Why 925 Sterling Silver · Gold-Plated Amber (alt)
 - **OUT:** тип-хабы · `/amber` — **Слов:** 1000
 ### `/collections/{name}` — бренд-коллекции (Solar, Sacred, Bloom, Mosaic, Halo, Raw Nature, Eternal, Iris, Cosmos, Ocean, East…) [P2]

@@ -16,7 +16,7 @@
 
 ### Task 1: Убрать Ubud-нарратив из генератора категорий
 
-Правда-якорь (из решения владельца): «designed in Bali, crafted by hand by our artisans». «Ubud workshop / in Ubud, Bali» — реанимировать нельзя.
+Правда-якорь (из решения владельца): «illuminated in Bali, crafted by hand by our artisans». «Ubud workshop / in Ubud, Bali» — реанимировать нельзя.
 
 **Files:**
 - Modify: `scripts/generate-categories.js` (TYPES intro/faq, L34–85 и любые др. вхождения)
@@ -125,7 +125,7 @@ Expected: HUB.metaTitle/h1/metaDesc/intro/faq.
 HUB = {
   metaTitle:'Amber Jewelry — Handmade Baltic Amber & Sterling Silver | AMBERRA',
   h1:'Baltic Amber Jewelry, Handmade in Sterling Silver',
-  metaDesc:'Handmade Baltic amber jewelry in 925 sterling silver — rings, earrings, pendants & bracelets. Designed in Bali, genuine amber, certificate of authenticity. Ships worldwide.',
+  metaDesc:'Handmade Baltic amber jewelry in 925 sterling silver — rings, earrings, pendants & bracelets. Illuminated in Bali, genuine amber, certificate of authenticity. Ships worldwide.',
   ...
 ```
 
@@ -332,7 +332,7 @@ Expected: SECTIONS-объект + рендер.
 
 - [ ] **Step 2: Дописать SECTIONS для rings/earrings/bracelets/pendants**
 
-Для каждого типа добавить секцию 400–500 слов (H2 + абзацы): «Types of [amber rings]», «How to choose your size», «Caring for amber & silver», «Why handmade in Bali». Ключи: `handmade amber [type]`, `sterling silver amber [type]`, `Baltic amber`. Без health-claims, без Ubud.
+Для каждого типа добавить секцию 400–500 слов (H2 + абзацы): «Types of [amber rings]», «How to choose your size», «Caring for amber & silver», «Why illuminated in Bali». Ключи: `handmade amber [type]`, `sterling silver amber [type]`, `Baltic amber`. Без health-claims, без Ubud.
 
 - [ ] **Step 3: Пересобрать, проверить объём текста**
 

@@ -29,7 +29,7 @@
 Спицы: `/amber-rings` (1900), `/amber-earrings` (1300), `/bracelets`, `/pendants`, мост `/sterling-silver-amber-jewelry` (усилить существующий).
 
 ### Кластер Brand/E-E-A-T — пиллар `/artisan-jewelry` (18100 + ethical 14800)
-Главное место для истории «designed in Bali / Baltic amber sourcing / сертификаты».
+Главное место для истории «illuminated in Bali / Baltic amber sourcing / сертификаты».
 
 ### Кластер Journal (informational, вход для DR0)
 `/journal/how-to-tell-if-amber-is-real` (P0), amber-colors-guide, amber-meaning, amber-jewelry-care, ring-size-guide, baltic-amber-benefits.

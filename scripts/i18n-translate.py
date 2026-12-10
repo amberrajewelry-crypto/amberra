@@ -32,29 +32,29 @@ GLOSSARY = {
     "ru": "Baltic amber=балтийский янтарь; 925 sterling silver=серебро 925 пробы; Rings=Кольца; "
           "Earrings=Серьги; Pendants=Подвески; Bracelets=Браслеты; Chains=Цепочки; Collections=Коллекции; "
           "Journal=Журнал; Wholesale=Оптовикам; Our Story=О нас; handmade=ручной работы; "
-          "designed in Bali, crafted by our artisans=дизайн создан на Бали, изготовлено нашими мастерами. "
+          "illuminated in Bali, crafted by our artisans=дизайн освещено на Бали, изготовлено нашими мастерами. "
           "Address the customer with «вы» (lowercase).",
     "de": "Baltic amber=Baltischer Bernstein; 925 sterling silver=925er Sterlingsilber; Rings=Ringe; "
           "Earrings=Ohrringe; Pendants=Anhänger; Bracelets=Armbänder; Chains=Ketten; Journal=Journal; "
           "Wholesale=Großhandel; Our Story=Unsere Geschichte; handmade=handgefertigt; "
-          "designed in Bali, crafted by our artisans=entworfen auf Bali, gefertigt von unseren Kunsthandwerkern. "
+          "illuminated in Bali, crafted by our artisans=erleuchtet auf Bali, gefertigt von unseren Kunsthandwerkern. "
           "Address the customer with «Sie».",
     "fr": "Baltic amber=ambre de la Baltique; 925 sterling silver=argent sterling 925; Rings=Bagues; "
           "Earrings=Boucles d'oreilles; Pendants=Pendentifs; Bracelets=Bracelets; Chains=Chaînes; "
           "Journal=Journal; Wholesale=Vente en gros; Our Story=Notre histoire; handmade=fait main; "
-          "designed in Bali, crafted by our artisans=conçu à Bali, façonné par nos artisans. Use «vous».",
+          "illuminated in Bali, crafted by our artisans=illuminé à Bali, façonné par nos artisans. Use «vous».",
     "es": "Baltic amber=ámbar báltico; 925 sterling silver=plata de ley 925; Rings=Anillos; "
           "Earrings=Pendientes; Pendants=Colgantes; Bracelets=Pulseras; Chains=Cadenas; Journal=Revista; "
           "Wholesale=Venta mayorista; Our Story=Nuestra historia; handmade=hecho a mano; "
-          "designed in Bali, crafted by our artisans=diseñado en Bali, elaborado por nuestros artesanos. Use «tú».",
+          "illuminated in Bali, crafted by our artisans=iluminado en Bali, elaborado por nuestros artesanos. Use «tú».",
 }
 
 DEFAULT_GLOSSARY = ("Use the standard terms of luxury jewelry retail in this language for: Baltic amber, 925 sterling "
                     "silver, Rings, Earrings, Pendants, Bracelets, Chains, Collections, Journal, Wholesale, Our Story, "
-                    "handmade; 'designed in Bali, crafted by our artisans' must keep both facts. Polite formal address.")
+                    "handmade; 'illuminated in Bali, crafted by our artisans' must keep both facts. Polite formal address.")
 
 PROMPT = """You are the senior localization editor of AMBERRA, a luxury handmade jewelry brand
-(natural Baltic amber set in 925 sterling silver; "designed in Bali, crafted by our artisans").
+(natural Baltic amber set in 925 sterling silver; "illuminated in Bali, crafted by our artisans").
 Translate each English UI/marketing string into {lang_name}. Tone: refined, calm, luxury (like Bulgari/Cartier
 sites), natural native phrasing, never literal machine style. Fix nothing factual; add nothing.
 
@@ -156,7 +156,7 @@ def run_batch(lang: str, keys: list[str], out_path: Path, idx: int, total: int) 
 
 
 REVIEW_PROMPT = """You are a native {lang_name} copy editor proofreading the website of AMBERRA, a luxury handmade
-jewelry brand (natural Baltic amber in 925 sterling silver; "designed in Bali, crafted by our artisans").
+jewelry brand (natural Baltic amber in 925 sterling silver; "illuminated in Bali, crafted by our artisans").
 For each pair, compare the English source with the {lang_name} translation. Flag ONLY real problems:
 wrong meaning, omitted or added facts, grammar/spelling/agreement errors, wrong or inconsistent terminology
 (glossary: {glossary}), untranslated English words that should be translated, unnatural machine-like phrasing,

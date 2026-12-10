@@ -15,7 +15,7 @@ Amberra сейчас DR0, ~94 SKU, каталог был осиротевший 
 **Amberra = Handcrafted jewelry house из Бали.** Балтийский янтарь — флагман и ДНК; тёплые камни (citrine / carnelian / tiger eye) в серебре 925 — двигатель объёма под зонтиком «handcrafted».
 
 - Хаб-термин: **handcrafted jewelry** (27 100/мес, LOW — берётся), не «handmade jewelry» (40 500, но заперт Etsy).
-- Отстройка (angle), которой нет ни у кого: **Baltic amber + Certificate of Authenticity + handcrafted in Bali + 925**. House of Amber (офлайн/туризм) этот онлайн-angle не занимает; warm-stone артизаны (gardens/hawkhouse) не дают сертификат/провенанс янтаря.
+- Отстройка (angle), которой нет ни у кого: **Baltic amber + Certificate of Authenticity + illuminated in Bali + 925**. House of Amber (офлайн/туризм) этот онлайн-angle не занимает; warm-stone артизаны (gardens/hawkhouse) не дают сертификат/провенанс янтаря.
 - НЕ трогаем: teething/детский янтарь (~72 600/мес спроса) — FDA-риск в US + не luxury.
 
 ---
@@ -67,7 +67,7 @@ Amberra сейчас DR0, ~94 SKU, каталог был осиротевший 
 | Блог/journal | **40–50 статей старт → 100+**, формат «{Stone}: Meaning/Properties/Care» | ambersos ×5, безблоговые ×∞ |
 | Общий объём | цель **900–1200 URL** глубоким контентом, НЕ пустыми SKU | контентный порог рынка |
 
-**Фичи-gap (ни у кого разом):** FAQ на категориях · отзывы на коллекциях · единый Gemstone Meaning/Care хаб с перелинковкой · сторителлинг «Handcrafted in Bali / 925» на каждой коллекции · тематический «warm stones» дом.
+**Фичи-gap (ни у кого разом):** FAQ на категориях · отзывы на коллекциях · единый Gemstone Meaning/Care хаб с перелинковкой · сторителлинг «Illuminated in Bali / 925» на каждой коллекции · тематический «warm stones» дом.
 
 ---
 
@@ -91,7 +91,7 @@ Amberra сейчас DR0, ~94 SKU, каталог был осиротевший 
 
 ## 6. On-page стандарт (из методологии)
 
-- **Title:** `{Color/Attr} {Stone} {Type} in Sterling Silver — Handcrafted in Bali | AMBERRA` (50–60, ключ в первых 30).
+- **Title:** `{Color/Attr} {Stone} {Type} in Sterling Silver — Illuminated in Bali | AMBERRA` (50–60, ключ в первых 30).
 - **H1** ≠ Title, точный ключ. **H2** = реальные ключи ядра. Lead: ключ в 1-м предложении + ответ в 200 симв (AI Overviews).
 - **Schema:** Product+Offer(USD)+AggregateRating / Article / BreadcrumbList / Organization(JewelryStore) / FAQPage (для AI/LLM — Google убрал rich-сниппет 05.2026, но цитируемость в AI Overviews осталась).
 - Плотность 1–2% + LSI (925, succinite/cabochon для amber, quartz для citrine).

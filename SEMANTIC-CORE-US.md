@@ -14,7 +14,7 @@ SilverAmber, RB Amber) + расширения выдачи Google US (autocomple
 
 ## 0. Позиционирование ядра
 
-Amberra = **luxury × genuine Baltic amber × handcrafted in Bali × 925 sterling silver**.
+Amberra = **luxury × genuine Baltic amber × illuminated in Bali × 925 sterling silver**.
 Три угла, которые НЕ занял ни один конкурент (включая бенчмарк House of Amber):
 1. **Bali / Balinese handcrafted** — гео-нарратив происхождения работы.
 2. **Designer / slow-made / artisan** — авторский дизайн (у HoA только имена-дизайнеры).
@@ -105,7 +105,7 @@ Title-шаблон (эталон HoA/SilverRush): **`{Color} Amber {Type} in Ste
 ### 2.6 Модификаторы-усилители (вплетать в title/H1, не всегда отдельные страницы)
 `sterling silver / 925` (в ~100% title конкурентов) · `genuine · authentic · certified · natural · real` ·
 `handmade · handcrafted` · `adjustable` (ключ для колец) · `gold-plated / vermeil` ·
-`baltic` (гео-якорь) · `one-of-a-kind · unique`. Бренд-угол: `bali · balinese · handcrafted in Bali`.
+`baltic` (гео-якорь) · `one-of-a-kind · unique`. Бренд-угол: `bali · balinese · illuminated in Bali`.
 
 ---
 
@@ -163,11 +163,11 @@ slow-made / designer amber · certificate of authenticity amber · ethically sou
 ## 6. Title/H1 паттерны (из эталонов конкурентов, адаптировано под Amberra)
 
 ```
-Категория тип:   Amber Rings in Sterling Silver — Handcrafted in Bali | AMBERRA
+Категория тип:   Amber Rings in Sterling Silver — Illuminated in Bali | AMBERRA
 Категория цвет:  Cognac Amber Rings | Genuine Baltic Amber & 925 Silver | AMBERRA
 Карточка товара: {Poetic name} — Genuine Baltic Amber {Color} .925 Silver Ring, Adjustable | AMBERRA
 Инфо-статья:     How to Tell If Amber Is Real: 5 At-Home Tests (2026 Guide) | AMBERRA Journal
-Meta-desc кат.:  Shop handcrafted {color} Baltic amber {type} in 925 sterling silver, made in Bali.
+Meta-desc кат.:  Shop handcrafted {color} Baltic amber {type} in 925 sterling silver, illuminated in Bali.
                  Certificate of authenticity. Ships worldwide. {N} unique pieces.
 ```
 

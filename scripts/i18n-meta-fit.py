@@ -139,7 +139,7 @@ def prompt_for(lang: str, batch: list[Item], cur: dict, feedback: dict[str, str]
         rows.append(row)
     return (
         f"You are a native {LANG_NAMES[lang]} SEO copywriter for AMBERRA, a luxury brand of "
-        "handmade 925 sterling silver jewelry with natural amber (designed in Bali, crafted by "
+        "handmade 925 sterling silver jewelry with natural amber (illuminated in Bali, crafted by "
         "our artisans).\n"
         f"For each item write the {LANG_NAMES[lang]} page <title> or meta description.\n"
         "Rules:\n"

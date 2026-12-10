@@ -240,6 +240,9 @@ function productHTML(p, slug) {
   const desc = (p.desc || '')
     .replace(/,?\s*crafted for the modern woman\.?/gi, '.')
     .replace(/,?\s*for the modern woman\.?/gi, '.')
+    // Vladimir 10.12: the only Bali wording on the site is "Illuminated in Bali".
+    .replace(/\b(designed|hand-?crafted|hand-?made|made|created|crafted|born) (in|on) Bali\b/gi,
+      (m) => (m[0] === m[0].toUpperCase() ? 'Illuminated' : 'illuminated') + ' in Bali')
     .replace(/\s*\.\s*\./g, '.').trim();
   const catLabel  = cat ? cat.charAt(0).toUpperCase() + cat.slice(1) : 'Jewelry';
   const canonical = `${SITE}/products/${slug}`;

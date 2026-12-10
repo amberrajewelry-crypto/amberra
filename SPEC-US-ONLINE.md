@@ -69,7 +69,7 @@ products/                        — сгенерированные карточ
 
 ## 6. On-page правила (адаптированные 12, кратко)
 1. Title 50–60, ключ в первых 30, формула `{Attr} {Color} Amber {Type} in Sterling Silver | AMBERRA`
-2. Description 140–160 + trust-триггер (certificate, free shipping, handcrafted in Bali)
+2. Description 140–160 + trust-триггер (certificate, free shipping, illuminated in Bali)
 3. Один H1, точный ключ, H1 ≠ Title. 4. H2 = реальные ключи ядра. 5. H3 = хвост.
 6. Плотность ключа 1–2% + LSI (succinite, sterling silver, cabochon, Baltic). 7. Lead: ключ в 1-м предложении + ответ в 200 симв (AI Overviews). 8. Alt с ключом. 9. Англ-слаги (есть).
 10. Перелинковка: анкор=ключ, ≥5 ссылок. 11. FAQ + FAQPage schema (AI/LLM-выгода). 12. JSON-LD Product+Offer+AggregateRating / Article / BreadcrumbList / Organization.

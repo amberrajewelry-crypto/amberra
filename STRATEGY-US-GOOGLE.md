@@ -55,7 +55,7 @@ review-звёзды + Bali-artisan angle** в органике, где прем�
 - **Color×Type (P1 — главная жила): cognac amber ring, green amber jewelry, cherry amber, raw amber ring…**
 - Gift/occasion, for-women/men (добор)
 - Информационный (journal): real/fake, care, meaning, color guide, gemstone, benefits
-- Бренд-дифференциатор: balinese amber, handcrafted in Bali, certificate of authenticity
+- Бренд-дифференциатор: balinese amber, illuminated in Bali, certificate of authenticity
 
 **Приоритизация:** P0 (голова + фикс каталога), P1 (color×type + P0-инфо), P2 (хвост).
 **Объёмы:** тир H/M/L (оценка); точные US volume/KD дошить через Keyword Planner/DataForSEO.
@@ -110,7 +110,7 @@ silver — each piece with a Certificate of Authenticity.»
 
 1. **Title** 50–60 симв, ключ в первых 30. Формула: `{Color/Attr} Amber {Type} in Sterling Silver | AMBERRA`
    (год не нужен для ювелирки; вместо цены/УТП — trust/материал).
-2. **Description** 140–160, ключ + LSI + триггер (Certificate of Authenticity, handcrafted in Bali, free shipping).
+2. **Description** 140–160, ключ + LSI + триггер (Certificate of Authenticity, illuminated in Bali, free shipping).
 3. **Один H1**, точный ключ, H1 ≠ Title.
 4. **H2 = реальные ключи** из ядра (не «красивые»).
 5. **H3** — хвост внутри H2.
