@@ -72,6 +72,8 @@ function webpSibling(absUrl) {
 
 // Amber hue for schema `color` (GMC requires it) + product→color-hub interlink.
 const AMBER_COLORS = ['blue','butterscotch','cherry','cognac','green','honey','mosaic','raw'];
+// Color hub link only when /amber/<color> exists (thin colors are 301 → /amber, see generate-categories).
+function liveAmberColor(prod) { const c = amberColor(prod); return c && fs.existsSync(path.join(__dirname, '..', 'amber', `${c}.html`)) ? c : ''; }
 function amberColor(prod) { const hay = `${prod.name} ${(prod.props && prod.props.Stone) || ''}`.toLowerCase(); return AMBER_COLORS.find(c => hay.includes(c)) || ''; }
 
 // Deterministic index from a string — used to vary copy per SKU so 94 product
@@ -253,12 +255,19 @@ function productHTML(p, slug) {
   const dispName  = displayName(p);
   // Title includes the jewelry type (Ring/Earrings/…) for category CTR, ≤60 chars.
   const typeWord  = TYPE_NOUN[cat] || '';
-  const titleName = (!typeWord || dispName.endsWith(typeWord)) ? dispName : `${dispName} ${typeWord}`;
-  let title = `${titleName} — AMBERRA Handcrafted Amber Jewelry`;
-  // Long names: keep a translatable tail, otherwise all 15 languages share one identical title.
-  if (title.length > 60) title = `${titleName} — Amber Jewelry | AMBERRA`;
-  if (title.length > 60) title = `${titleName} — AMBERRA`;
-  if (title.length > 60) title = titleName.slice(0, 57).trim() + '…';
+  // "Eternity Earrings · Gold" already names the type: no second "Earrings".
+  const titleName = (!typeWord || dispName.split(' · ')[0].endsWith(typeWord)) ? dispName : `${dispName} ${typeWord}`;
+  // One template, silver first (law: handmade 925 silver is the core, amber the modifier), ≤60 chars.
+  const amberWord = /amber/i.test(`${material || ''} ${stone}`) ? ' & Amber' : '';
+  const TITLE_TAILS = [
+    ` — Handmade Sterling Silver${amberWord} | AMBERRA`,
+    ` — Sterling Silver${amberWord} | AMBERRA`,
+    ` — Silver${amberWord} | AMBERRA`,
+    `, Silver${amberWord} | AMBERRA`,
+    ' | AMBERRA',
+  ];
+  let title = TITLE_TAILS.map(t => titleName + t).find(t => t.length <= 60)
+    || titleName.slice(0, 57).trim() + '…';
   // Meta description target 120–160: richer tail lifts short descs into range, cap trims long.
   let metaDesc = `${dispName}: ${desc}${stone ? ' ' + stone + '.' : ''} 925 sterling silver.`;
   if (metaDesc.length < 120) metaDesc += ' Worldwide tracked shipping from Bali.';
@@ -523,6 +532,10 @@ ${breadcrumbSchema}
 .pp-stock{font:400 13px/1.4 var(--sans);letter-spacing:.04em;color:var(--charcoal);margin:-6px 0 12px}
 .pp-related-head{font:400 14px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--black);text-align:center;margin:0 0 24px}
 .pp-related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+/* audit 10.12: 1–3 set pieces sit centred, not flush left */
+.pp-set .pp-related-grid{display:flex;flex-wrap:wrap;justify-content:center}.pp-set .pp-rel-card{flex:0 1 calc((100% - 72px) / 4);min-width:0}
+/* desktop: the photo stays in view while the info column scrolls (no white void under it) */
+@media(min-width:761px){.pp-gallery{position:sticky;top:calc(var(--nav-h,110px) + 16px)}}
 .pp-rel-card{text-decoration:none;display:block}
 .pp-rel-img{position:relative;background:#fff;overflow:hidden;aspect-ratio:1/1;margin-bottom:12px}
 .pp-rel-img img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .7s cubic-bezier(.25,.1,.25,1)}
@@ -542,7 +555,7 @@ ${breadcrumbSchema}
 .pp-act svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .pp-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--black);color:#fff;font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:12px 18px;z-index:2000;opacity:0;transition:opacity .3s;pointer-events:none}
 .pp-toast.on{opacity:1}
-@media(max-width:760px){.pp-wrap{grid-template-columns:1fr;gap:16px;padding:12px 20px 60px}.pp-cat{display:none}.pp-info{position:static}.pp-img-wrap{max-height:none;aspect-ratio:1/1}.pp-name{font-size:28px}.pp-related-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.pp-wrap{grid-template-columns:1fr;gap:16px;padding:12px 20px 60px}.pp-cat{display:none}.pp-info{position:static}.pp-img-wrap{max-height:none;aspect-ratio:1/1}.pp-name{font-size:28px}.pp-related-grid{grid-template-columns:repeat(2,1fr)}.pp-set .pp-rel-card{flex-basis:calc((100% - 24px) / 2)}}
 @media(max-width:768px){.pp-nav-menu a,.pp-nav-r a,.pp-breadcrumb a,.pp-footer a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
 </head>
@@ -577,7 +590,7 @@ ${SHARED.navHTML(p.cat)}
     <hr class="pp-divider">
     <p class="pp-desc">${esc(desc)}</p>
     ${aboutBlock(p)}
-    ${amberColor(p) ? `<p class="pp-colorhub"><a href="/amber/${amberColor(p)}" style="color:#8A6D0F;text-decoration:none;border-bottom:1px solid currentColor">Explore all ${amberColor(p)} amber →</a></p>` : ''}
+    ${liveAmberColor(p) ? `<p class="pp-colorhub"><a href="/amber/${liveAmberColor(p)}" style="color:#8A6D0F;text-decoration:none;border-bottom:1px solid currentColor">Explore all ${liveAmberColor(p)} amber →</a></p>` : ''}
     ${propsHTML ? `<div class="pp-props">${propsHTML}</div>` : ''}
     <a class="pp-cta-ghost" href="/shop?cat=${esc(cat)}">View All ${esc(catLabel)}</a>
     <div class="pp-trust">

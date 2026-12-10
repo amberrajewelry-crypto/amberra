@@ -5,6 +5,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/amber/:c(cherry|honey|raw|butterscotch|mosaic)",
+      "destination": "/amber",
+      "permanent": true
+    },
+    {
+      "source": "/id/amber/:c(cherry|honey|raw|butterscotch|mosaic)",
+      "destination": "/id/amber",
+      "permanent": true
+    },
+    {
       "source": "/:lang(ru|de|fr|es|it|pt|tr|ar|zh|ja|ko|hi|ka)",
       "destination": "/",
       "permanent": true

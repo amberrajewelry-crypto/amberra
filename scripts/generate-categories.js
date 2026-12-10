@@ -19,6 +19,8 @@ const SITE = 'https://www.amberrajewelry.com';
 const TODAY = new Date().toISOString().slice(0, 10);
 const CSSVER = require('../data/asset-version.json').v;
 const MIN_SKU = 3; // thin-content guard for color pages
+// Colors with ≥ MIN_SKU pieces; only these get /amber/<color> pages and links (others 301 → /amber).
+const LIVE_COLORS = new Set();
 
 // Local webp product images — upgrade Airtable's /img/NUM.jpg → /images/products/NUM.webp (matches generate-products absImg).
 const _WEBP_NUMS = new Set((() => { try { return fs.readdirSync(path.join(__dirname, '..', 'images', 'products')).map(f => (f.match(/(\d+)\.webp/) || [])[1]).filter(Boolean); } catch { return []; } })());
@@ -903,7 +905,7 @@ ${links || ''}`;
 function typePage(slug, cat, products) {
  const url = `${SITE}/${slug}`;
  const links = linksBlock('Shop amber by color',
- Object.keys(COLORS).map(c => [`/amber/${c}`, COLORS[c].label]).concat([['/amber', 'All Amber Jewelry'], [`/${SILVER.slug}`, 'Sterling Silver Amber']]));
+ [...LIVE_COLORS].map(c => [`/amber/${c}`, COLORS[c].label]).concat([['/amber', 'All Amber Jewelry'], [`/${SILVER.slug}`, 'Sterling Silver Amber']]));
  const schema = { '@context': 'https://schema.org', '@graph': [
  { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, isPartOf: { '@id': `${SITE}/#website` }, inLanguage: 'en', publisher: { '@id': `${SITE}/#organization` }, name: cat.metaTitle, description: cat.metaDesc,
  breadcrumb: breadcrumb([{name:'Home',url:SITE},{name:cat.label,url}]) },
@@ -989,7 +991,7 @@ const GIFT_TIERS = [
 function giftsPage(products) {
  const url = `${SITE}/gifts`;
  const metaTitle = 'Amber Jewelry Gifts by Budget | AMBERRA';
- const metaDesc = 'Natural Baltic amber and 925 sterling silver gifts under $100, $100–$200 and over $200. Every piece arrives gift-ready. Illuminated in Bali, crafted by our artisans.';
+ const metaDesc = 'Handmade 925 silver and Baltic amber gifts under $100, $100–$200 and over $200. Gift-ready. Illuminated in Bali, crafted by our artisans.';
  const tiers = GIFT_TIERS.map(t => ({ ...t, items: products.filter(p => t.test(Number(p.price) || 0)).sort((a, b) => a.price - b.price) }))
  .filter(t => t.items.length);
  const schema = { '@context': 'https://schema.org', '@graph': [
@@ -1053,7 +1055,7 @@ function artisanPage(products) {
 function amberRingsPage(products) {
  const url = `${SITE}/${AMBER_RINGS.slug}`;
  const links = linksBlock('Shop amber by color',
- Object.keys(COLORS).map(c => [`/amber/${c}`, COLORS[c].label])
+ [...LIVE_COLORS].map(c => [`/amber/${c}`, COLORS[c].label])
  .concat([['/amber', 'All Amber Jewelry'], ['/rings', 'All Silver Rings'], [`/${SILVER.slug}`, 'Sterling Silver Amber']]));
  const schema = { '@context': 'https://schema.org', '@graph': [
  { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, isPartOf: { '@id': `${SITE}/#website` }, inLanguage: 'en', publisher: { '@id': `${SITE}/#organization` }, name: AMBER_RINGS.metaTitle, description: AMBER_RINGS.metaDesc,
@@ -1115,6 +1117,7 @@ async function main() {
  for (const p of products) p.color = colorOf(p.stone);
  const colorCounts = {};
  for (const p of products) if (p.color) colorCounts[p.color] = (colorCounts[p.color] || 0) + 1;
+ for (const c of Object.keys(COLORS)) if ((colorCounts[c] || 0) >= MIN_SKU) LIVE_COLORS.add(c);
 
  const ROOT = path.join(__dirname, '..');
  const written = [];
@@ -1159,7 +1162,11 @@ async function main() {
  if (!fs.existsSync(amberDir)) fs.mkdirSync(amberDir);
  for (const [key, color] of Object.entries(COLORS)) {
  const items = products.filter(p => p.color === key);
- if (items.length < MIN_SKU) { console.log(` skip amber/${key} — ${items.length}<${MIN_SKU} SKU`); continue; }
+ if (items.length < MIN_SKU) {
+ // Stale page from an earlier catalog would keep showing sold pieces: remove it (vercel.json 301 → /amber).
+ fs.rmSync(path.join(amberDir, `${key}.html`), { force: true });
+ console.log(` skip amber/${key} — ${items.length}<${MIN_SKU} SKU`); continue;
+ }
  fs.writeFileSync(path.join(amberDir, `${key}.html`), colorPage(key, color, items), 'utf8');
  written.push(`/amber/${key}`); console.log(` ✓ amber/${key}.html (${items.length})`);
  }

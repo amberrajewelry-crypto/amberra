@@ -53,15 +53,18 @@ def block() -> str:
         name = src.rsplit("/", 1)[-1]
         target = TARGET_RINGS if cat == "rings" else TARGET
         rules[name] = min(MAX_BOX, round(target / long_side(ROOT / src.lstrip("/")), 3))
-    lines = [START, "@media(max-width:600px){",
-             '.pc-img img[src*="-m."]{flex-shrink:0;max-width:none;max-height:none;'
-             f"width:calc(var(--fit,{DEFAULT_BOX}) * 100%);height:calc(var(--fit,{DEFAULT_BOX}) * 100%)}}"]
+    size = ('.pc-img img[src*="-m."]{flex-shrink:0;max-width:none;max-height:none;'
+            f"width:calc(var(--fit,{DEFAULT_BOX}) * 100%);height:calc(var(--fit,{DEFAULT_BOX}) * 100%)}}")
     # tile frame is an inset shadow under the photo: a box >100% hid it -> redraw it above
-    lines.append(":is(body.page-cat,body.page-shop) .pc-img{box-shadow:none!important}")
-    lines.append(":is(body.page-cat,body.page-shop) .pc-img::after{content:\"\";position:absolute;"
-                 "inset:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);pointer-events:none;z-index:3}")
+    frame = [":is(body.page-cat,body.page-shop) .pc-img{box-shadow:none!important}",
+             ":is(body.page-cat,body.page-shop) .pc-img::after{content:\"\";position:absolute;"
+             "inset:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);pointer-events:none;z-index:3}"]
+    # phones: every tile; desktop (audit 10.12: pieces were 30-44% of the tile): catalog grids only,
+    # the dark Bestselling block on the home page keeps its own sizing.
+    lines = [START, "@media(max-width:600px){", size, *frame, "}",
+             "@media(min-width:601px){", ":is(body.page-cat,body.page-shop) " + size, *frame, "}"]
     lines += [f'.pc-img img[src*="/{n}"]{{--fit:{v}}}' for n, v in sorted(rules.items())]
-    lines += ["}", END]
+    lines += [END]
     return "\n".join(lines) + "\n"
 
 

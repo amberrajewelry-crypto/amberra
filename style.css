@@ -2142,9 +2142,9 @@ h1,h2,h3{text-wrap:balance}
 /* /shop: до загрузки данных показываем столько же статичных карточек, сколько отрисует скрипт */
 .page-shop #prod-grid>a.pc:nth-of-type(n+25){display:none}
 /* cookie-плашка: высота резервируется с первого кадра (класс ck-pre из <head>), без прыжка первого экрана */
-html.ck-pre{--ck-h:73px}
-@media(max-width:767px){html.ck-pre{--ck-h:106px}}
-@media(max-width:413px){html.ck-pre{--ck-h:121px}}
+html.ck-pre{--ck-h:61px}
+@media(max-width:767px){html.ck-pre{--ck-h:57px}}
+@media(max-width:380px){html.ck-pre{--ck-h:63px}}
 html.ck-pre #cookie-overlay{display:flex!important} /* с первого кадра, не ждёт app.js: иначе плашка = поздний LCP */
 html.ck-pre .chat-btn,html.ck-pre .sound-btn{bottom:calc(var(--ck-h,0px) + 16px)!important}
 html.ck-pre .tryon-fab{bottom:calc(var(--ck-h,0px) + 88px)!important}
@@ -2271,11 +2271,29 @@ body.page-home{overflow-x:clip}
 .bv-reveal.bv-js .brand-vid{will-change:transform}
 @media (max-width:900px){.bv-reveal.bv-js{height:250vh;height:250svh}}
 @media (prefers-reduced-motion:reduce){.bv-reveal.bv-js{height:auto}.bv-reveal.bv-js .bv-stage{position:relative}}
+/* AUDIT-1210: строгий аудит 10.12 — плашка cookie в одну строку, фильм без чёрной пустоты */
+#cookie-overlay{padding:10px 32px;gap:20px}
+.ck-text{font-family:var(--sans);font-size:12px;line-height:1.45;letter-spacing:.02em}
+.ck-btn-accept,.ck-btn-reject{padding:0 18px;font-size:11px;letter-spacing:.16em;min-height:40px!important}
+@media(max-width:640px){
+  #cookie-overlay{flex-direction:row;align-items:center;padding:8px 12px;gap:10px}
+  .ck-text{font-size:11px;line-height:1.4;letter-spacing:0}
+  .ck-btns{width:auto;gap:6px}
+  .ck-btn-accept,.ck-btn-reject{padding:0 11px;letter-spacing:.1em}
+}
+/* фильм бренда: окно открывается не из нуля, а из кадра 60% — первый экран блока больше не пустой чёрный */
+.bv-reveal.bv-js .bv-window{clip-path:inset(min(var(--bv-iy,50%),20%) min(var(--bv-ix,50%),20%))}
 /* IMG-FIT:start (scripts/img-fit.py) */
 @media(max-width:600px){
 .pc-img img[src*="-m."]{flex-shrink:0;max-width:none;max-height:none;width:calc(var(--fit,0.8) * 100%);height:calc(var(--fit,0.8) * 100%)}
 :is(body.page-cat,body.page-shop) .pc-img{box-shadow:none!important}
 :is(body.page-cat,body.page-shop) .pc-img::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);pointer-events:none;z-index:3}
+}
+@media(min-width:601px){
+:is(body.page-cat,body.page-shop) .pc-img img[src*="-m."]{flex-shrink:0;max-width:none;max-height:none;width:calc(var(--fit,0.8) * 100%);height:calc(var(--fit,0.8) * 100%)}
+:is(body.page-cat,body.page-shop) .pc-img{box-shadow:none!important}
+:is(body.page-cat,body.page-shop) .pc-img::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);pointer-events:none;z-index:3}
+}
 .pc-img img[src*="/all-seeing-eye-earrings-cognac-u-m.webp"]{--fit:0.935}
 .pc-img img[src*="/all-seeing-eye-earrings-emerald-u-m.webp"]{--fit:0.935}
 .pc-img img[src*="/all-seeing-eye-earrings-milky-u-m.webp"]{--fit:0.85}
@@ -2380,5 +2398,4 @@ body.page-home{overflow-x:clip}
 .pc-img img[src*="/waxing-moon-earrings-mix-u-m.webp"]{--fit:1.09}
 .pc-img img[src*="/waxing-moon-ring-lemon-u-m.webp"]{--fit:0.906}
 .pc-img img[src*="/waxing-moon-ring-mix-u-m.webp"]{--fit:0.905}
-}
 /* IMG-FIT:end */
