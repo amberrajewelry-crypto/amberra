@@ -235,71 +235,75 @@ function populateCollections(){
 function setCollection(v){activeCollection=v;renderProducts();}
 
 // ── SIZE SELECTOR ─────────────────────────────────────────────────────────
-const RING_SIZE_RANGES={
-  'XS–XL':['5','5.5','6','6.5','7','7.5','8','8.5','9'],
-  'XS-XL':['5','5.5','6','6.5','7','7.5','8','8.5','9'],
-  'XS–L': ['5','5.5','6','6.5','7','7.5','8'],
-  'XS-L':  ['5','5.5','6','6.5','7','7.5','8'],
-  'M–XL':  ['7','7.5','8','8.5','9'],
-  'M-XL':  ['7','7.5','8','8.5','9'],
-};
-const RING_EU={'5':'49','5.5':'50','6':'52','6.5':'53','7':'54','7.5':'55','8':'57','8.5':'58','9':'60','9.5':'61','10':'62'};
-
+// Sizes come from the inventory sheet (p.sizes, scripts/import-sizes.py): only sizes we hold
+// are clickable, the rest of the scale is shown as out of stock. Same tables as the product
+// pages (scripts/generate-products.js sizeHTML) — keep in sync.
+// Ring: inner diameter mm (RU sheet) -> US / EU (circumference mm).
+const RING_SCALE=[['16','5.5','50'],['16.5','6','52'],['17','6.5','53'],['17.5','7.5','55'],
+  ['18','8','57'],['18.5','8.5','58'],['19','9','60'],['19.5','9.5','61']];
+const BRACELET_SCALE=[['15','XS'],['16','S'],['17','M'],['18','L'],['19','XL']];
+const CHAIN_SCALE=['40','45','50','55','60'];
+const SZ_OFF_TITLE='Out of stock';
+function szBtn(value,label,title,on,sel){
+  return `<button type="button" class="sz-btn${sel?' sel':''}" data-size="${value}"`+
+    (on?` onclick="selSz(this)" title="${title}"`:` disabled aria-disabled="true" title="${SZ_OFF_TITLE}"`)+
+    `>${label}</button>`;
+}
+function szOne(lbl,txt){
+  return `<div class="d-size"><span class="d-size-lbl">${lbl}</span><span class="sz-onesize">${txt}</span></div>`;
+}
 function buildSizeSelector(p){
   const cat=p.cat||'';
   const props=p.props||{};
+  const have=Array.isArray(p.sizes)?p.sizes:null;
   if(cat==='rings'){
-    const range=props.Size||'XS–XL';
-    const sizes=RING_SIZE_RANGES[range]||['5','5.5','6','6.5','7','7.5','8','8.5','9'];
-    const defaultIdx=-1;   // no preselected ring size (audit 09.12)
-    const btns=sizes.map((s,i)=>
-      `<button class="sz-btn${i===defaultIdx?' sel':''}" onclick="selSz(this)" title="EU ${RING_EU[s]||''}">${s}</button>`
-    ).join('');
-    const defEU='';
+    if(!have)return szOne('Size','Size on request');
+    if(have.includes('adjustable'))return szOne('Size','Adjustable · One Size');
+    const only=have.length===1?have[0]:null;
+    const btns=RING_SCALE.map(([ru,us,eu])=>szBtn(`US ${us} · Ø ${ru} mm`,us,
+      `EU ${eu} · Ø ${ru} mm`,have.includes(ru),ru===only)).join('');
+    const o=only&&RING_SCALE.find(r=>r[0]===only);
     return `<div class="d-size">
-      <div class="d-size-head"><span class="d-size-lbl">Ring Size <span style="color:var(--stone);font-size:8px">(US)</span></span><span class="d-size-eu" id="d-eu">${defEU}</span></div>
+      <div class="d-size-head"><span class="d-size-lbl">Ring Size <span style="color:var(--stone);font-size:8px">(US)</span></span><span class="d-size-eu" id="d-eu">${o?`EU ${o[2]} · Ø ${o[0]} mm`:''}</span></div>
       <div class="sz-btns">${btns}</div>
     </div>`;
   }
   if(cat==='bracelets'){
-    const elastic=(props.Length||'').toLowerCase().includes('elastic');
-    if(elastic) return `<div class="d-size"><span class="d-size-lbl">Size</span><span class="sz-onesize">One Size · Elastic Fit</span></div>`;
-    const sizes=['XS · 15cm','S · 16cm','M · 17cm','L · 18cm','XL · 19cm'];
-    const btns=sizes.map((s,i)=>
-      `<button class="sz-btn" onclick="selSz(this)">${s}</button>`
-    ).join('');
+    if((props.Length||'').toLowerCase().includes('elastic'))return szOne('Size','One Size · Elastic Fit');
+    if(!have)return szOne('Size','Size on request');
+    const only=have.length===1?have[0]:null;
+    const btns=BRACELET_SCALE.map(([cm,l])=>szBtn(`${l} · ${cm}cm`,`${l} · ${cm}cm`,'',
+      have.includes(cm),cm===only)).join('');
     return `<div class="d-size"><span class="d-size-lbl">Bracelet Size</span><div class="sz-btns">${btns}</div></div>`;
   }
+  if(cat==='chains'&&!have)return szOne('Length','Length on request');
   if(cat==='pendants'||cat==='necklaces'||cat==='chains'){
-    const chainProp=props.Chain||'';
-    const match=chainProp.match(/(\d+)/);
-    const defLen=match?match[1]+'cm':'45cm';
-    const lengths=['40cm','45cm','50cm','55cm','60cm'];
-    const btns=lengths.map(s=>
-      `<button class="sz-btn${s===defLen?' sel':''}" onclick="selSz(this)">${s}</button>`
-    ).join('');
+    // Pendants/necklaces: chain length is chosen at order. Chains: only lengths in stock.
+    const m=(props.Chain||'').match(/(\d+)/);
+    const def=cat==='chains'?(have.length===1?have[0]:''):(m?m[1]:'45');
+    const btns=CHAIN_SCALE.map(cm=>szBtn(`${cm}cm`,`${cm}cm`,'',
+      cat!=='chains'||have.includes(cm),cm===def)).join('');
     return `<div class="d-size">
       <div class="d-size-head"><span class="d-size-lbl">Chain Length</span><a class="d-size-guide" href="javascript:void(0)" title="40cm=choker 45cm=princess 50cm=matinee">ℹ Guide</a></div>
       <div class="sz-btns">${btns}</div>
     </div>`;
   }
-  if(cat==='earrings'){
-    return `<div class="d-size"><span class="d-size-lbl">Size</span><span class="sz-onesize">One Size · Fits All</span></div>`;
-  }
+  if(cat==='earrings')return szOne('Size','One Size · Fits All');
   return '';
 }
 function selSz(el){
+  if(el.disabled)return;
   const wrap=el.closest('.sz-btns');
   wrap.querySelectorAll('.sz-btn').forEach(b=>b.classList.remove('sel'));
   const ds=el.closest('.d-size');if(ds)ds.classList.remove('d-size-need');
   el.classList.add('sel');
-  // Update EU display for rings
+  // Ring: EU + inner diameter next to the label
   const eu=document.getElementById('d-eu');
-  if(eu&&RING_EU[el.textContent.trim()]){eu.textContent='EU '+RING_EU[el.textContent.trim()];}
+  if(eu&&el.title&&el.title.startsWith('EU '))eu.textContent=el.title;
 }
 function getSelectedSize(){
   const sel=document.querySelector('#d-size .sz-btn.sel');
-  return sel?sel.textContent.trim():null;
+  return sel?(sel.dataset.size||sel.textContent.trim()):null;
 }
 
 // ── DRAWER ────────────────────────────────────────────────────────────────

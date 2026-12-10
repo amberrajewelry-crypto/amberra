@@ -25,6 +25,7 @@ function attachExtras(products) {
     if (!x) continue;
     p.family = x.family;
     p.stock = Number.isInteger(x.stock) ? x.stock : null;
+    p.sizes = Array.isArray(x.sizes) ? x.sizes : null;   // in-stock sizes (import-sizes.py)
     if (!p.slug) continue;
     let f = families.get(x.family);
     if (!f) { f = { name: x.family, slug: toSlug(x.family), items: [], cats: new Set() }; families.set(x.family, f); }

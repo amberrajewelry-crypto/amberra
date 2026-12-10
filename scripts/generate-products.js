@@ -165,32 +165,48 @@ function reviewsHTML(r) {
 </section>`;
 }
 
-// Size picker above Add to Cart (same ranges as the shop drawer, shop.js buildSizeSelector).
-const RING_SIZE_RANGES = { 'XS–XL': ['5', '5.5', '6', '6.5', '7', '7.5', '8', '8.5', '9'],
-  'XS–L': ['5', '5.5', '6', '6.5', '7', '7.5', '8'], 'M–XL': ['7', '7.5', '8', '8.5', '9'] };
-const RING_EU = { 5: '49', 5.5: '50', 6: '52', 6.5: '53', 7: '54', 7.5: '55', 8: '57', 8.5: '58', 9: '60' };
-function sizeHTML(cat, props) {
+// Size picker above Add to Cart (same tables as the shop drawer, shop.js buildSizeSelector).
+// Sizes come from the inventory sheet (p.sizes, scripts/import-sizes.py): only sizes we hold are
+// clickable, the rest of the scale is shown as out of stock (disabled).
+// Ring: inner diameter mm (RU sheet) -> US / EU (circumference mm).
+const RING_SCALE = [['16', '5.5', '50'], ['16.5', '6', '52'], ['17', '6.5', '53'], ['17.5', '7.5', '55'],
+  ['18', '8', '57'], ['18.5', '8.5', '58'], ['19', '9', '60'], ['19.5', '9.5', '61']];
+const BRACELET_SCALE = [['15', 'XS'], ['16', 'S'], ['17', 'M'], ['18', 'L'], ['19', 'XL']];
+const CHAIN_SCALE = ['40', '45', '50', '55', '60'];
+function sizeHTML(cat, props, have) {
   props = props || {};
+  have = Array.isArray(have) ? have : null;
   const group = (label, opts, def, note) => `<div class="pp-size" role="group" aria-label="${label}">
       <div class="pp-size-head"><span class="pp-size-lbl">${label}</span>${note || ''}<a class="pp-size-guide" href="/shipping#size-guide">Size guide</a></div>
-      <div class="pp-sz-btns">${opts.map((o, i) => `<button type="button" class="pp-sz${i === def ? ' sel' : ''}" aria-pressed="${i === def}" data-size="${esc(o.v)}" onclick="ppSz(this)"${o.t ? ` title="${esc(o.t)}"` : ''}>${esc(o.l)}</button>`).join('')}</div>
+      <div class="pp-sz-btns">${opts.map((o, i) => o.off
+    ? `<button type="button" class="pp-sz" disabled aria-disabled="true" data-size="${esc(o.v)}" title="Out of stock">${esc(o.l)}</button>`
+    : `<button type="button" class="pp-sz${i === def ? ' sel' : ''}" aria-pressed="${i === def}" data-size="${esc(o.v)}" onclick="ppSz(this)"${o.t ? ` title="${esc(o.t)}"` : ''}>${esc(o.l)}</button>`).join('')}</div>
     </div>`;
   const one = (txt) => `<div class="pp-size"><div class="pp-size-head"><span class="pp-size-lbl">Size</span><span class="pp-size-one">${txt}</span></div></div>`;
+  const only = have && have.length === 1 ? have[0] : null;
   if (cat === 'rings') {
-    const range = String(props.Size || 'XS–XL').replace('-', '–');
-    const sizes = RING_SIZE_RANGES[range] || RING_SIZE_RANGES['XS–XL'];
-    // No preselected size: a default ring size quietly ships the wrong fit (audit 09.12).
-    return group('Ring size (US)', sizes.map((v) => ({ v: `US ${v}`, l: v, t: `EU ${RING_EU[v] || ''}` })), -1);
+    if (!have) return one('Size on request');
+    if (have.includes('adjustable')) return one('Adjustable · one size');
+    // No preselected size unless exactly one is in stock (a default size ships the wrong fit, audit 09.12).
+    return group('Ring size (US)', RING_SCALE.map(([ru, us, eu]) => ({ v: `US ${us} · Ø ${ru} mm`, l: us,
+      t: `EU ${eu} · Ø ${ru} mm`, off: !have.includes(ru) })), RING_SCALE.findIndex((r) => r[0] === only));
   }
   if (cat === 'bracelets') {
     if (String(props.Length || '').toLowerCase().includes('elastic')) return one('One size · elastic fit');
-    return group('Bracelet size', ['XS · 15cm', 'S · 16cm', 'M · 17cm', 'L · 18cm', 'XL · 19cm'].map((v) => ({ v, l: v })), -1);
+    if (!have) return one('Size on request');
+    return group('Bracelet size', BRACELET_SCALE.map(([cm, l]) => ({ v: `${l} · ${cm}cm`, l: `${l} · ${cm}cm`,
+      off: !have.includes(cm) })), BRACELET_SCALE.findIndex((b) => b[0] === only));
   }
-  if (cat === 'pendants' || cat === 'necklaces' || cat === 'chains') {
+  if (cat === 'chains') {
+    if (!have) return one('Length on request');
+    return group('Chain length', CHAIN_SCALE.map((cm) => ({ v: `${cm}cm`, l: `${cm}cm`, off: !have.includes(cm) })),
+      CHAIN_SCALE.indexOf(only));
+  }
+  if (cat === 'pendants' || cat === 'necklaces') {
+    // Chain length for a pendant is chosen at order, every length can be made.
     const m = String(props.Chain || '').match(/(\d+)/);
-    const lens = ['40cm', '45cm', '50cm', '55cm', '60cm'];
-    const d = Math.max(0, lens.indexOf(m ? `${m[1]}cm` : '45cm'));
-    return group('Chain length', lens.map((v) => ({ v, l: v })), d < 0 ? 1 : d);
+    const d = CHAIN_SCALE.indexOf(m ? m[1] : '45');
+    return group('Chain length', CHAIN_SCALE.map((cm) => ({ v: `${cm}cm`, l: `${cm}cm` })), d < 0 ? 1 : d);
   }
   if (cat === 'earrings') return one('One size · fits all');
   return '';
@@ -489,7 +505,7 @@ ${breadcrumbSchema}
 .pp-pk{font:400 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--black)}
 .pp-pv{font:400 14.5px/1 var(--sans);color:var(--black)}
 .pp-badge-wrap{margin-bottom:10px}
-.pp-size{margin:4px 0 18px}.pp-size-need .pp-size-lbl{color:#A3271F}.pp-size-need .pp-size-head::after{content:'Please choose a size';order:2;font:400 12px/1 var(--sans);color:#A3271F}.pp-size-need .pp-size-guide{order:3}.pp-size-head{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}.pp-size-lbl{font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--black)}.pp-size-one{font:400 13px/1.4 var(--sans);color:var(--charcoal)}.pp-size-guide{margin-left:auto;font:400 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--charcoal);text-decoration:underline;text-underline-offset:3px}.pp-sz-btns{display:flex;flex-wrap:wrap;gap:8px}@media(max-width:600px){.pp-sz-btns{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}.pp-sz{min-width:0;padding:0}}.pp-sz{min-width:48px;min-height:44px;padding:0 12px;border:1px solid var(--stone);background:#fff;color:var(--black);font:400 13px/1 var(--sans);cursor:pointer;transition:border-color .2s var(--ease-standard),background .2s var(--ease-standard),color .2s var(--ease-standard)}.pp-sz:hover{border-color:var(--black)}.pp-sz.sel{background:var(--black);border-color:var(--black);color:#fff}.pp-assure-a{display:block;text-decoration:none;color:inherit}.pp-assure{list-style:none;margin:12px 0 4px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font:400 12px/1.5 var(--sans);letter-spacing:.04em;color:var(--charcoal)}.pp-assure li{position:relative}.pp-assure li+li::before{content:'·';position:absolute;left:-11px}
+.pp-size{margin:4px 0 18px}.pp-size-need .pp-size-lbl{color:#A3271F}.pp-size-need .pp-size-head::after{content:'Please choose a size';order:2;font:400 12px/1 var(--sans);color:#A3271F}.pp-size-need .pp-size-guide{order:3}.pp-size-head{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}.pp-size-lbl{font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--black)}.pp-size-one{font:400 13px/1.4 var(--sans);color:var(--charcoal)}.pp-size-guide{margin-left:auto;font:400 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--charcoal);text-decoration:underline;text-underline-offset:3px}.pp-sz-btns{display:flex;flex-wrap:wrap;gap:8px}@media(max-width:600px){.pp-sz-btns{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}.pp-sz{min-width:0;padding:0}}.pp-sz{min-width:48px;min-height:44px;padding:0 12px;border:1px solid var(--stone);background:#fff;color:var(--black);font:400 13px/1 var(--sans);cursor:pointer;transition:border-color .2s var(--ease-standard),background .2s var(--ease-standard),color .2s var(--ease-standard)}.pp-sz:hover{border-color:var(--black)}.pp-sz.sel{background:var(--black);border-color:var(--black);color:#fff}.pp-sz:disabled{color:var(--stone);border-color:var(--mist);background:#fff;text-decoration:line-through;cursor:not-allowed}.pp-sz:disabled:hover{border-color:var(--mist)}.pp-assure-a{display:block;text-decoration:none;color:inherit}.pp-assure{list-style:none;margin:12px 0 4px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font:400 12px/1.5 var(--sans);letter-spacing:.04em;color:var(--charcoal)}.pp-assure li{position:relative}.pp-assure li+li::before{content:'·';position:absolute;left:-11px}
 .pp-cta{display:block;width:100%;padding:15px;background:var(--charcoal);color:var(--white);font:400 12.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-align:center;border:none;cursor:pointer;transition:background .2s}
 .pp-cta:hover{background:var(--amber)}
 .pp-cta-ghost{display:block;width:100%;padding:13px;background:transparent;color:var(--black);font:400 12.5px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;text-align:center;text-decoration:none;border:1px solid var(--mist);margin-top:8px;transition:border-color .2s,color .2s}
@@ -550,7 +566,7 @@ ${SHARED.navHTML(p.cat)}
     ${ratingLine(rv)}
     <p class="pp-material">${esc(material)}</p>
     ${swatchHTML}
-    ${sizeHTML(cat, props)}
+    ${sizeHTML(cat, props, p.sizes)}
     ${stockHTML}
     <div class="pp-buy">${buyBtn}</div>
     <a class="pp-assure-a" href="/shipping">${TRUST_HTML}</a>
