@@ -26,6 +26,7 @@ const EXCLUDE = new Set(['about.html', 'catalog.html', 'demo-fluid.html', 'scrol
 for (const r of JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')).redirects || [])
   if (!r.source.includes(':')) EXCLUDE.add(r.source.replace(/^\//, '') + '.html');
 const I18N_DIR = path.join(ROOT, 'data', 'i18n');
+const META_DESC_MAX = 160;
 const META_SEL = ['meta[name="description"]', 'meta[property="og:title"]', 'meta[property="og:description"]',
   'meta[name="twitter:title"]', 'meta[name="twitter:description"]', 'meta[property="og:image:alt"]'];
 
@@ -186,13 +187,13 @@ function switcher(p, cur) {
   const u = l => `${l === 'en' ? '' : '/' + l}${p === '/' ? (l === 'en' ? '/' : '') : p}`;
   const a = ['en', ...LANGS].map(l => l === cur
     ? `<span aria-current="true" title="${NAMES[l]}">${l.toUpperCase()}</span>`
-    : `<a href="${u(l)}" hreflang="${l}" lang="${l}" title="${NAMES[l]}" aria-label="${NAMES[l]}" onclick="document.cookie='amb_lang=${l};path=/;max-age=31536000;samesite=lax'">${l.toUpperCase()}</a>`).join('');
+    : `<a href="${u(l)}" hreflang="${l}" lang="${l}" title="${NAMES[l]}" aria-label="${l.toUpperCase()} — ${NAMES[l]}" onclick="document.cookie='amb_lang=${l};path=/;max-age=31536000;samesite=lax'">${l.toUpperCase()}</a>`).join('');
   return `<nav class="amb-langs" translate="no">${a}</nav>`;
 }
 const SWITCH_CSS = '<style>.amb-langs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:18px 16px 26px;font-family:var(--serif,"Cormorant Garamond",serif);font-size:13px;line-height:1.6}.amb-langs a,.amb-langs span{color:inherit;text-decoration:none;opacity:.75}.amb-langs a:hover{opacity:1}.amb-langs span{opacity:1}'
   // header variant: sits last in .nav-lb-r (mobile CSS hides children 1-3), inherits the icon colour (white on dark, black on .page-light)
-  + '#nav-shell .amb-langs{padding:0 0 0 6px;gap:0 10px;flex-wrap:nowrap;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.14em;color:#fff}'
-  + '#nav-shell .amb-langs a{display:inline-flex;align-items:center;min-height:46px;opacity:.6}#nav-shell .amb-langs span{display:inline-flex;align-items:center;min-height:46px}'
+  + '#nav-shell .amb-langs{transition:none!important;height:46px;align-self:center;padding:0 0 0 6px;gap:0 10px;flex-wrap:nowrap;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.14em;color:#fff}'
+  + '#nav-shell .amb-langs a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;min-width:32px;opacity:.6}#nav-shell .amb-langs span{display:inline-flex;align-items:center;min-height:46px}'
   + 'body.page-light #nav-shell .amb-langs{color:#000}@media(max-width:768px){#nav-shell .nav-lb-r{gap:0}#nav-shell .nav-lb-r>.nav-ico-btn:first-child{display:flex!important}#nav-shell .amb-langs span{display:none}#nav-shell .amb-langs{padding:0}#nav-shell .amb-langs a{opacity:1}}@media(max-width:380px){#nav-shell .nav-lb-r>.nav-ico-btn{min-width:40px}}</style>';
 
 function decorate(doc, p, lang) {
@@ -313,6 +314,11 @@ function build() {
       for (const el of doc.querySelectorAll('[data-i18n],[data-i18n-ph]')) { el.removeAttribute('data-i18n'); el.removeAttribute('data-i18n-ph'); }
       doc.documentElement.setAttribute('data-i18n-lang', lang);
       localizePrices(doc, lang);
+      // Translations run longer than EN: keep the search snippet within 160 chars (cut on a word).
+      for (const md of doc.querySelectorAll('meta[name="description"]')) {
+        const t = md.getAttribute('content') || '';
+        if (t.length > META_DESC_MAX) md.setAttribute('content', t.slice(0, META_DESC_MAX - 3).replace(/[\s,;:·—-]+\S*$/, '') + '…');
+      }
       decorate(doc, p, lang);
       const body = doc.body;
       doc.documentElement.setAttribute('data-i18nv', VER);
@@ -359,7 +365,10 @@ function build() {
   if (missingRoutes.length) console.warn('⚠  middleware.js ROOT_PAGES lacks: ' + missingRoutes.join(' '));
   const sm = path.join(ROOT, 'sitemap.xml');
   if (onVercel && fs.existsSync(sm)) {
-    const urls = [...PAGE_SET].flatMap(p => LANGS.map(l => `<url><loc>${SITE}/${l}${p === '/' ? '' : p}</loc></url>`)).join('\n');
+    // noindex pages (cookies, privacy, terms, photo-credits) must not be listed in the sitemap.
+    const noindex = new Set(files.filter(f => /<meta[^>]+name="robots"[^>]+noindex/i
+      .test(fs.readFileSync(path.join(ROOT, f), 'utf8'))).map(urlPath));
+    const urls = [...PAGE_SET].filter(p => !noindex.has(p)).flatMap(p => LANGS.map(l => `<url><loc>${SITE}/${l}${p === '/' ? '' : p}</loc></url>`)).join('\n');
     fs.writeFileSync(sm, fs.readFileSync(sm, 'utf8').replace('</urlset>', urls + '\n</urlset>'));
   }
   if (onVercel) for (const f of files) {

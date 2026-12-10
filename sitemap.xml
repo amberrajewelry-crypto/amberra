@@ -237,164 +237,6 @@
   
   
  <url>
-    <loc>https://www.amberrajewelry.com/rings</loc>
-    <lastmod>2026-12-09</lastmod>
- </url>
- <url>
-    <loc>https://www.amberrajewelry.com/earrings</loc>
-    <lastmod>2026-12-09</lastmod>
- </url>
- <url>
-    <loc>https://www.amberrajewelry.com/pendants</loc>
-    <lastmod>2026-12-09</lastmod>
- </url>
- <url>
-    <loc>https://www.amberrajewelry.com/bracelets</loc>
-    <lastmod>2026-12-09</lastmod>
- </url>
- <url>
-    <loc>https://www.amberrajewelry.com/chains</loc>
-    <lastmod>2026-12-09</lastmod>
- </url>
- <url>
-    <loc>https://www.amberrajewelry.com/amber</loc>
-    <lastmod>2026-12-09</lastmod>
- </url>
- <url>
-    <loc>https://www.amberrajewelry.com/sterling-silver-amber-jewelry</loc>
-    <lastmod>2026-12-09</lastmod>
- </url>
- <url>
-    <loc>https://www.amberrajewelry.com/handmade-sterling-silver-jewelry</loc>
-    <lastmod>2026-12-09</lastmod>
- </url>
- <url>
-    <loc>https://www.amberrajewelry.com/artisan-jewelry</loc>
-    <lastmod>2026-12-09</lastmod>
- </url>
- <url>
-    <loc>https://www.amberrajewelry.com/amber-rings</loc>
-    <lastmod>2026-12-09</lastmod>
- </url>
- <url>
-    <loc>https://www.amberrajewelry.com/gifts</loc>
-    <lastmod>2026-12-09</lastmod>
- </url>
- <url>
-    <loc>https://www.amberrajewelry.com/amber/cognac</loc>
-    <lastmod>2026-12-09</lastmod>
- </url>
- <url>
-    <loc>https://www.amberrajewelry.com/amber/green</loc>
-    <lastmod>2026-12-09</lastmod>
- </url>
- <url>
-    <loc>https://www.amberrajewelry.com/amber/blue</loc>
-    <lastmod>2026-12-09</lastmod>
- </url>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-    <url>
     <loc>https://www.amberrajewelry.com/collections/solar</loc>
     <lastmod>2026-07-27</lastmod>
   </url>
@@ -514,6 +356,374 @@
     <loc>https://www.amberrajewelry.com/collections/waxing-moon</loc>
     <lastmod>2026-07-27</lastmod>
   </url>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+ <url>
+ <loc>https://www.amberrajewelry.com/rings</loc>
+ <lastmod>2026-12-10</lastmod>
+ </url>
+ <url>
+ <loc>https://www.amberrajewelry.com/earrings</loc>
+ <lastmod>2026-12-10</lastmod>
+ </url>
+ <url>
+ <loc>https://www.amberrajewelry.com/pendants</loc>
+ <lastmod>2026-12-10</lastmod>
+ </url>
+ <url>
+ <loc>https://www.amberrajewelry.com/bracelets</loc>
+ <lastmod>2026-12-10</lastmod>
+ </url>
+ <url>
+ <loc>https://www.amberrajewelry.com/chains</loc>
+ <lastmod>2026-12-10</lastmod>
+ </url>
+ <url>
+ <loc>https://www.amberrajewelry.com/amber</loc>
+ <lastmod>2026-12-10</lastmod>
+ </url>
+ <url>
+ <loc>https://www.amberrajewelry.com/sterling-silver-amber-jewelry</loc>
+ <lastmod>2026-12-10</lastmod>
+ </url>
+ <url>
+ <loc>https://www.amberrajewelry.com/handmade-sterling-silver-jewelry</loc>
+ <lastmod>2026-12-10</lastmod>
+ </url>
+ <url>
+ <loc>https://www.amberrajewelry.com/artisan-jewelry</loc>
+ <lastmod>2026-12-10</lastmod>
+ </url>
+ <url>
+ <loc>https://www.amberrajewelry.com/amber-rings</loc>
+ <lastmod>2026-12-10</lastmod>
+ </url>
+ <url>
+ <loc>https://www.amberrajewelry.com/gifts</loc>
+ <lastmod>2026-12-10</lastmod>
+ </url>
+ <url>
+ <loc>https://www.amberrajewelry.com/amber/cognac</loc>
+ <lastmod>2026-12-10</lastmod>
+ </url>
+ <url>
+ <loc>https://www.amberrajewelry.com/amber/green</loc>
+ <lastmod>2026-12-10</lastmod>
+ </url>
+ <url>
+ <loc>https://www.amberrajewelry.com/amber/blue</loc>
+ <lastmod>2026-12-10</lastmod>
+ </url>
   
   
   
