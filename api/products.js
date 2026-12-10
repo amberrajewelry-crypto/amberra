@@ -1,6 +1,17 @@
 import fallbackProducts from '../data/products.json';
 import NORM_LIST from '../data/img-norm.json';
 import ALIAS from '../data/img-alias.json';
+import EXTRA from '../data/catalog-extra.json';
+
+// In-stock sizes from the inventory sheet (scripts/import-sizes.py): the size picker enables
+// only these, every other size is shown as out of stock.
+function attachSizes(products) {
+  for (const p of products) {
+    const x = EXTRA[p.rec];
+    if (x && Array.isArray(x.sizes)) p.sizes = x.sizes;
+  }
+  return products;
+}
 
 // ponytail: mirror of generate-products.js assignSlugs/toSlug — keep in sync so
 // live cards link to the same /products/<slug> pages as the static HTML.
@@ -67,5 +78,5 @@ export default async function handler(req, res) {
   // built from, so card links, ids (cart, api/create-payment) and texts always match the pages.
   // Live Airtable reads gave different slugs/ids (26 cards → 404, audit 09.12) and burned the API
   // quota. Airtable changes go live via: SYNC_AIRTABLE=1 build → commit data/products.json → deploy.
-  res.status(200).json(assignSlugs(normImgs(structuredClone(fallbackProducts))));
+  res.status(200).json(attachSizes(assignSlugs(normImgs(structuredClone(fallbackProducts)))));
 }
