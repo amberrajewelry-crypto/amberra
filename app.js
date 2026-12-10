@@ -1339,7 +1339,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       const st=bvSec.style;
       st.setProperty('--bv-ix',Math.max(0,(vw-side)/2).toFixed(1)+'px');
       st.setProperty('--bv-iy',Math.max(0,(vh-side)/2).toFixed(1)+'px');
-      st.setProperty('--bv-zoom',(1.28-.28*t).toFixed(3));
+      st.setProperty('--bv-zoom',(1.06-.06*t).toFixed(3));
       st.setProperty('--bv-veil',t.toFixed(3));
       st.setProperty('--bv-copy',clamp((p-COPY_FROM)/COPY_SPAN).toFixed(3));
     };
