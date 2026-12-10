@@ -5,6 +5,7 @@ Photos keep their white background; pieces sit centred but fill 55–80% of the 
 186 px phone tile small studs shrank to ~60 px. For each catalog photo this measures the piece
 (non-white bounding box) and writes a per-image box size so the piece's long side is the same
 share of the tile for every product. Only the mobile block (<=600px) uses it; desktop unchanged.
+Only photo-norm photos (*-m.webp) are touched: the dark Bestselling block (-ubs photos) keeps its look.
 
     python3 scripts/img-fit.py          # rewrite the IMG-FIT block at the end of style.css
     python3 scripts/img-fit.py --check  # exit 1 if the block is stale (new/changed photos)
@@ -53,8 +54,12 @@ def block() -> str:
         target = TARGET_RINGS if cat == "rings" else TARGET
         rules[name] = min(MAX_BOX, round(target / long_side(ROOT / src.lstrip("/")), 3))
     lines = [START, "@media(max-width:600px){",
-             ".pc-img img{flex-shrink:0;max-width:none;max-height:none;"
+             '.pc-img img[src*="-m."]{flex-shrink:0;max-width:none;max-height:none;'
              f"width:calc(var(--fit,{DEFAULT_BOX}) * 100%);height:calc(var(--fit,{DEFAULT_BOX}) * 100%)}}"]
+    # tile frame is an inset shadow under the photo: a box >100% hid it -> redraw it above
+    lines.append(":is(body.page-cat,body.page-shop) .pc-img{box-shadow:none!important}")
+    lines.append(":is(body.page-cat,body.page-shop) .pc-img::after{content:\"\";position:absolute;"
+                 "inset:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);pointer-events:none;z-index:3}")
     lines += [f'.pc-img img[src*="/{n}"]{{--fit:{v}}}' for n, v in sorted(rules.items())]
     lines += ["}", END]
     return "\n".join(lines) + "\n"
