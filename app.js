@@ -1317,19 +1317,15 @@ document.addEventListener('DOMContentLoaded',()=>{
     },{rootMargin:'800px 0px'});
     io.observe(brandVid);
   }
-  // Brand video drop reveal (10.12): out of nothing an amber drop swells in the middle of the
-  // gold backdrop; its honey glow melts into the film and the drop grows past the screen edges.
-  // Mask = /images/bv-drop-1210.svg (viewBox 100x140, bulb circle r=50 at 50,90).
+  // Brand video square reveal (10.12, v2): out of darkness a square of film opens from the very
+  // centre of the screen and slowly grows past the edges while the stage is pinned.
   const bvSec=document.querySelector('.bv-reveal');
   if(bvSec&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     bvSec.classList.add('bv-js');
-    // Phases of p: drop appears (0..APPEAR_END) -> film shows inside the still drop
-    // (..FILL_END) -> drop with the film grows to full screen (..GROW_END) -> copy.
-    const LEAD=.55, APPEAR_END=.3, FILL_END=.44, GROW_END=.8, COPY_FROM=.74, COPY_SPAN=.22;
-    const DROP_VW=.2, DROP_VH=.16, BULB_Y=.54, BULB_R=50, BULB_CY=90, OVERSHOOT=1.04;
+    // p: 0 = section top at LEAD of the screen; square grows 0..GROW_END, then copy fades in.
+    const LEAD=.5, GROW_END=.82, COPY_FROM=.76, COPY_SPAN=.2;
     const clamp=v=>v<0?0:v>1?1:v;
-    const easeOutBack=x=>{const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
-    const easeInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+    const easeInOut=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
     let ticking=false;
     const paint=()=>{
       ticking=false;
@@ -1338,23 +1334,11 @@ document.addEventListener('DOMContentLoaded',()=>{
       if(r.bottom<-vh||r.top>vh*2)return;
       const lead=vh*LEAD, span=Math.max(1,bvSec.offsetHeight-vh+lead);
       const p=clamp((lead-r.top)/span);
-      const a=clamp(p/APPEAR_END), f=clamp((p-APPEAR_END)/(FILL_END-APPEAR_END));
-      const t=easeInOut(clamp((p-FILL_END)/(GROW_END-FILL_END)));
-      const cx=vw/2, cy=vh*BULB_Y;
-      const reach=Math.hypot(Math.max(cx,vw-cx),Math.max(cy,vh-cy))*OVERSHOOT;
-      const kDrop=Math.min(vw*DROP_VW,vh*DROP_VH)/BULB_R*easeOutBack(a);
-      const k=kDrop+(reach/BULB_R-kDrop)*t, rad=BULB_R*k;
+      const t=easeInOut(clamp(p/GROW_END));
+      const side=Math.max(vw,vh)*t;
       const st=bvSec.style;
-      bvSec.classList.toggle('bv-full',p>=GROW_END);
-      st.setProperty('--bv-mw',(100*k).toFixed(1)+'px');
-      st.setProperty('--bv-mh',(140*k).toFixed(1)+'px');
-      st.setProperty('--bv-mx',(cx-50*k).toFixed(1)+'px');
-      st.setProperty('--bv-my',(cy-BULB_CY*k).toFixed(1)+'px');
-      st.setProperty('--bv-hr',Math.max(1,rad).toFixed(1)+'px');
-      st.setProperty('--bv-cy',(cy-rad*.1).toFixed(1)+'px');
-      st.setProperty('--bv-hx',(cx-rad*.36).toFixed(1)+'px');
-      st.setProperty('--bv-hy',(cy-rad*.42).toFixed(1)+'px');
-      st.setProperty('--bv-honey',(1-f).toFixed(3));
+      st.setProperty('--bv-ix',Math.max(0,(vw-side)/2).toFixed(1)+'px');
+      st.setProperty('--bv-iy',Math.max(0,(vh-side)/2).toFixed(1)+'px');
       st.setProperty('--bv-zoom',(1.28-.28*t).toFixed(3));
       st.setProperty('--bv-veil',t.toFixed(3));
       st.setProperty('--bv-copy',clamp((p-COPY_FROM)/COPY_SPAN).toFixed(3));
