@@ -2251,3 +2251,20 @@ body.page-cat .prod-grid>.pc:nth-child(2n+1):last-child{grid-column:2/span 2}
 @media(min-width:769px) and (max-width:960px){#nav-shell .nl{font-size:11px;letter-spacing:.07em;padding:0 6px}}
 /* Mobile drawer above the fixed header, otherwise its logo and close button sit under #nav-shell (09.12) */
 .mob-nav-overlay{z-index:1000}.mob-nav-drawer{z-index:1001}
+
+/* ══ BRAND VIDEO WINDOW REVEAL (10.12) ══════════════════════════════════════
+   Scrolling past Bestselling: an arched window opens in the middle of the same
+   gold backdrop and grows into the full-screen film (stage pinned with sticky,
+   app.js bvReveal writes --bv-* each frame). No JS / reduced motion = full film. */
+body.page-home{overflow-x:clip}
+.brand-video.bv-reveal{display:block;min-height:0;height:auto;overflow:visible;background:transparent}
+.bv-reveal .bv-stage{position:relative;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:flex-end}
+.bv-reveal .bv-window{position:absolute;inset:0;overflow:hidden;background:#0a0703 url(/images/signature-video-poster-1130.webp) center/cover no-repeat;clip-path:inset(var(--bv-iy,0px) var(--bv-ix,0px) round var(--bv-rt,0px) var(--bv-rt,0px) var(--bv-rb,0px) var(--bv-rb,0px))}
+.bv-reveal .brand-vid{transform:scale(var(--bv-zoom,1));transform-origin:50% 50%}
+.bv-reveal .brand-video-veil{opacity:var(--bv-veil,1)}
+.bv-reveal .brand-video-copy{animation:none;opacity:var(--bv-copy,1);transform:translateY(calc((1 - var(--bv-copy,1)) * 36px))}
+.bv-reveal.bv-js{height:240vh;height:240svh}
+.bv-reveal.bv-js .bv-stage{position:sticky;top:0}
+.bv-reveal.bv-js .bv-window,.bv-reveal.bv-js .brand-vid{will-change:clip-path,transform}
+@media (max-width:900px){.bv-reveal.bv-js{height:210vh;height:210svh}}
+@media (prefers-reduced-motion:reduce){.bv-reveal.bv-js{height:auto}.bv-reveal.bv-js .bv-stage{position:relative}}

@@ -1317,6 +1317,38 @@ document.addEventListener('DOMContentLoaded',()=>{
     },{rootMargin:'800px 0px'});
     io.observe(brandVid);
   }
+  // Brand video window reveal (10.12): arched window in the middle of the gold backdrop opens
+  // into the full film while the stage is pinned. Progress = scroll through the tall section.
+  const bvSec=document.querySelector('.bv-reveal');
+  if(bvSec&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    bvSec.classList.add('bv-js');
+    const OPEN_END=.72, COPY_FROM=.6, COPY_SPAN=.3;
+    const clamp=v=>v<0?0:v>1?1:v;
+    const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    let ticking=false;
+    const paint=()=>{
+      ticking=false;
+      const stage=bvSec.firstElementChild;
+      const vw=stage.clientWidth, vh=stage.clientHeight, r=bvSec.getBoundingClientRect();
+      if(r.bottom<-vh||r.top>vh*2)return;
+      const span=Math.max(1,bvSec.offsetHeight-vh);
+      const p=clamp(-r.top/span), e=ease(clamp(p/OPEN_END));
+      const w0=vw*(vw<700?.56:.26), h0=Math.min(vh*.52,w0*1.38);
+      const w=w0+(vw-w0)*e, h=h0+(vh-h0)*e;
+      const st=bvSec.style;
+      st.setProperty('--bv-ix',((vw-w)/2).toFixed(1)+'px');
+      st.setProperty('--bv-iy',((vh-h)/2).toFixed(1)+'px');
+      st.setProperty('--bv-rt',(w/2*(1-e)).toFixed(1)+'px');
+      st.setProperty('--bv-rb',(6*(1-e)).toFixed(1)+'px');
+      st.setProperty('--bv-zoom',(1.28-.28*e).toFixed(3));
+      st.setProperty('--bv-veil',e.toFixed(3));
+      st.setProperty('--bv-copy',clamp((p-COPY_FROM)/COPY_SPAN).toFixed(3));
+    };
+    const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(paint);}};
+    addEventListener('scroll',req,{passive:true});
+    addEventListener('resize',req,{passive:true});
+    paint();
+  }
   // Nav alignment handled by CSS only
 });
 
