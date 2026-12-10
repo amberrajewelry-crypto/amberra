@@ -1317,31 +1317,46 @@ document.addEventListener('DOMContentLoaded',()=>{
     },{rootMargin:'800px 0px'});
     io.observe(brandVid);
   }
-  // Brand video window reveal (10.12): arched window in the middle of the gold backdrop opens
-  // into the full film while the stage is pinned. Progress = scroll through the tall section.
+  // Brand video drop reveal (10.12): out of nothing an amber drop swells in the middle of the
+  // gold backdrop; its honey glow melts into the film and the drop grows past the screen edges.
+  // Mask = /images/bv-drop-1210.svg (viewBox 100x140, bulb circle r=50 at 50,90).
   const bvSec=document.querySelector('.bv-reveal');
   if(bvSec&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     bvSec.classList.add('bv-js');
-    const OPEN_END=.72, COPY_FROM=.6, COPY_SPAN=.3;
+    // Phases of p: drop appears (0..APPEAR_END) -> film shows inside the still drop
+    // (..FILL_END) -> drop with the film grows to full screen (..GROW_END) -> copy.
+    const LEAD=.55, APPEAR_END=.3, FILL_END=.44, GROW_END=.8, COPY_FROM=.74, COPY_SPAN=.22;
+    const DROP_VW=.2, DROP_VH=.16, BULB_Y=.54, BULB_R=50, BULB_CY=90, OVERSHOOT=1.04;
     const clamp=v=>v<0?0:v>1?1:v;
-    const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    const easeOutBack=x=>{const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+    const easeInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
     let ticking=false;
     const paint=()=>{
       ticking=false;
       const stage=bvSec.firstElementChild;
       const vw=stage.clientWidth, vh=stage.clientHeight, r=bvSec.getBoundingClientRect();
       if(r.bottom<-vh||r.top>vh*2)return;
-      const span=Math.max(1,bvSec.offsetHeight-vh);
-      const p=clamp(-r.top/span), e=ease(clamp(p/OPEN_END));
-      const w0=vw*(vw<700?.56:.26), h0=Math.min(vh*.52,w0*1.38);
-      const w=w0+(vw-w0)*e, h=h0+(vh-h0)*e;
+      const lead=vh*LEAD, span=Math.max(1,bvSec.offsetHeight-vh+lead);
+      const p=clamp((lead-r.top)/span);
+      const a=clamp(p/APPEAR_END), f=clamp((p-APPEAR_END)/(FILL_END-APPEAR_END));
+      const t=easeInOut(clamp((p-FILL_END)/(GROW_END-FILL_END)));
+      const cx=vw/2, cy=vh*BULB_Y;
+      const reach=Math.hypot(Math.max(cx,vw-cx),Math.max(cy,vh-cy))*OVERSHOOT;
+      const kDrop=Math.min(vw*DROP_VW,vh*DROP_VH)/BULB_R*easeOutBack(a);
+      const k=kDrop+(reach/BULB_R-kDrop)*t, rad=BULB_R*k;
       const st=bvSec.style;
-      st.setProperty('--bv-ix',((vw-w)/2).toFixed(1)+'px');
-      st.setProperty('--bv-iy',((vh-h)/2).toFixed(1)+'px');
-      st.setProperty('--bv-rt',(w/2*(1-e)).toFixed(1)+'px');
-      st.setProperty('--bv-rb',(6*(1-e)).toFixed(1)+'px');
-      st.setProperty('--bv-zoom',(1.28-.28*e).toFixed(3));
-      st.setProperty('--bv-veil',e.toFixed(3));
+      bvSec.classList.toggle('bv-full',p>=GROW_END);
+      st.setProperty('--bv-mw',(100*k).toFixed(1)+'px');
+      st.setProperty('--bv-mh',(140*k).toFixed(1)+'px');
+      st.setProperty('--bv-mx',(cx-50*k).toFixed(1)+'px');
+      st.setProperty('--bv-my',(cy-BULB_CY*k).toFixed(1)+'px');
+      st.setProperty('--bv-hr',Math.max(1,rad).toFixed(1)+'px');
+      st.setProperty('--bv-cy',(cy-rad*.1).toFixed(1)+'px');
+      st.setProperty('--bv-hx',(cx-rad*.36).toFixed(1)+'px');
+      st.setProperty('--bv-hy',(cy-rad*.42).toFixed(1)+'px');
+      st.setProperty('--bv-honey',(1-f).toFixed(3));
+      st.setProperty('--bv-zoom',(1.28-.28*t).toFixed(3));
+      st.setProperty('--bv-veil',t.toFixed(3));
       st.setProperty('--bv-copy',clamp((p-COPY_FROM)/COPY_SPAN).toFixed(3));
     };
     const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(paint);}};

@@ -2252,19 +2252,29 @@ body.page-cat .prod-grid>.pc:nth-child(2n+1):last-child{grid-column:2/span 2}
 /* Mobile drawer above the fixed header, otherwise its logo and close button sit under #nav-shell (09.12) */
 .mob-nav-overlay{z-index:1000}.mob-nav-drawer{z-index:1001}
 
-/* ══ BRAND VIDEO WINDOW REVEAL (10.12) ══════════════════════════════════════
-   Scrolling past Bestselling: an arched window opens in the middle of the same
-   gold backdrop and grows into the full-screen film (stage pinned with sticky,
-   app.js bvReveal writes --bv-* each frame). No JS / reduced motion = full film. */
+/* ══ BRAND VIDEO DROP REVEAL (10.12) ════════════════════════════════════════
+   Scrolling past Bestselling: out of nothing an amber drop swells on the same gold
+   backdrop, its honey glow melts into the film and the drop grows past the screen
+   edges (stage pinned with sticky, app.js bvReveal writes --bv-* each frame).
+   No JS / reduced motion = full film, no mask. */
 body.page-home{overflow-x:clip}
 .brand-video.bv-reveal{display:block;min-height:0;height:auto;overflow:visible;background:transparent}
 .bv-reveal .bv-stage{position:relative;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:flex-end}
-.bv-reveal .bv-window{position:absolute;inset:0;overflow:hidden;background:#0a0703 url(/images/signature-video-poster-1130.webp) center/cover no-repeat;clip-path:inset(var(--bv-iy,0px) var(--bv-ix,0px) round var(--bv-rt,0px) var(--bv-rt,0px) var(--bv-rb,0px) var(--bv-rb,0px))}
+.bv-reveal .bv-window{position:absolute;inset:0;overflow:hidden;background:#0a0703 url(/images/signature-video-poster-1130.webp) center/cover no-repeat}
+.bv-reveal .bv-honey{position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at var(--bv-hx,45%) var(--bv-hy,45%),rgba(255,251,230,.95) 0,rgba(255,236,170,.55) calc(var(--bv-hr,80px)*.16),transparent calc(var(--bv-hr,80px)*.42)),
+  radial-gradient(circle at 50% var(--bv-cy,55%),#f7c955 0,#d99a1e calc(var(--bv-hr,80px)*.85),#6e3a06 calc(var(--bv-hr,80px)*1.6))}
 .bv-reveal .brand-vid{transform:scale(var(--bv-zoom,1));transform-origin:50% 50%}
 .bv-reveal .brand-video-veil{opacity:var(--bv-veil,1)}
 .bv-reveal .brand-video-copy{animation:none;opacity:var(--bv-copy,1);transform:translateY(calc((1 - var(--bv-copy,1)) * 36px))}
-.bv-reveal.bv-js{height:240vh;height:240svh}
+.bv-reveal.bv-js{height:280vh;height:280svh}
 .bv-reveal.bv-js .bv-stage{position:sticky;top:0}
-.bv-reveal.bv-js .bv-window,.bv-reveal.bv-js .brand-vid{will-change:clip-path,transform}
-@media (max-width:900px){.bv-reveal.bv-js{height:210vh;height:210svh}}
+.bv-reveal.bv-js .bv-honey{opacity:var(--bv-honey,0)}
+.bv-reveal.bv-js:not(.bv-full) .bv-window{
+  -webkit-mask-image:url(/images/bv-drop-1210.svg);mask-image:url(/images/bv-drop-1210.svg);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-size:var(--bv-mw,0px) var(--bv-mh,0px);mask-size:var(--bv-mw,0px) var(--bv-mh,0px);
+  -webkit-mask-position:var(--bv-mx,50%) var(--bv-my,50%);mask-position:var(--bv-mx,50%) var(--bv-my,50%)}
+.bv-reveal.bv-js .brand-vid{will-change:transform}
+@media (max-width:900px){.bv-reveal.bv-js{height:250vh;height:250svh}}
 @media (prefers-reduced-motion:reduce){.bv-reveal.bv-js{height:auto}.bv-reveal.bv-js .bv-stage{position:relative}}
