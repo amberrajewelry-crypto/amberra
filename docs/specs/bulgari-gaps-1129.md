@@ -26,8 +26,8 @@ Mega-menu, editorial lifestyle tiles (need model photos), order tracking, For He
 - Local: python3 -m http.server 8765; Playwright 390 + 1440
 
 ## Boundaries
-- Always: edit generators, not generated html; bump cache version; brand line "designed in Bali, crafted by our artisans".
-- Never: "Made in Bali", fake badges/reviews, payment or language changes, push to main.
+- Always: edit generators, not generated html; bump cache version; brand line "illuminated in Bali, crafted by our artisans".
+- Never: "Illuminated in Bali", fake badges/reviews, payment or language changes, push to main.
 - New UI strings: EN in markup with data-i18n keys; other 14 languages via existing i18n pipeline (verify it picks them up).
 
 ## Success criteria

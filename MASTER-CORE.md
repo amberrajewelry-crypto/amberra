@@ -9,7 +9,7 @@
 
 ---
 
-## СЛОЙ 0 — ХАБ (главная): «Handcrafted Jewelry, made in Bali»
+## СЛОЙ 0 — ХАБ (главная): «Handcrafted Jewelry, illuminated in Bali»
 
 | Ключ | US/мес | comp | Prio | Страница |
 |------|-------:|:----:|:----:|----------|
@@ -20,7 +20,7 @@
 | handcrafted fine jewelry | 2 900 | MED | P1 | `/` H2 |
 | handmade jewelry for women | 210 | HIGH | P2 | LSI |
 
-Хаб линкует ВНИЗ на все стоун-хабы и топ-инфо. Title-хаб: `Handcrafted Jewelry Made in Bali — Amber & Gemstones in 925 Silver | AMBERRA`.
+Хаб линкует ВНИЗ на все стоун-хабы и топ-инфо. Title-хаб: `Handcrafted Jewelry Illuminated in Bali — Amber & Gemstones in 925 Silver | AMBERRA`.
 
 ---
 
@@ -159,7 +159,7 @@
 ---
 
 ## ON-PAGE (шаблоны, из методологии)
-- **Title:** `{Color/Attr} {Stone} {Type} in Sterling Silver — Handcrafted in Bali | AMBERRA` (50-60, ключ в первых 30).
+- **Title:** `{Color/Attr} {Stone} {Type} in Sterling Silver — Illuminated in Bali | AMBERRA` (50-60, ключ в первых 30).
 - **H1** ≠ Title, точный ключ. **H2** = реальные ключи ядра (из таблиц). Lead: ключ в 1-м предложении + ответ в 200 симв (AI Overviews).
 - **Schema:** Product+Offer(USD)+AggregateRating / Article / BreadcrumbList / Organization(JewelryStore). FAQ+FAQPage (для AI/LLM).
 - Плотность 1-2% + LSI (925, cabochon, succinite для amber, quartz для citrine). Стоп-фразы AI — по списку STRATEGY-US-GOOGLE.md.
@@ -181,7 +181,7 @@
 2. Карточка товара: **500–800 слов** уникального описания + provenance/сертификат Baltic amber + виджет отзывов. Объединяем глубину hawkhouse + trust houseofamber (никто не даёт оба).
 3. Блог/journal: **40–50 статей старт → 100+**. Формат-победитель «{Stone}: Meaning, Properties, Care & Everyday Uses» ×4 камня + «real vs fake amber», «amber care», «color guide», «certificate». Обгон ambersos ×5.
 4. Общий объём: цель **900–1200 URL** за счёт коллекций+статей+глубоких карточек, НЕ пустых SKU.
-5. Фичи-gap (ни у кого разом): FAQ на категориях + отзывы на коллекциях + единый Gemstone Meaning/Care хаб с перелинковкой + сторителлинг «Handcrafted in Bali / 925» на каждой коллекции + тематический фокус «warm stones» (amber+citrine+carnelian+tiger eye — такого дома в US нет).
+5. Фичи-gap (ни у кого разом): FAQ на категориях + отзывы на коллекциях + единый Gemstone Meaning/Care хаб с перелинковкой + сторителлинг «Illuminated in Bali / 925» на каждой коллекции + тематический фокус «warm stones» (amber+citrine+carnelian+tiger eye — такого дома в US нет).
 
 ## ПРИОРИТЕТ ВОЛН
 - **Волна 0 (P0):** хаб `handcrafted jewelry` + `/amber` хаб + amber type-спокы (фикс сиротства) + P0-инфо (`amber-meaning` 5 400, `amber-prices`, `how-to-tell`, `amber-colors`) + `cherry amber`/`honey amber` + `amber brooch`. Перелинковка 1-9.

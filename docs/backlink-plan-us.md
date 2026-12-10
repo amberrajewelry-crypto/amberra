@@ -131,7 +131,7 @@ Medium (≤160 симв):
 > sterling silver. Rings, earrings, pendants. Worldwide shipping.
 
 Long (≤320 симв):
-> AMBERRA is an independent jewelry studio designed in Bali, working exclusively in natural Baltic
+> AMBERRA is an independent jewelry studio illuminated in Bali, working exclusively in natural Baltic
 > amber and solid 925 sterling silver. Every piece is handmade by our artisans and one of a kind,
 > since the amber is genuine — from deep cherry to golden honey. Rings, earrings, pendants,
 > bracelets. Certificate of authenticity with every order. Free worldwide shipping over $200.

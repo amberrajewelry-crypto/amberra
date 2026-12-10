@@ -17,7 +17,7 @@
 
 ## 3. Сверка с задачей и планом
 - Сделано ровно то, что просил Владимир; оплата, язык и позиционирование (handmade sterling silver) не тронуты без команды.
-- Тексты без «Ubud/Bali workshop»: «designed in Bali, crafted by our artisans».
+- Тексты без «Ubud/Bali workshop»: «illuminated in Bali, crafted by our artisans».
 - `npm run build` прогнан, превью Vercel зелёное.
 
 ## Мелочи (не больше 5)

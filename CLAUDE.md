@@ -211,7 +211,7 @@ footer → логотип + соцсети (SVG иконки) + колонки �
 ## Работа с Claude (Claude Academy)
 
 - Цель: правка видна на Vercel-превью PR, каталог грузит изделия из Airtable, 15 языков переключаются.
-- Держится всегда: бренд handmade sterling silver («designed in Bali, crafted by our artisans»); оплату и язык без команды не менять.
+- Держится всегда: бренд handmade sterling silver («illuminated in Bali, crafted by our artisans»); оплату и язык без команды не менять.
 - Проверка (прогнано 06.11 в worktree):
   - `npm run build` → без токена: «⚠  AIRTABLE_PAT not set — skipping product page generation», exit 0.
     С AIRTABLE_PAT не прогнано: токен — секрет окружения, читать запрещено. Ждать на превью: «✓  N product pages written to /products/».
@@ -225,7 +225,7 @@ footer → логотип + соцсети (SVG иконки) + колонки �
 - Вместо массовой правки по двусмысленной фразе («верни как было») — 2 превью на выбор или точный git-откат к задеплоенному.
 - Вместо одной механики «как у Bvlgari» — сначала открой эталон и сверь весь макет страницы.
 - Вместо PNG-рендера на `<img>` для «3D» — реальная 3D-модель в браузере.
-- Вместо «Ubud/Bali workshop» и ритуалов в текстах — «designed in Bali, crafted by our artisans».
+- Вместо «Ubud/Bali workshop» и ритуалов в текстах — «illuminated in Bali, crafted by our artisans».
 - Вместо проверки, что CSS-эффект есть в коде, — проверь, что он виден на экране (тень с альфой .08 не видна).
 
 ## Память и темы топика
