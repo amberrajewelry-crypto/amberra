@@ -2260,7 +2260,7 @@ body.page-cat .prod-grid>.pc:nth-child(2n+1):last-child{grid-column:2/span 2}
    writes --bv-ix/--bv-iy each frame). No JS / reduced motion = full film. */
 body.page-home{overflow-x:clip}
 .brand-video.bv-reveal{display:block;min-height:0;height:auto;overflow:visible;background:transparent}
-.bv-reveal .bv-stage{position:relative;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:flex-end;background:#0a0703}
+.bv-reveal .bv-stage{position:relative;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:flex-end;background:transparent}
 .bv-reveal .bv-window{position:absolute;inset:0;overflow:hidden;background:#0a0703 url(/images/signature-video-poster-1130.webp) center/cover no-repeat}
 .bv-reveal .brand-vid{transform:scale(var(--bv-zoom,1));transform-origin:50% 50%}
 .bv-reveal .brand-video-veil{opacity:var(--bv-veil,1)}
