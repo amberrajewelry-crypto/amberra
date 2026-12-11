@@ -4,7 +4,7 @@
 //    connection before first paint).
 // 2. Beasties: CSS rules used by the page's own markup are inlined, style.css / amberra.css load async
 //    (media swap). Elements built later by JS get their rules when the full sheet arrives.
-// Idempotent: pages already processed (data-perf marker) are skipped.
+// Idempotent: pages already processed (data-perf marker) only get their critical CSS rebuilt.
 // Usage: node scripts/perf-html.mjs [file.html ...]   (no args = whole site)
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -125,9 +125,21 @@ function addPageTransitions(html) {
   return html.replace(/<\/head>/i, `${PAGE_MOTION}</head>`);
 }
 
+// Already-processed page: drop its inlined critical CSS and restore the plain sheet link, so the
+// critical block is rebuilt from the current style.css (a stale block made the cookie bar jump, CLS).
+const CRIT_RE = /<style>(?:(?!<\/style>)[\s\S])*<\/style><link rel="stylesheet" href="([^"]+)" media="print" onload="this\.media='all'"><noscript><link rel="stylesheet" href="\1"><\/noscript>/;
+async function refreshCritical(file, src) {
+  if (!CRIT_RE.test(src)) return 'skip';
+  const html = await beasties.process(src.replace(CRIT_RE, '<link rel="stylesheet" href="$1">'));
+  if (html === src) return 'skip';
+  writeFileSync(file, html);
+  return 'ok';
+}
+
 async function processFile(file) {
   const src = readFileSync(file, 'utf8');
-  if (src.includes(MARKER) || !/<head[\s>]/i.test(src)) return 'skip';
+  if (!/<head[\s>]/i.test(src)) return 'skip';
+  if (src.includes(MARKER)) return refreshCritical(file, src);
   let html = swapFonts(src);
   if (/<link\b[^>]*rel="stylesheet"[^>]*href="(?:\/|\.\.\/)*(?:style|amberra)\.css/.test(html)) {
     html = await beasties.process(html);
