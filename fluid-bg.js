@@ -299,11 +299,16 @@ function simStep(t){
   }
 }
 
+// brand video on screen: skip fluid frames so the GPU decodes video without drops
+let videoOnScreen = false
+const brandVid = document.querySelector('.bv-reveal .brand-vid')
+if (brandVid) new IntersectionObserver(e => { videoOnScreen = e[0].intersectionRatio >= .5 }, { threshold: [0, .5, 1] }).observe(brandVid)
+
 const clock=new THREE.Clock()
 function animate(){
   if (fluidFrozen) return
   requestAnimationFrame(animate)
-  if (document.hidden) return
+  if (document.hidden || videoOnScreen) return
   const frameStart = performance.now()
   const t=clock.getElapsedTime()
   simStep(t); delta.set(0,0)

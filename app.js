@@ -1330,16 +1330,12 @@ document.addEventListener('DOMContentLoaded',()=>{
     const paint=()=>{
       ticking=false;
       const stage=bvSec.firstElementChild;
-      const vw=stage.clientWidth, vh=stage.clientHeight, r=bvSec.getBoundingClientRect();
+      const vh=stage.clientHeight, r=bvSec.getBoundingClientRect();
       if(r.bottom<-vh||r.top>vh*2)return;
       const lead=vh*LEAD, span=Math.max(1,bvSec.offsetHeight-vh+lead);
       const p=clamp((lead-r.top)/span);
       const t=easeInOut(clamp(p/GROW_END));
-      const side=Math.max(vw,vh)*t;
       const st=bvSec.style;
-      st.setProperty('--bv-ix',Math.max(0,(vw-side)/2).toFixed(1)+'px');
-      st.setProperty('--bv-iy',Math.max(0,(vh-side)/2).toFixed(1)+'px');
-      st.setProperty('--bv-zoom',(1.06-.06*t).toFixed(3));
       st.setProperty('--bv-veil',t.toFixed(3));
       st.setProperty('--bv-copy',clamp((p-COPY_FROM)/COPY_SPAN).toFixed(3));
     };
