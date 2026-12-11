@@ -2399,3 +2399,5 @@ body.page-home{overflow-x:clip}
 .pc-img img[src*="/waxing-moon-ring-lemon-u-m.webp"]{--fit:0.906}
 .pc-img img[src*="/waxing-moon-ring-mix-u-m.webp"]{--fit:0.905}
 /* IMG-FIT:end */
+/* Article tables: wide ID price ranges must scroll inside the table, not run off the phone screen (11.12) */
+@media(max-width:700px){.art-body table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
