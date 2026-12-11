@@ -228,7 +228,13 @@ const PRICE_CURRENCY = { id: 'IDR' };
 // Dollar amounts inside translated copy ("di atas $1.000", "Hadiah di Bawah $100", "$39–$215").
 // Thousands separators may be "," (EN) or "." (ID); "AUD $…" is a different currency — kept.
 const DOLLAR = /(AUD\s?)?(?:US)?\$\s?(\d{1,3}(?:[.,]\d{3})+|\d+)(?![\d.,]*\d)/g;
-const swap = s => s.replace(DOLLAR, (m, aud, num) => (aud ? m : fmtIdr(Number(num.replace(/[.,]/g, '')))));
+// "$69–89": the bare second number of a range is dollars too.
+const NUM = '(\\d{1,3}(?:[.,]\\d{3})+|\\d+)';
+const RANGE = new RegExp('(AUD\\s?)?(?:US)?\\$\\s?' + NUM + '(\\s?[–-]\\s?)' + NUM + '(?![\\d.,]*\\d)', 'g');
+const usdNum = n => Number(n.replace(/[.,]/g, ''));
+const swap = s => s
+  .replace(RANGE, (m, aud, a, dash, b) => (aud ? m : fmtIdr(usdNum(a)) + dash + fmtIdr(usdNum(b))))
+  .replace(DOLLAR, (m, aud, num) => (aud ? m : fmtIdr(usdNum(num))));
 function localizePrices(doc, lang) {
   if (PRICE_CURRENCY[lang] !== 'IDR') return;
   for (const el of doc.querySelectorAll('[data-usd]')) {
