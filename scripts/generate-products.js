@@ -116,7 +116,7 @@ function infoBlock(isSilver) {
   return `<details class="pp-care"><summary class="pp-about-h">Care, shipping &amp; authenticity</summary><ul class="pp-info-l">`
     + `<li><strong>Care.</strong> Amber is soft and organic. Keep it away from perfumes, cosmetics, household chemicals, and prolonged direct sunlight. Clean with a soft, slightly damp cloth — never ultrasonic or steam cleaners. Store pieces separately in a pouch to avoid scratching.</li>`
     + `<li><strong>Authenticity.</strong> ${cert}</li>`
-    + `<li><strong>Shipping.</strong> Worldwide tracked shipping from Bali — free on orders over $1,000; below that, the cost is agreed with our team. <a href="/shipping">Shipping &amp; Returns</a></li>`
+    + `<li><strong>Shipping.</strong> Worldwide tracked shipping from Bali; the cost is agreed with our team. <a href="/shipping">Shipping &amp; Returns</a></li>`
     + `<li><strong>Returns.</strong> We accept returns within 14 days of delivery for items in original, unworn condition with all packaging. Custom-made and personalized pieces are not eligible for return.</li>`
     + `</ul></details>`;
 }
@@ -213,7 +213,7 @@ function sizeHTML(cat, props, have) {
   if (cat === 'earrings') return one('One size · fits all');
   return '';
 }
-const TRUST_HTML = `<ul class="pp-assure"><li>Free worldwide shipping over $1,000</li><li>14-day returns</li></ul>`;
+const TRUST_HTML = `<ul class="pp-assure"><li>Worldwide shipping from Bali</li><li>14-day returns</li></ul>`;
 
 // imgs comes as an array or as a Python-style list string "['/a.webp', '/b.webp']".
 function imgList(raw) {
@@ -298,22 +298,7 @@ function productHTML(p, slug) {
       itemCondition:  'https://schema.org/NewCondition',
       url:            canonical,
       priceValidUntil: String(new Date().getFullYear() + 1) + '-12-31',
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'USD' },
-        shippingDestination: [
-          { '@type': 'DefinedRegion', addressCountry: 'US' },
-          { '@type': 'DefinedRegion', addressCountry: 'GB' },
-          { '@type': 'DefinedRegion', addressCountry: 'AU' },
-          { '@type': 'DefinedRegion', addressCountry: 'CA' },
-          { '@type': 'DefinedRegion', addressCountry: 'DE' }
-        ],
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' },
-          transitTime:  { '@type': 'QuantitativeValue', minValue: 7, maxValue: 14, unitCode: 'DAY' }
-        }
-      },
+      // No shippingDetails: shipping is not free, the cost is agreed per order (Vladimir 11.12).
       hasMerchantReturnPolicy: {
         '@type': 'MerchantReturnPolicy',
         applicableCountry: 'US',
@@ -612,7 +597,7 @@ ${SHARED.navHTML(p.cat)}
       <a class="pp-trust-item" href="/shipping">
         <svg class="pp-trust-ic" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 5"/><path d="M1 7l3 3 3-3"/></svg>
         <span class="pp-trust-t">14-Day Returns</span>
-        <span class="pp-trust-s">Free shipping over $1,000</span>
+        <span class="pp-trust-s">Shipping cost agreed with our team</span>
       </a>
     </div>
   </div>
