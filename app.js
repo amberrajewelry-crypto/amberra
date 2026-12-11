@@ -1317,33 +1317,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     },{rootMargin:'800px 0px'});
     io.observe(brandVid);
   }
-  // Brand video square reveal (10.12, v2): out of darkness a square of film opens from the very
-  // centre of the screen and slowly grows past the edges while the stage is pinned.
-  const bvSec=document.querySelector('.bv-reveal');
-  if(bvSec&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    bvSec.classList.add('bv-js');
-    // p: 0 = section top at LEAD of the screen; square grows 0..GROW_END, then copy fades in.
-    const LEAD=.5, GROW_END=.82, COPY_FROM=.76, COPY_SPAN=.2;
-    const clamp=v=>v<0?0:v>1?1:v;
-    const easeInOut=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
-    let ticking=false;
-    const paint=()=>{
-      ticking=false;
-      const stage=bvSec.firstElementChild;
-      const vh=stage.clientHeight, r=bvSec.getBoundingClientRect();
-      if(r.bottom<-vh||r.top>vh*2)return;
-      const lead=vh*LEAD, span=Math.max(1,bvSec.offsetHeight-vh+lead);
-      const p=clamp((lead-r.top)/span);
-      const t=easeInOut(clamp(p/GROW_END));
-      const st=bvSec.style;
-      st.setProperty('--bv-veil',t.toFixed(3));
-      st.setProperty('--bv-copy',clamp((p-COPY_FROM)/COPY_SPAN).toFixed(3));
-    };
-    const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(paint);}};
-    addEventListener('scroll',req,{passive:true});
-    addEventListener('resize',req,{passive:true});
-    paint();
-  }
+  // Brand video: no scroll pin (11.12, Vladimir: «скролл видео заедает») — plain full-bleed section.
   // Nav alignment handled by CSS only
 });
 
