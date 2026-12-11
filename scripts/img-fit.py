@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CSS = ROOT / "style.css"
 START, END = "/* IMG-FIT:start (scripts/img-fit.py) */", "/* IMG-FIT:end */"
 TARGET = 0.68        # piece long side = 68% of the tile on phones
-TARGET_RINGS = 0.60  # rings read heavier (solid round shape) — Vladimir 28.11 «кольца меньше»
+TARGET_RINGS = 0.45  # rings read heavier; 0.60 -> 0.45 (−25%), Vladimir 11.12 «кольца уменьши на 25%»
 WHITE = 238          # pixels darker than this count as the piece
 MAX_BOX = 1.30       # box may exceed the tile: only empty white margin is clipped
 DEFAULT_BOX = 0.80   # unknown/new photo: photo-norm frames pieces at ~80% -> piece ~64%
