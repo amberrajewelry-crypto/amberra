@@ -2262,7 +2262,7 @@ body.page-home{overflow-x:clip}
 .brand-video.bv-reveal{display:block;min-height:0;height:auto;overflow:visible;background:transparent}
 .bv-reveal .bv-stage{position:relative;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:flex-end;background:transparent}
 .bv-reveal .bv-window{position:absolute;inset:0;overflow:hidden;background:#0a0703 url(/images/signature-poster-1080-1210.webp) center/cover no-repeat}
-.bv-reveal .brand-vid{transform:scale(var(--bv-zoom,1));transform-origin:50% 50%}
+.bv-reveal .brand-vid{transform:none}
 .bv-reveal .brand-video-veil{opacity:var(--bv-veil,1)}
 .bv-reveal .brand-video-copy{animation:none;opacity:var(--bv-copy,1);transform:translateY(calc((1 - var(--bv-copy,1)) * 36px))}
 .bv-reveal.bv-js{height:280vh;height:280svh}
@@ -2323,7 +2323,7 @@ body.page-home{overflow-x:clip}
 .pc-img img[src*="/eternity-earrings-gold-u-m.webp"]{--fit:0.866}
 .pc-img img[src*="/eternity-earrings-silver-u-m.webp"]{--fit:0.876}
 .pc-img img[src*="/eternity-ring-gold-u-m.webp"]{--fit:0.662}
-.pc-img img[src*="/eternity-ring-silver-u-m.webp"]{--fit:0.611}
+.pc-img img[src*="/eternity-ring-silver-uw-m.webp"]{--fit:0.611}
 .pc-img img[src*="/forma-earrings-blue-u-m.webp"]{--fit:0.918}
 .pc-img img[src*="/forma-earrings-cognac-u-m.webp"]{--fit:0.938}
 .pc-img img[src*="/forma-earrings-green-u-m.webp"]{--fit:0.914}
@@ -2350,21 +2350,21 @@ body.page-home{overflow-x:clip}
 .pc-img img[src*="/multicolor-code-ring-mix-u-m.webp"]{--fit:0.784}
 .pc-img img[src*="/mystic-bloom-earrings-cognac-u-m.webp"]{--fit:0.892}
 .pc-img img[src*="/mystic-bloom-earrings-milky-u-m.webp"]{--fit:0.923}
-.pc-img img[src*="/mystic-bloom-ring-cognac-u-m.webp"]{--fit:0.709}
+.pc-img img[src*="/mystic-bloom-ring-cognac-uw-m.webp"]{--fit:0.709}
 .pc-img img[src*="/night-sky-earrings-u-m.webp"]{--fit:0.888}
-.pc-img img[src*="/night-sky-ring-u-m.webp"]{--fit:0.773}
+.pc-img img[src*="/night-sky-ring-uw-m.webp"]{--fit:0.773}
 .pc-img img[src*="/night-sun-chain-u-m.webp"]{--fit:1.048}
 .pc-img img[src*="/ocean-s-soul-earrings-blue-u-m.webp"]{--fit:0.937}
 .pc-img img[src*="/ocean-s-soul-ring-blue-u-m.webp"]{--fit:0.676}
 .pc-img img[src*="/sacred-rose-earrings-red-u-m.webp"]{--fit:0.915}
-.pc-img img[src*="/sacred-rose-ring-red-u-m.webp"]{--fit:0.817}
+.pc-img img[src*="/sacred-rose-ring-red-uw-m.webp"]{--fit:0.815}
 .pc-img img[src*="/sacred-stream-earrings-beige-u-m.webp"]{--fit:1.081}
 .pc-img img[src*="/sacred-stream-earrings-blue-u-m.webp"]{--fit:1.097}
 .pc-img img[src*="/sacred-stream-ring-beige-u-m.webp"]{--fit:0.627}
 .pc-img img[src*="/sacred-stream-ring-blue-u-m.webp"]{--fit:0.609}
 .pc-img img[src*="/sacred-yoni-earrings-emerald-u-m.webp"]{--fit:0.963}
 .pc-img img[src*="/sacred-yoni-earrings-milky-u-m.webp"]{--fit:0.971}
-.pc-img img[src*="/sacred-yoni-ring-emerald-u-m.webp"]{--fit:0.733}
+.pc-img img[src*="/sacred-yoni-ring-emerald-uw-m.webp"]{--fit:0.734}
 .pc-img img[src*="/sacred-yoni-ring-milky-u-m.webp"]{--fit:0.743}
 .pc-img img[src*="/sea-wave-earrings-blue-u-m.webp"]{--fit:0.852}
 .pc-img img[src*="/solar-eclipse-earrings-gold-u-m.webp"]{--fit:0.863}
@@ -2373,7 +2373,7 @@ body.page-home{overflow-x:clip}
 .pc-img img[src*="/solar-serpent-earrings-turquoise-u-m.webp"]{--fit:0.85}
 .pc-img img[src*="/solar-serpent-pendant-milky-u-m.webp"]{--fit:0.963}
 .pc-img img[src*="/solar-serpent-pendant-turquoise-u-m.webp"]{--fit:0.947}
-.pc-img img[src*="/solar-serpent-ring-milky-u-m.webp"]{--fit:0.71}
+.pc-img img[src*="/solar-serpent-ring-milky-uw-m.webp"]{--fit:0.71}
 .pc-img img[src*="/solar-serpent-ring-turquoise-u-m.webp"]{--fit:0.684}
 .pc-img img[src*="/solar-sphere-earrings-blue-u-m.webp"]{--fit:0.851}
 .pc-img img[src*="/solar-sphere-ring-milky-u-m.webp"]{--fit:0.563}
