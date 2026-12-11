@@ -220,10 +220,10 @@ function decorate(doc, p, lang) {
 }
 
 // Rupiah on /id/ pages (Vladimir 09.12: ID version in rupiah, EN in dollars). Same rule as
-// currency.js: USD × market rate (frankfurter 10.12.2026), selling price ending in 9.000
-// (up to the next Rp 10.000, minus 1.000). Rate is fixed: review monthly.
-const IDR_RATE = 18382, IDR_STEP = 10000, IDR_CHARM = 1000;
-const toIdr = usd => (Number(usd) > 0 ? Math.ceil(Number(usd) * IDR_RATE / IDR_STEP) * IDR_STEP - IDR_CHARM : 0);
+// currency.js: USD × market rate (frankfurter 10.12.2026), rounded up to the next Rp 50.000
+// (prices end in 50.000 / 100.000). Rate is fixed: review monthly.
+const IDR_RATE = 18382, IDR_STEP = 50000;
+const toIdr = usd => (Number(usd) > 0 ? Math.ceil(Number(usd) * IDR_RATE / IDR_STEP) * IDR_STEP : 0);
 // Amounts in copy (thresholds, "under $100", journal ranges) are not price tags: plain rupiah,
 // rounded to Rp 100.000, so "di atas Rp 18.400.000" reads clean instead of a charm figure.
 const copyIdr = usd => Math.round(Number(usd) * IDR_RATE / 100000) * 100000;
