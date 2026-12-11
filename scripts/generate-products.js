@@ -873,6 +873,47 @@ function injectBestsellers(relFile, products) {
   const out = html.slice(0, startClose) + '\n      ' + cards + '\n    ' + html.slice(ei);
   fs.writeFileSync(p, out, 'utf8');
   console.log(`✓  ${relFile} bestsellers injected (${list.length} cards)`);
+  return list;
+}
+
+// ── ItemList JSON-LD (index/shop) from the live catalog ─────────────────────
+// Was hand-written and drifted (8 removed pieces at old prices, audit 11.12).
+// Rewrites the first ld+json block whose ItemList holds Products; ids/names kept.
+const LD_ITEMS = 8;
+function ldProduct(p) {
+  const url = `${SITE}/products/${p.slug}`;
+  const desc = String(p.desc || '').replace(/\b(designed|hand-?crafted|hand-?made|made|created|crafted|born) (in|on) Bali\b/gi,
+    (m) => (m[0] === m[0].toUpperCase() ? 'Illuminated' : 'illuminated') + ' in Bali');
+  return {
+    '@type': 'Product', name: displayName(p), url, image: absImg(p.img).split('?')[0],
+    ...(desc ? { description: desc } : {}),
+    sku: 'AMB-' + String(p.id != null ? p.id : p.slug).padStart(4, '0'),
+    brand: { '@type': 'Brand', name: 'AMBERRA' }, material: p.material || '925 Sterling Silver',
+    offers: { '@type': 'Offer', url, priceCurrency: 'USD', price: String(p.price),
+      availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition' },
+  };
+}
+function injectItemListLd(relFile, list) {
+  const p = path.join(__dirname, '..', relFile);
+  if (!fs.existsSync(p)) return;
+  const html = fs.readFileSync(p, 'utf8');
+  const re = /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g;
+  let done = false;
+  const out = html.replace(re, (all, a, body, z) => {
+    if (done) return all;
+    let obj; try { obj = JSON.parse(body); } catch { return all; }
+    const nodes = obj['@graph'] || [obj];
+    const node = nodes.find(n => n['@type'] === 'ItemList' && (n.itemListElement || [])
+      .some(e => e.item && e.item['@type'] === 'Product'));
+    if (!node) return all;
+    node.itemListElement = list.map((x, i) => ({ '@type': 'ListItem', position: i + 1, item: ldProduct(x) }));
+    node.numberOfItems = list.length;
+    done = true;
+    return `${a}\n${JSON.stringify(obj, null, 2)}\n${z}`;
+  });
+  if (!done) return;
+  fs.writeFileSync(p, out, 'utf8');
+  console.log(`✓  ${relFile} ItemList JSON-LD synced (${list.length} products)`);
 }
 
 function injectStaticGrid(relFile, products) {
@@ -952,7 +993,10 @@ async function main() {
   // Inject crawlable static grid into /shop and /catalog
   injectStaticGrid('shop.html', products);
   injectStaticGrid('catalog.html', products);
-  injectBestsellers('index.html', products);
+  const featured = injectBestsellers('index.html', products) || [];
+  const ldList = featured.concat(products.filter(x => x.slug && !featured.includes(x))).slice(0, LD_ITEMS);
+  injectItemListLd('index.html', ldList);
+  injectItemListLd('shop.html', products.filter(x => x.slug).slice(0, LD_ITEMS));
 
   // Orphan cleanup — remove stale product pages no longer backed by a product.
   let removed = 0;
