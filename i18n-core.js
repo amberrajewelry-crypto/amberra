@@ -108,10 +108,35 @@
     return ids(a) === ids(b);
   }
 
+  // Prices live inside keys ("Add to Cart — <0>$109</0>"): a new price must not drop the
+  // translation. On a miss, reuse any entry that differs only in numbers, swapping ours in.
+  const NUMS = /\d+(?:[.,]\d+)*/g;
+  const TPL = typeof WeakMap === 'function' ? new WeakMap() : null;
+  function numTemplate(dict) {
+    let m = TPL && TPL.get(dict);
+    if (m) return m;
+    m = new Map();
+    for (const k of Object.keys(dict)) {
+      const v = dict[k], kn = k.match(NUMS);
+      if (!kn || typeof v !== 'string' || !samePlaceholders(k, v)) continue;
+      const vn = v.match(NUMS) || [];
+      // only templates whose translation carries the same numbers in the same order
+      if (vn.length !== kn.length || vn.some((x, i) => x !== kn[i])) continue;
+      const t = k.replace(NUMS, '#');
+      if (!m.has(t)) m.set(t, v);
+    }
+    if (TPL) TPL.set(dict, m);
+    return m;
+  }
   function lookup(dict, key) {
     const v = dict[key];
-    if (typeof v !== 'string' || !v.trim()) return null;
-    return samePlaceholders(key, v) ? v : null;
+    if (typeof v === 'string' && v.trim()) return samePlaceholders(key, v) ? v : null;
+    const kn = key.match(NUMS);
+    if (!kn) return null;
+    const tv = numTemplate(dict).get(key.replace(NUMS, '#'));
+    if (!tv) return null;
+    let i = 0;
+    return tv.replace(NUMS, () => kn[i++]);
   }
 
   return { walk, serialize, parse, lookup, samePlaceholders, translatable, norm, ATTRS, INLINE, ATOM, tag, kids, isEl, isText, textOf };

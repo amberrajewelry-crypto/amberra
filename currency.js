@@ -3,9 +3,10 @@
 // A price node opts in by carrying data-usd="<usdInteger>"; JS-rendered surfaces call formatPrice.
 (function () {
   var cur = 'USD', rate = 1;
-  // Indonesian pages (/id/…) show rupiah: fixed rate of the inventory sheet, rounded to the
-  // nearest Rp 50.000 — the same rule as scripts/build-i18n.mjs, so static and JS prices match.
-  var IDR_RATE = 17900, IDR_STEP = 50000;
+  // Indonesian pages (/id/…) show rupiah: USD × market rate (frankfurter 10.12.2026), then a
+  // selling price ending in 9.000 (up to the next Rp 10.000, minus 1.000). Same rule as
+  // scripts/build-i18n.mjs, so static and JS prices match. Rate is fixed: review monthly.
+  var IDR_RATE = 18382, IDR_STEP = 10000, IDR_CHARM = 1000;
   var isId = (document.documentElement.getAttribute('lang') || '').toLowerCase() === 'id';
   if (isId) { cur = 'IDR'; }
   var CFG = {
@@ -19,7 +20,7 @@
 
   window.formatPrice = function (usd) {
     var c = CFG[cur] || CFG.USD;
-    var v = cur === 'IDR' ? Math.round(Number(usd) * IDR_RATE / IDR_STEP) * IDR_STEP : Number(usd) * rate;
+    var v = cur === 'IDR' ? (Number(usd) > 0 ? Math.ceil(Number(usd) * IDR_RATE / IDR_STEP) * IDR_STEP - IDR_CHARM : 0) : Number(usd) * rate;
     return new Intl.NumberFormat(c.locale, {
       style: 'currency', currency: c.code, maximumFractionDigits: 0
     }).format(v);

@@ -220,10 +220,16 @@ function decorate(doc, p, lang) {
 }
 
 // Rupiah on /id/ pages (Vladimir 09.12: ID version in rupiah, EN in dollars). Same rule as
-// currency.js and the inventory sheet: USD × 17,900 rounded to the nearest Rp 50.000.
-const IDR_RATE = 17900, IDR_STEP = 50000;
-const toIdr = usd => Math.round(Number(usd) * IDR_RATE / IDR_STEP) * IDR_STEP;
-const fmtIdr = usd => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(toIdr(usd));
+// currency.js: USD × market rate (frankfurter 10.12.2026), selling price ending in 9.000
+// (up to the next Rp 10.000, minus 1.000). Rate is fixed: review monthly.
+const IDR_RATE = 18382, IDR_STEP = 10000, IDR_CHARM = 1000;
+const toIdr = usd => (Number(usd) > 0 ? Math.ceil(Number(usd) * IDR_RATE / IDR_STEP) * IDR_STEP - IDR_CHARM : 0);
+// Amounts in copy (thresholds, "under $100", journal ranges) are not price tags: plain rupiah,
+// rounded to Rp 100.000, so "di atas Rp 18.400.000" reads clean instead of a charm figure.
+const copyIdr = usd => Math.round(Number(usd) * IDR_RATE / 100000) * 100000;
+const idrFmt = v => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(v);
+const fmtIdr = usd => idrFmt(toIdr(usd));
+const fmtCopy = usd => idrFmt(copyIdr(usd));
 const PRICE_CURRENCY = { id: 'IDR' };
 // Dollar amounts inside translated copy ("di atas $1.000", "Hadiah di Bawah $100", "$39–$215").
 // Thousands separators may be "," (EN) or "." (ID); "AUD $…" is a different currency — kept.
@@ -233,8 +239,8 @@ const NUM = '(\\d{1,3}(?:[.,]\\d{3})+|\\d+)';
 const RANGE = new RegExp('(AUD\\s?)?(?:US)?\\$\\s?' + NUM + '(\\s?[–-]\\s?)' + NUM + '(?![\\d.,]*\\d)', 'g');
 const usdNum = n => Number(n.replace(/[.,]/g, ''));
 const swap = s => s
-  .replace(RANGE, (m, aud, a, dash, b) => (aud ? m : fmtIdr(usdNum(a)) + dash + fmtIdr(usdNum(b))))
-  .replace(DOLLAR, (m, aud, num) => (aud ? m : fmtIdr(usdNum(num))));
+  .replace(RANGE, (m, aud, a, dash, b) => (aud ? m : fmtCopy(usdNum(a)) + dash + fmtCopy(usdNum(b))))
+  .replace(DOLLAR, (m, aud, num) => (aud ? m : fmtCopy(usdNum(num))));
 function localizePrices(doc, lang) {
   if (PRICE_CURRENCY[lang] !== 'IDR') return;
   for (const el of doc.querySelectorAll('[data-usd]')) {
@@ -265,7 +271,7 @@ function localizePrices(doc, lang) {
     if (!v || typeof v !== 'object') return v;
     const o = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, conv(x)]));
     if (o.priceCurrency === 'USD' && o.price != null && o.price !== '') { o.price = String(toIdr(o.price)); o.priceCurrency = 'IDR'; }
-    if (o['@type'] === 'MonetaryAmount' && o.currency === 'USD') { o.value = String(toIdr(o.value)); o.currency = 'IDR'; }
+    if (o['@type'] === 'MonetaryAmount' && o.currency === 'USD') { o.value = String(copyIdr(o.value)); o.currency = 'IDR'; }
     return o;
   };
   for (const sc of doc.querySelectorAll('script[type="application/ld+json"]')) {
