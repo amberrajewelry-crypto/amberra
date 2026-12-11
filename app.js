@@ -615,8 +615,11 @@ function initReveal(){
     obs.unobserve(el);
   }),{threshold:0,rootMargin:'0px 0px -40px 0px'});
   const revealSel='.reveal,.rv,.rv-line,.prod-grid>.pc,.cat-grid>.pc,[data-grid]>.pc';
-  document.querySelectorAll(revealSel).forEach(el=>{
-    const r=el.getBoundingClientRect();
+  // read all rects first, then write classes: interleaving forced a reflow per element
+  const els=[...document.querySelectorAll(revealSel)];
+  const rects=els.map(el=>el.getBoundingClientRect());
+  els.forEach((el,i)=>{
+    const r=rects[i];
     if(r.bottom<0||r.top>vph-40){
       if(el.classList.contains('reveal')||el.classList.contains('pc'))el.classList.add('pre');
     }else{
@@ -673,7 +676,8 @@ function updateNavSolid(){
   if(!HAS_HERO){nav&&nav.classList.add('solid');return;}
   nav&&nav.classList.toggle('solid',scrollY>80);
 }
-updateNavSolid();updateNavColor();
+// first colour check after the first paint: reading layout here forced a full reflow inside app.js
+updateNavSolid();requestAnimationFrame(()=>setTimeout(updateNavColor,0));
 window.addEventListener('scroll',()=>{
   nav&&nav.classList.toggle('sc',scrollY>60);
   updateNavSolid();updateNavColor();
