@@ -525,7 +525,7 @@ custom:{title:'Custom Orders',body:`
 <div class="sg-section-title">Your Bespoke Piece</div>
 <p class="sg-intro">Every amber stone is unique — no two are alike. Our Bali studio accepts fully bespoke commissions: from a ring made to your exact size and stone preference, to a multi-piece set designed for a special occasion.</p>
 <div class="sg-method">
-<div class="sg-method-step"><span class="sg-method-num">01</span><div class="sg-method-text"><b>Initial Consultation</b>Share your vision via WhatsApp or email. Reference images, stone colors, metal preferences (sterling silver, gold vermeil, solid 18k), occasion, and budget. No brief is too simple or too ambitious.</div></div>
+<div class="sg-method-step"><span class="sg-method-num">01</span><div class="sg-method-text"><b>Initial Consultation</b>Share your vision via WhatsApp or email. Reference images, stone colors, finish preferences (925 silver, 18k gold or rose gold plating, rhodium), occasion, and budget. No brief is too simple or too ambitious.</div></div>
 <div class="sg-method-step"><span class="sg-method-num">02</span><div class="sg-method-text"><b>Stone Selection</b>We will present 3–5 amber specimens matching your specifications — photographed on white and on skin. You select the stone you feel drawn to. This is your piece, beginning with your choice.</div></div>
 <div class="sg-method-step"><span class="sg-method-num">03</span><div class="sg-method-text"><b>Design Proposal</b>Our artisan prepares a hand-drawn sketch and, for complex pieces, a 3D render. You review and approve before any metal is touched. One round of revisions is included at no extra cost.</div></div>
 <div class="sg-method-step"><span class="sg-method-num">04</span><div class="sg-method-text"><b>The Craft</b>Your piece is made by hand in our atelier. Standard completion: 2–3 weeks. Complex or engraved pieces: 4–5 weeks. You will receive progress photographs at each stage.</div></div>
@@ -533,7 +533,7 @@ custom:{title:'Custom Orders',body:`
 </div>
 <div class="sg-warranty-box" style="margin-top:32px">
 <div class="sg-warranty-seal" style="background:var(--cream);border:1px solid var(--mist)"><svg viewBox="0 0 24 24" stroke="var(--amber)" fill="none" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-<div class="sg-warranty-body"><h4>PRICING &amp; TIMELINE</h4><p>Custom pieces start from $180 (simple stone reset) to $2,400+ (full bespoke with solid gold). A 50% deposit is required to begin. The balance is due on approval of the finished piece photograph, before shipping.</p><p>Engraving (Latin script, Arabic, Balinese script) is available on most metal surfaces for $25–$45 depending on complexity.</p></div>
+<div class="sg-warranty-body"><h4>PRICING &amp; TIMELINE</h4><p>Custom pieces start from $180 (simple stone reset) to $2,400+ (full bespoke design). A 50% deposit is required to begin. The balance is due on approval of the finished piece photograph, before shipping.</p><p>Engraving (Latin script, Arabic, Balinese script) is available on most metal surfaces for $25–$45 depending on complexity.</p></div>
 </div>
 </div>`},
 
