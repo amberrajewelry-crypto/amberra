@@ -9,7 +9,7 @@ const ENABLED = process.env.AMBERRA_SAMPLE_REVIEWS === '1';
 
 const PEOPLE = [
   ['Charlotte M.', 'London'], ['Isabella R.', 'New York'], ['Sophie L.', 'Paris'],
-  ['Olivia K.', 'Los Angeles'], ['Amelia T.', 'Sydney'], ['Hannah W.', 'Berlin'],
+  ['Olivia K.', 'Los Angeles'], ['Amelia T.', 'Singapore'], ['Hannah W.', 'Berlin'],
   ['Grace D.', 'Toronto'], ['Elena V.', 'Milan'], ['Clara B.', 'Zurich'],
   ['Mia S.', 'Singapore'], ['Laura P.', 'Madrid'], ['Nora H.', 'Copenhagen'],
   ['Victoria A.', 'Dubai'], ['Julia F.', 'Vienna'], ['Emma G.', 'Chicago'],
