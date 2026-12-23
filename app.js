@@ -290,6 +290,8 @@ function buildCheckout(){
       <button class="cart-checkout" type="submit" id="co-send"></button>
     </form></div>`);
   document.getElementById('co-form').addEventListener('submit',e=>{e.preventDefault();submitCheckout();});
+  // A corrected field or a ticked box clears the previous error.
+  document.getElementById('co-form').addEventListener('input',()=>{coError('');document.querySelector('#co-crypto label').classList.remove('need');});
   document.getElementById('co-modal').addEventListener('mousedown',e=>{if(e.target.id==='co-modal')closeCheckout();});
 }
 function coSend(busy){

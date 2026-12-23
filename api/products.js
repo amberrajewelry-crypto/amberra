@@ -60,7 +60,7 @@ function normImgs(products) {
   return products;
 }
 
-function assignSlugs(products) {
+export function assignSlugs(products) {
   const seen = [];
   for (const p of products) {
     if (!p.name) continue;

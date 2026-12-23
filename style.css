@@ -773,9 +773,9 @@ footer{background:linear-gradient(180deg,#33250f 0%,#56401a 50%,#7a5c22 100%);co
 .co-total strong{font-weight:600;font-size:18px}
 .co-box .fg input,.co-box .fg textarea{font-size:16px}
 .co-box .fg input:focus-visible,.co-box .fg textarea:focus-visible{outline:2px solid var(--amber-ink);outline-offset:1px}
-.co-hint{font-size:14px;line-height:1.6;color:var(--black);margin:0 0 18px}
+.co-hint{font-family:var(--sans);font-size:13px;line-height:1.6;color:var(--black);margin:0 0 18px}
 .crypto-disc-check.need{outline:2px solid #a4262c;outline-offset:6px}
-.co-err{font-size:14px;line-height:1.6;color:#a4262c;margin:0 0 16px}
+.co-err{font-family:var(--sans);font-size:13px;line-height:1.6;color:#a4262c;margin:0 0 16px}
 .co-box .cart-checkout{min-height:48px;margin:0}
 .co-box .cart-checkout:disabled{opacity:.6;cursor:wait}
 @media(max-width:600px){.co-box{padding:36px 20px 28px}}

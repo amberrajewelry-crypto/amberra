@@ -3,6 +3,7 @@
 import products from '../data/products.json';
 import EXTRA from '../data/catalog-extra.json';
 import { esc } from './contact.js';
+import { assignSlugs } from './products.js';
 
 export const SITE = 'https://www.amberrajewelry.com';
 const MAX_LINES = 30;
@@ -11,6 +12,8 @@ const MIN_PHONE_DIGITS = 7;
 const EMAIL_RE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,190}\.[a-z]{2,}$/i;
 
 const BY_ID = new Map(products.map(p => [p.id, p]));
+// Carts saved before 23.12.2026 from product pages hold the slug instead of the id.
+const BY_SLUG = new Map(assignSlugs(structuredClone(products)).map(p => [p.slug, BY_ID.get(p.id)]));
 
 // Pieces in the inventory sheet are mostly single; no stock value = no known limit.
 function available(p) {
@@ -25,7 +28,7 @@ export function priceCart(items) {
   const used = new Map();
   const lines = [];
   for (const it of items) {
-    const p = BY_ID.get(Number(it?.id));
+    const p = BY_ID.get(Number(it?.id)) || BY_SLUG.get(it?.id);
     const qty = Number(it?.qty ?? 1);
     if (!p || !(Number(p.price) > 0) || !Number.isInteger(qty) || qty < 1) return { error: 'invalid_cart' };
     const max = available(p);

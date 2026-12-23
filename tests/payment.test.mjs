@@ -18,6 +18,7 @@ const read = f => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.ur
 const products = read('products.json');
 const extra = read('catalog-extra.json');
 const { priceCart, readCustomer } = await import('../api/_order.js');
+const { assignSlugs } = await import('../api/products.js');
 const order = (await import('../api/order.js')).default;
 const pay = (await import('../api/create-payment.js')).default;
 const ipn = (await import('../api/payment-ipn.js')).default;
@@ -44,6 +45,10 @@ process.env.RESEND_API_KEY = 'k'; process.env.NOWPAYMENTS_API_KEY = 'k'; process
 
 test('price comes from the catalog', () => {
   assert.equal(priceCart([{ id: single.id, qty: 1, price: 1 }]).total, single.price);
+});
+test('old carts with a slug id are priced', () => {
+  const p = assignSlugs(structuredClone(products)).find(x => x.id === single.id);
+  assert.equal(priceCart([{ id: p.slug, qty: 1 }]).lines[0].id, single.id);
 });
 test('bad carts are rejected', () => {
   for (const c of [null, [], [{ id: 'x' }], [{ id: single.id, qty: 0 }], [{ id: single.id, qty: 1.5 }], [{ id: single.id, qty: -1 }]]) {
