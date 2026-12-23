@@ -10,6 +10,7 @@ function attachSizes(products) {
     const x = EXTRA[p.rec];
     if (x && Array.isArray(x.sizes)) p.sizes = x.sizes;
     if (x && x.stock === 0) p.soldOut = true;
+    if (x && x.stock > 0) p.stock = x.stock; // cart quantity limit
   }
   return products;
 }

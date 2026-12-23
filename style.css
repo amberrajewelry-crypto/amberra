@@ -444,7 +444,8 @@ html:has(body.page-home),body.page-home{background:#1c1308}
 .cart-item-rm:hover{color:var(--black)}
 .cart-qty{display:flex;align-items:center;gap:4px}
 .cart-qty-btn{width:24px;height:24px;border:1px solid var(--mist);background:none;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:var(--black);transition:all .2s;line-height:1}
-.cart-qty-btn:hover{border-color:var(--amber-ink);color:var(--amber-ink)}
+.cart-qty-btn:disabled{opacity:.3;cursor:not-allowed}
+.cart-qty-btn:not(:disabled):hover{border-color:var(--amber-ink);color:var(--amber-ink)}
 .cart-qty-num{font-size:13px;min-width:20px;text-align:center;font-family:var(--sans);color:var(--black)}
 .cart-foot{padding:16px 20px 28px;border-top:1px solid var(--mist);flex-shrink:0}
 .cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
@@ -460,8 +461,6 @@ html:has(body.page-home),body.page-home{background:#1c1308}
 #wise-modal{background:var(--white);max-width:420px;width:100%;padding:48px 44px 40px;position:relative;text-align:center}
 .wise-copy-btn{width:100%;padding:12px;background:transparent;border:1px solid var(--mist);font-family:var(--sans);font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;color:var(--black);transition:all .2s}
 .wise-copy-btn:hover{background:var(--silk)}
-#crypto-disclaimer-drop{display:none;position:fixed;inset:0;background:rgba(26,23,20,.55);z-index:1100;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(3px)}
-#crypto-disclaimer{background:var(--white);max-width:480px;width:100%;padding:48px 44px 40px;position:relative;text-align:center}
 .crypto-disc-close{position:absolute;top:16px;right:20px;background:none;border:none;font-size:18px;cursor:pointer;color:var(--black);line-height:1}
 .crypto-disc-close:hover{color:var(--black)}
 .crypto-disc-icon{font-size:28px;color:var(--amber-ink);margin-bottom:16px;opacity:.8}
@@ -763,6 +762,23 @@ footer{background:linear-gradient(180deg,#33250f 0%,#56401a 50%,#7a5c22 100%);co
 .req-ok{display:none;text-align:center;padding:24px 0}
 .req-ok p{font-family:var(--serif);font-size:22px;font-style:italic;margin-bottom:8px}
 .req-ok small{font-size:14px;color:var(--black)}
+
+/* ═══ CHECKOUT MODAL (built in app.js) ═══ */
+#co-modal{position:fixed;inset:0;z-index:1100;display:none;overflow-y:auto;background:rgba(12,12,12,.7);padding:24px 16px}
+#co-modal.open{display:flex}
+.co-box{position:relative;margin:auto;background:var(--white);width:100%;max-width:480px;padding:40px 36px 36px}
+.co-box h2{font-family:var(--serif);font-size:28px;font-weight:400;margin-bottom:16px}
+.co-sum{font-size:14px;line-height:1.7;color:var(--black)}
+.co-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--mist);margin:12px 0 22px;padding-top:12px;font-size:14px}
+.co-total strong{font-weight:600;font-size:18px}
+.co-box .fg input,.co-box .fg textarea{font-size:16px}
+.co-box .fg input:focus-visible,.co-box .fg textarea:focus-visible{outline:2px solid var(--amber-ink);outline-offset:1px}
+.co-hint{font-size:14px;line-height:1.6;color:var(--black);margin:0 0 18px}
+.crypto-disc-check.need{outline:2px solid #a4262c;outline-offset:6px}
+.co-err{font-size:14px;line-height:1.6;color:#a4262c;margin:0 0 16px}
+.co-box .cart-checkout{min-height:48px;margin:0}
+.co-box .cart-checkout:disabled{opacity:.6;cursor:wait}
+@media(max-width:600px){.co-box{padding:36px 20px 28px}}
 
 /* ═══ QUIZ MODAL ════════════════════════════════════════════════════════ */
 #quiz-modal{position:fixed;inset:0;z-index:800;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .32s}

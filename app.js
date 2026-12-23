@@ -125,19 +125,37 @@ function closeWishPanel(){
 }
 
 // ── CART ───────────────────────────────────────────────────────────────────
+// /thank-you?order=… — order placed or paid: empty the cart of that order, show its number.
+(function(){
+  if(!/\/thank-you$/.test(location.pathname))return;
+  const o=new URLSearchParams(location.search).get('order')||'';
+  if(!/^AMBERRA-[\w-]{5,40}$/.test(o))return;
+  if(localStorage.getItem('amb_order')===o){localStorage.removeItem('amb_cart');localStorage.removeItem('amb_order');}
+  document.addEventListener('DOMContentLoaded',()=>{
+    const n=document.getElementById('ty-num');if(n){n.textContent=o;n.parentElement.hidden=false;}
+  });
+})();
 let cart=JSON.parse(localStorage.getItem('amb_cart')||'[]');
 // Carts saved before the domain move hold dead-host images (amberra-jewelry.com/img/NUM.jpg) —
 // same mapping as api/products.js normImg.
 cart.forEach(x=>{const m=String(x.img||'').match(/amberra-?jewelry\.com\/img\/(\d+)\.(?:jpe?g|png)$/i);if(m)x.img='/images/products/'+m[1]+'.webp';});
 let drawerProductId=null;
+const CART_MAX_QTY=20;
+// How many of this piece may be in the cart: stock from the catalog, shared by all sizes.
+function cartMax(x){return x.max>0?x.max:CART_MAX_QTY;}
+function cartCount(id){return cart.reduce((s,x)=>s+(x.id===id?(x.qty||1):0),0);}
+function cartUsd(){return Math.round(cart.reduce((s,x)=>s+Number(x.price)*(x.qty||1),0)*100)/100;}
 function isInCart(id){return cart.some(x=>x.id===id)}
 function addToCart(id, size){
   const p=(typeof products!=='undefined'?products:[]).find(x=>x.id===id);
   if(!p||p.soldOut)return;
   const sz=size||'';
+  cart.forEach(x=>{if(p.slug&&x.id===p.slug)x.id=p.id;}); // carts saved with a slug id before 23.12
+  const max=p.stock>0?p.stock:0;
+  if(cartCount(id)>=cartMax({max}))return;
   const existing=cart.find(x=>x.id===id && (x.size||'')===sz);
   if(existing){existing.qty=(existing.qty||1)+1;}
-  else{cart.push({id:p.id,name:p.name,img:p.img,material:p.material,price:p.price,size:sz,qty:1});}
+  else{cart.push({id:p.id,name:p.name,img:p.img,material:p.material,price:p.price,size:sz,qty:1,max});}
   localStorage.setItem('amb_cart',JSON.stringify(cart));
   updateCartBadge();
   updateMobBadges();
@@ -162,7 +180,7 @@ function addToCartFromDrawer(){
 }
 function changeQty(idx,delta){
   const item=cart[idx];
-  if(!item)return;
+  if(!item||(delta>0&&cartCount(item.id)>=cartMax(item)))return;
   item.qty=(item.qty||1)+delta;
   if(item.qty<1){cart.splice(idx,1);}
   localStorage.setItem('amb_cart',JSON.stringify(cart));
@@ -219,7 +237,7 @@ function renderCart(){
           <div class="cart-qty">
             <button class="cart-qty-btn" onclick="changeQty(${i},-1)">−</button>
             <span class="cart-qty-num">${p.qty||1}</span>
-            <button class="cart-qty-btn" onclick="changeQty(${i},1)">+</button>
+            <button class="cart-qty-btn" onclick="changeQty(${i},1)"${cartCount(p.id)>=cartMax(p)?' disabled':''}>+</button>
             <button class="cart-item-rm" onclick="removeFromCart(${i})">✕</button>
           </div>
         </div>
@@ -228,16 +246,122 @@ function renderCart(){
   const total=cart.reduce((s,p)=>s+(p.price*(p.qty||1)),0);
   document.getElementById('cart-total').textContent=window.formatPrice?window.formatPrice(total):'$'+total;
   foot.style.display='block';
+  // index/shop have the crypto button in the markup, the other pages get it here.
+  if(!document.getElementById('cart-crypto-btn')){
+    foot.insertAdjacentHTML('beforeend','<button class="cart-checkout cart-crypto-btn" id="cart-crypto-btn" onclick="openCheckout(\'crypto\')">&#8383; Pay with Crypto</button>');
+  }
 }
-function checkoutCart(){
-  const names=cart.map(p=>p.name+(p.size?(' (Size '+p.size+')'):'')).join(', ');
+// ── CHECKOUT ───────────────────────────────────────────────────────────────
+// One form for both ways to order: 'request' (email to the shop, /api/order) and
+// 'crypto' (NOWPayments invoice, /api/create-payment). Prices and stock are checked on the server.
+const CO_TIMEOUT_MS=20000;
+const CO_ERR={
+  invalid_cart:'Something is wrong with your cart. Please remove the piece and add it again.',
+  invalid_customer:'Please check your name, email, WhatsApp number and address.',
+  sold_out:'This piece has just been sold. Please remove it from your cart:',
+  not_enough:'We do not have that many of this piece. Please reduce the quantity:',
+  price_changed:'The price has been updated. Please check the new total and confirm again.',
+  busy:'Too many attempts. Please try again in 10 minutes.',
+  timeout:'The request timed out. Please try again.',
+  other:'The order was not sent. Please try again or write to us on WhatsApp.'
+};
+let coMode='request';
+function checkoutCart(){openCheckout('request');}
+function openCryptoDisclaimer(){openCheckout('crypto');}
+function buildCheckout(){
+  const f=(id,label,type,ac)=>`<div class="fg"><label for="co-${id}">${label}</label><input type="${type}" id="co-${id}" autocomplete="${ac}" required></div>`;
+  document.body.insertAdjacentHTML('beforeend',`<div id="co-modal" role="dialog" aria-modal="true" aria-labelledby="co-title">
+    <form class="co-box" id="co-form" novalidate>
+      <button class="req-close" type="button" aria-label="Close" onclick="closeCheckout()">✕</button>
+      <h2 id="co-title">Your Order</h2>
+      <div class="co-sum" id="co-sum"></div>
+      <div class="co-total"><span>Total</span><strong id="co-total"></strong></div>
+      ${f('name','Your Name','text','name')}
+      ${f('phone','WhatsApp','tel','tel')}
+      ${f('email','Email','email','email')}
+      <div class="fg"><label for="co-address">Delivery Address</label><textarea id="co-address" autocomplete="street-address" required></textarea></div>
+      <div class="fg"><label for="co-note">Note (optional)</label><input type="text" id="co-note"></div>
+      <div id="co-crypto">
+        <p class="co-hint">You will go to the NOWPayments page to choose a coin and pay. The amount is charged in US dollars.</p>
+        <label class="crypto-disc-check"><input type="checkbox" id="co-agree"><span>I understand that all sales are final and no refunds will be issued</span></label>
+      </div>
+      <p class="co-hint" id="co-req">No payment now. We will contact you on WhatsApp to arrange payment and delivery.</p>
+      <p class="co-err" id="co-err" role="alert" hidden><span id="co-err-t"></span> <b id="co-err-i"></b></p>
+      <button class="cart-checkout" type="submit" id="co-send"></button>
+    </form></div>`);
+  document.getElementById('co-form').addEventListener('submit',e=>{e.preventDefault();submitCheckout();});
+  document.getElementById('co-modal').addEventListener('mousedown',e=>{if(e.target.id==='co-modal')closeCheckout();});
+}
+function coSend(busy){
+  const b=document.getElementById('co-send');
+  b.disabled=!!busy;
+  b.textContent=busy?'Sending…':coMode==='crypto'?'Continue to Payment':'Send Order';
+}
+function coError(code,item){
+  document.getElementById('co-err').hidden=!code;
+  document.getElementById('co-err-t').textContent=code?(CO_ERR[code]||CO_ERR.other):'';
+  document.getElementById('co-err-i').textContent=item||'';
+}
+function renderCheckout(){
+  const sum=document.getElementById('co-sum');
+  sum.replaceChildren(...cart.map(p=>{
+    const d=document.createElement('div');
+    d.textContent=p.name+(p.size?' · '+p.size:'')+((p.qty||1)>1?' × '+p.qty:'');
+    return d;
+  }));
+  const usd=cartUsd(),shown=window.formatPrice?window.formatPrice(usd):'$'+usd;
+  document.getElementById('co-total').textContent=coMode==='crypto'&&!shown.includes('$')?'$'+usd+' ('+shown+')':shown;
+}
+function openCheckout(mode){
+  if(!cart.length)return;
+  coMode=mode;
+  if(!document.getElementById('co-modal'))buildCheckout();
   closeCart();
-  openReq(names);
+  document.getElementById('co-crypto').hidden=mode!=='crypto';
+  document.getElementById('co-req').hidden=mode==='crypto';
+  document.getElementById('co-agree').checked=false;
+  coError('');coSend(false);renderCheckout();
+  document.getElementById('co-modal').classList.add('open');
+  document.getElementById('nav-shell').classList.add('nav-hidden');
+  document.body.style.overflow='hidden';
 }
+function closeCheckout(){
+  document.getElementById('co-modal').classList.remove('open');
+  document.getElementById('nav-shell').classList.remove('nav-hidden');
+  document.body.style.overflow='';
+}
+async function submitCheckout(){
+  const v=id=>document.getElementById('co-'+id).value.trim();
+  const customer={name:v('name'),phone:v('phone'),email:v('email'),address:v('address'),note:v('note')};
+  const bad=['name','phone','email','address'].find(k=>!customer[k]||!document.getElementById('co-'+k).checkValidity())
+    ||(customer.phone.replace(/\D/g,'').length<7?'phone':'');
+  if(bad){coError('invalid_customer');document.getElementById('co-'+bad).focus();return;}
+  const agree=document.getElementById('co-agree');
+  if(coMode==='crypto'&&!agree.checked){agree.focus();agree.closest('label').classList.add('need');return;}
+  coError('');coSend(true);
+  const id=/^\/id(\/|$)/.test(location.pathname);
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),CO_TIMEOUT_MS);
+  try{
+    const r=await fetch(coMode==='crypto'?'/api/create-payment':'/api/order',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
+      body:JSON.stringify({items:cart.map(p=>({id:p.id,qty:p.qty||1,size:p.size||''})),total:cartUsd(),customer,lang:id?'id':'en'})});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&d.orderId){
+      localStorage.setItem('amb_order',d.orderId);
+      location.href=d.invoiceUrl||(id?'/id':'')+'/thank-you?order='+encodeURIComponent(d.orderId);
+      return;
+    }
+    if(d.error==='price_changed'&&Array.isArray(d.prices)){
+      cart.forEach((p,i)=>{if(d.prices[i]>0)p.price=d.prices[i];});
+      localStorage.setItem('amb_cart',JSON.stringify(cart));renderCheckout();
+    }
+    coError(r.status===429?'busy':d.error||'other',d.item);
+  }catch(e){coError(e.name==='AbortError'?'timeout':'other');}
+  finally{clearTimeout(timer);}
+  coSend(false);
+}
+// Wise: the button is hidden in the cart until the Wise business page accepts payments again.
 window.cartWiseClick=function(){
-  const total=document.getElementById('cart-total');
-  const raw=(total?total.textContent:'').replace(/[^0-9.]/g,'');
-  const amt=parseFloat(raw)||0;
+  const amt=cartUsd(); // never parse the displayed total: /id/ shows rupiah
   const display=document.getElementById('wise-amount-display');
   if(display)display.textContent='$'+amt.toFixed(2);
   const openBtn=document.getElementById('wise-open-btn');
@@ -257,40 +381,6 @@ window.copyWiseAmount=function(btn){
     setTimeout(function(){btn.textContent='Copy Amount';},2000);
   });
 };
-window.openCryptoDisclaimer=function(){
-  var cb=document.getElementById('crypto-disc-cb');
-  var conf=document.getElementById('crypto-disc-confirm');
-  if(cb)cb.checked=false;
-  if(conf)conf.disabled=true;
-  var drop=document.getElementById('crypto-disclaimer-drop');
-  if(drop){drop.style.display='flex';}
-};
-window.closeCryptoDisclaimer=function(){
-  var drop=document.getElementById('crypto-disclaimer-drop');
-  if(drop){drop.style.display='none';}
-};
-async function payCrypto(btn){
-  const c=JSON.parse(localStorage.getItem('amb_cart')||'[]');
-  if(!c.length){alert('Your cart is empty.');return;}
-  const items=c.map(p=>({id:p.id,qty:p.qty||1,size:p.size||''}));
-  btn.disabled=true;
-  btn.innerHTML='CREATING INVOICE…';
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),12000);
-  try{
-    const r=await fetch('/api/create-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items}),signal:controller.signal});
-    clearTimeout(timer);
-    const data=await r.json();
-    if(data.invoiceUrl){window.location.href=data.invoiceUrl;}
-    else throw new Error(data.error||'Failed');
-  }catch(e){
-    clearTimeout(timer);
-    btn.disabled=false;
-    btn.innerHTML='&#8383; Pay with Crypto';
-    alert(e.name==='AbortError'?'Request timed out. Please try again.':'Payment error: '+e.message);
-  }
-}
-
 // ── WHOLESALE ──────────────────────────────────────────────────────────────
 function openWholesale(){
   document.getElementById('ws-modal-wrap').classList.add('open');

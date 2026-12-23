@@ -353,7 +353,9 @@ function productHTML(p, slug) {
   // then hand off to /shop which opens the drawer with ?added=1.
   const buyBtn = isSoldOut(p) ? `<button class="pp-cta" type="button" disabled>Out of stock</button>` : `<button class="pp-cta" type="button"
     onclick="ppAddCart(this)"
-    data-id="${esc(slug)}"
+    data-id="${esc(p.id)}"
+    data-slug="${esc(slug)}"
+    data-max="${p.stock > 0 ? p.stock : 0}"
     data-name="${esc(name)}"
     data-img="${esc(imgAbs)}"
     data-material="${esc(material)}"
@@ -656,7 +658,8 @@ function ppShare(btn){
 function ppSz(b){var g=b.closest('.pp-size');if(g)g.classList.remove('pp-size-need');b.parentNode.querySelectorAll('.pp-sz').forEach(function(x){x.classList.remove('sel');x.setAttribute('aria-pressed','false')});b.classList.add('sel');b.setAttribute('aria-pressed','true')}
 function ppAddCart(btn){
   try{
-    var id=btn.dataset.id||'';   // product slug — string id for dedup
+    var id=Number(btn.dataset.id);   // numeric catalog id: api/_order.js prices the cart by it
+    var max=Number(btn.dataset.max)||0;
     var name=btn.dataset.name||'';
     var img=btn.dataset.img||'';
     var material=btn.dataset.material||'';
@@ -665,9 +668,13 @@ function ppAddCart(btn){
     var grp=document.querySelector('.pp-sz-btns');
     if(grp&&!sz){var g=grp.closest('.pp-size');g.classList.add('pp-size-need');g.scrollIntoView({block:'center',behavior:'smooth'});return;}
     var cart=JSON.parse(localStorage.getItem('amb_cart')||'[]');
+    // carts saved before 23.12 hold the slug as id
+    cart.forEach(function(x){if(x.id===btn.dataset.slug)x.id=id;});
+    var have=cart.reduce(function(a,x){return a+(x.id===id?(x.qty||1):0)},0);
     var ex=cart.find(function(x){return x.id===id&&(x.size||'')===size;});
-    if(ex){ex.qty=(ex.qty||1)+1;}
-    else{cart.push({id:id,name:name,img:img,material:material,price:price,size:size,qty:1});}
+    if(max&&have>=max){ex=null;}
+    else if(ex){ex.qty=(ex.qty||1)+1;}
+    else{cart.push({id:id,name:name,img:img,material:material,price:price,size:size,qty:1,max:max});}
     localStorage.setItem('amb_cart',JSON.stringify(cart));
   }catch(e){}
   // ?added=1 makes app.js openCart() on load, so the buyer sees their item.

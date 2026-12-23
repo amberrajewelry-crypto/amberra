@@ -108171,5 +108171,65 @@
  ],
  "Worldwide shipping": [
   "runtime"
+ ],
+ "Your Order": [
+  "runtime"
+ ],
+ "Delivery Address": [
+  "runtime"
+ ],
+ "Note (optional)": [
+  "runtime"
+ ],
+ "You will go to the NOWPayments page to choose a coin and pay. The amount is charged in US dollars.": [
+  "runtime"
+ ],
+ "No payment now. We will contact you on WhatsApp to arrange payment and delivery.": [
+  "runtime"
+ ],
+ "Continue to Payment": [
+  "runtime"
+ ],
+ "Send Order": [
+  "runtime"
+ ],
+ "Sending…": [
+  "runtime"
+ ],
+ "Something is wrong with your cart. Please remove the piece and add it again.": [
+  "runtime"
+ ],
+ "Please check your name, email, WhatsApp number and address.": [
+  "runtime"
+ ],
+ "This piece has just been sold. Please remove it from your cart:": [
+  "runtime"
+ ],
+ "We do not have that many of this piece. Please reduce the quantity:": [
+  "runtime"
+ ],
+ "The price has been updated. Please check the new total and confirm again.": [
+  "runtime"
+ ],
+ "Too many attempts. Please try again in 10 minutes.": [
+  "runtime"
+ ],
+ "The request timed out. Please try again.": [
+  "runtime"
+ ],
+ "The order was not sent. Please try again or write to us on WhatsApp.": [
+  "runtime"
+ ],
+ "I understand that all sales are final and no refunds will be issued": [
+  "runtime"
+ ],
+ "Your Name": [
+  "runtime"
+ ],
+ "WhatsApp": [
+  "runtime"
+ ],
+ "Total": [
+  "runtime"
  ]
 }
