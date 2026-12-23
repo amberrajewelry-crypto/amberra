@@ -10,6 +10,7 @@ function attachSizes(products) {
     const x = EXTRA[p.rec];
     if (x && Array.isArray(x.sizes)) p.sizes = x.sizes;
     if (x && x.stock === 0) p.soldOut = true;
+    if (x && x.stock > 0) p.stock = x.stock; // cart quantity limit
   }
   return products;
 }
@@ -59,7 +60,7 @@ function normImgs(products) {
   return products;
 }
 
-function assignSlugs(products) {
+export function assignSlugs(products) {
   const seen = [];
   for (const p of products) {
     if (!p.name) continue;

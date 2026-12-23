@@ -90570,10 +90570,6 @@
   "wholesale.html",
   "live:/wholesale"
  ],
- "Select your pieces from 93 SKUs. Mix categories freely. Payment by bank transfer or PayPal.": [
-  "wholesale.html",
-  "live:/wholesale"
- ],
  "Ships Worldwide": [
   "wholesale.html",
   "live:/wholesale"
@@ -108136,9 +108132,6 @@
  "Orders are processed in Bali and ship within 3–5 business days via tracked international courier. Delivery to the US and Europe typically takes 10–16 business days. Express shipping is available on request, and delivery within Bali is included in the price. All orders arrive in our branded gift box with tissue paper, a care card, and your certificate of authenticity.": [
   "runtime"
  ],
- "We accept cryptocurrency payments and international bank transfers via SWIFT in any currency — USD, EUR, GBP, JPY, SGD and more. Transfers are processed through Wise, so your bank sends in your local currency and we receive in USD with no hidden conversion fees. We also accept PayPal and Apple Pay. All transactions are processed securely and encrypted.": [
-  "runtime"
- ],
  "Ring sizing is the single most common point of concern for customers buying jewelry online, and AMBERRA has developed a thorough approach to ensure a correct fit. The brand offers a full international size range from US 4 to US 12, with a conversion guide covering UK, EU and Japanese sizing systems available on the product pages. For customers uncertain of their size, AMBERRA recommends the paper-strip method: a narrow strip of paper wrapped around the finger at its widest point (typically the knuckle), marked at the overlap, and measured against the provided size chart.": [
   "runtime"
  ],
@@ -108171,5 +108164,99 @@
  ],
  "Worldwide shipping": [
   "runtime"
+ ],
+ "Your Order": [
+  "runtime"
+ ],
+ "Delivery Address": [
+  "runtime"
+ ],
+ "Note (optional)": [
+  "runtime"
+ ],
+ "You will go to the NOWPayments page to choose a coin and pay. The amount is charged in US dollars.": [
+  "runtime"
+ ],
+ "No payment now. We will contact you on WhatsApp to arrange payment and delivery.": [
+  "runtime"
+ ],
+ "Continue to Payment": [
+  "runtime"
+ ],
+ "Send Order": [
+  "runtime"
+ ],
+ "Sending…": [
+  "runtime"
+ ],
+ "Something is wrong with your cart. Please remove the piece and add it again.": [
+  "runtime"
+ ],
+ "Please check your name, email, WhatsApp number and address.": [
+  "runtime"
+ ],
+ "This piece has just been sold. Please remove it from your cart:": [
+  "runtime"
+ ],
+ "We do not have that many of this piece. Please reduce the quantity:": [
+  "runtime"
+ ],
+ "The price has been updated. Please check the new total and confirm again.": [
+  "runtime"
+ ],
+ "Too many attempts. Please try again in 10 minutes.": [
+  "runtime"
+ ],
+ "The request timed out. Please try again.": [
+  "runtime"
+ ],
+ "The order was not sent. Please try again or write to us on WhatsApp.": [
+  "runtime"
+ ],
+ "I understand that all sales are final and no refunds will be issued": [
+  "runtime"
+ ],
+ "Your Name": [
+  "runtime"
+ ],
+ "WhatsApp": [
+  "runtime"
+ ],
+ "Total": [
+  "runtime"
+ ],
+ "Select your pieces from 100+ SKUs. Mix categories freely. Payment by bank transfer.": [
+  "runtime"
+ ],
+ "Select your pieces from 93 SKUs. Mix categories freely. Payment by bank transfer.": [
+  "wholesale.html",
+  "live:/wholesale"
+ ],
+ "We accept cryptocurrency payments and international bank transfers via SWIFT in any currency — USD, EUR, GBP, JPY, SGD and more. Transfers are processed through Wise, so your bank sends in your local currency and we receive in USD with no hidden conversion fees. All transactions are processed securely and encrypted.": [
+  "runtime"
+ ],
+ "Thank You | AMBERRA": [
+  "thank-you.html"
+ ],
+ "Thank You": [
+  "thank-you.html"
+ ],
+ "Order number: <0></0>": [
+  "thank-you.html"
+ ],
+ "Questions? <0>Write to us on WhatsApp</0>": [
+  "thank-you.html"
+ ],
+ "Back to the shop": [
+  "thank-you.html"
+ ],
+ "Your order has been received. We will contact you on WhatsApp within 24 hours to confirm payment and delivery.": [
+  "thank-you.html"
+ ],
+ "If you paid with crypto, the network may need some time to confirm the payment. You do not need to pay again.": [
+  "thank-you.html"
+ ],
+ "Your AMBERRA order has been received.": [
+  "thank-you.html"
  ]
 }
