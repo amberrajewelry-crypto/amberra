@@ -11,7 +11,7 @@ const SUPPORTED = new Set(['en', ...LANGS]);
 const BOT = /bot|crawl|spider|slurp|bingpreview|lighthouse|pagespeed|facebookexternalhit|whatsapp|telegram|preview|headless/i;
 const ROOT_PAGES = new Set(['/', '/shop', '/rings', '/earrings', '/pendants', '/bracelets', '/chains', '/amber',
   '/amber-rings', '/artisan-jewelry', '/bali-jewelry', '/handmade-sterling-silver-jewelry',
-  '/sterling-silver-amber-jewelry', '/amber-jewellery-australia', '/contact', '/cookies', '/faq', '/journal',
+  '/sterling-silver-amber-jewelry', '/contact', '/cookies', '/faq', '/journal',
   '/our-story', '/privacy', '/services', '/shipping', '/stores', '/terms', '/tryon', '/wholesale']);
 const SECTION = /^\/(products|journal|collections|amber|shop)\/[a-z0-9-]+$/;
 

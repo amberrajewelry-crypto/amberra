@@ -1,8 +1,8 @@
-// currency.js — USD base on EN pages; rupiah (IDR) on /id/ pages; auto-AUD for Australian EN visitors.
+// currency.js — USD base on EN pages; rupiah (IDR) on /id/ pages.
 // DISPLAY ONLY: cart numeric base stays USD everywhere (amb_cart, data-price, crypto invoice).
 // A price node opts in by carrying data-usd="<usdInteger>"; JS-rendered surfaces call formatPrice.
 (function () {
-  var cur = 'USD', rate = 1;
+  var cur = 'USD';
   // Indonesian pages (/id/…) show rupiah: USD × market rate (frankfurter 10.12.2026), rounded
   // up to the next Rp 50.000 (prices end in 50.000 / 100.000, never 10.000–40.000). Same rule as
   // scripts/build-i18n.mjs, so static and JS prices match. Rate is fixed: review monthly.
@@ -11,16 +11,14 @@
   if (isId) { cur = 'IDR'; }
   var CFG = {
     USD: { locale: 'en-US', code: 'USD' },
-    IDR: { locale: 'id-ID', code: 'IDR' },
-    // en-US (not en-AU) so AUD renders the unambiguous "A$" symbol; en-AU would show a bare "$".
-    AUD: { locale: 'en-US', code: 'AUD' }
+    IDR: { locale: 'id-ID', code: 'IDR' }
   };
 
   window.getCurrency = function () { return cur; };
 
   window.formatPrice = function (usd) {
     var c = CFG[cur] || CFG.USD;
-    var v = cur === 'IDR' ? (Number(usd) > 0 ? Math.ceil(Number(usd) * IDR_RATE / IDR_STEP) * IDR_STEP : 0) : Number(usd) * rate;
+    var v = cur === 'IDR' ? (Number(usd) > 0 ? Math.ceil(Number(usd) * IDR_RATE / IDR_STEP) * IDR_STEP : 0) : Number(usd);
     return new Intl.NumberFormat(c.locale, {
       style: 'currency', currency: c.code, maximumFractionDigits: 0
     }).format(v);
@@ -39,13 +37,8 @@
   }
 
   window.initCurrency = function () {
-    if (isId) { apply(); return Promise.resolve(); }   // rupiah on /id/, never geo-switched
-    return (window.__geoP = window.__geoP || fetch('/api/geo', { priority: 'low' }).then(function (r) { return r.json(); })).then(function (g) {
-      if (!g || g.country !== 'AU') return;            // only AU switches to AUD, for now
-      return fetch('/api/rates', { priority: 'low' }).then(function (r) { return r.json(); }).then(function (rates) {
-        if (rates && rates.AUD > 0) { cur = 'AUD'; rate = rates.AUD; apply(); }
-      });
-    }).catch(function () { /* any failure → stay USD */ });
+    if (isId) apply();   // rupiah on /id/; EN prices are already USD in the HTML
+    return Promise.resolve();
   };
 
   if (document.readyState === 'loading') {

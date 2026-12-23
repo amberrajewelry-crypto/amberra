@@ -91,6 +91,12 @@ function platingPhrase(metal) {
     .replace(/Fine Silver/, 'fine silver').replace(/Rose Gold/, 'rose gold').replace(/Black Rhodium/, 'black rhodium')
     .replace(/Rhodium/, 'rhodium').replace(/(\d+K) Gold/, '$1 gold').replace(/^Gold/, 'gold') + ' plating';
 }
+// Per-piece story (data/descriptions.json, keyed by Airtable record id). Written from the
+// product photo and card data only; the short `desc` stays on cards and in meta tags.
+let STORIES = {};
+try { STORIES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'descriptions.json'), 'utf8')); } catch (e) { STORIES = {}; }
+const storyOf = (p) => STORIES[p.rec] || '';
+
 function aboutBlock(p) {
   const noun = ABOUT_NOUN[p.cat] || 'piece';
   const col = stoneColor(p);
@@ -104,7 +110,8 @@ function aboutBlock(p) {
   // Confirmed by Vladimir 09.12: pieces are made by AMBERRA's own craftsmen.
   const s4 = ' Handcrafted by AMBERRA artisans.';
   const s3 = hasAmber ? ' Amber is a natural material, so the tone and pattern of each stone differ slightly from the photo.' : '';
-  return `<div class="pp-about"><h2 class="pp-about-h">About this piece</h2><p>${esc(s1 + s2 + s3 + s4)}</p>`
+  const story = storyOf(p);
+  return `<div class="pp-about"><h2 class="pp-about-h">About this piece</h2>${story ? `<p>${esc(story)}</p>` : ''}<p>${esc(s1 + s2 + s3 + s4)}</p>`
     + `</div>` + infoBlock(/silver|925/i.test(metal));
 }
 
@@ -116,7 +123,7 @@ function infoBlock(isSilver) {
   return `<details class="pp-care"><summary class="pp-about-h">Care, shipping &amp; authenticity</summary><ul class="pp-info-l">`
     + `<li><strong>Care.</strong> Amber is soft and organic. Keep it away from perfumes, cosmetics, household chemicals, and prolonged direct sunlight. Clean with a soft, slightly damp cloth — never ultrasonic or steam cleaners. Store pieces separately in a pouch to avoid scratching.</li>`
     + `<li><strong>Authenticity.</strong> ${cert}</li>`
-    + `<li><strong>Shipping.</strong> Worldwide tracked shipping from Bali; the cost is agreed with our team. <a href="/shipping">Shipping &amp; Returns</a></li>`
+    + `<li><strong>Shipping.</strong> Delivery within Bali is included in the price; worldwide tracked shipping is agreed with our team. <a href="/shipping">Shipping &amp; Returns</a></li>`
     + `<li><strong>Returns.</strong> We accept returns within 14 days of delivery for items in original, unworn condition with all packaging. Custom-made and personalized pieces are not eligible for return.</li>`
     + `</ul></details>`;
 }
@@ -213,7 +220,7 @@ function sizeHTML(cat, props, have) {
   if (cat === 'earrings') return one('One size · fits all');
   return '';
 }
-const TRUST_HTML = `<ul class="pp-assure"><li>Worldwide shipping from Bali</li><li>14-day returns</li></ul>`;
+const TRUST_HTML = `<ul class="pp-assure"><li>Bali delivery included</li><li>Worldwide shipping</li><li>14-day returns</li></ul>`;
 
 // imgs comes as an array or as a Python-style list string "['/a.webp', '/b.webp']".
 function imgList(raw) {
@@ -281,7 +288,7 @@ function productHTML(p, slug) {
     '@type':    'Product',
     name,
     sku,
-    description: desc,
+    description: storyOf(p) || desc,
     image:       imgAbs ? [imgAbs, ...gallery.slice(1).map(g => SITE + g.split('?')[0])] : [],
     brand:       { '@type': 'Brand', name: 'AMBERRA' },
     material,
@@ -298,7 +305,7 @@ function productHTML(p, slug) {
       itemCondition:  'https://schema.org/NewCondition',
       url:            canonical,
       priceValidUntil: String(new Date().getFullYear() + 1) + '-12-31',
-      // No shippingDetails: shipping is not free, the cost is agreed per order (Vladimir 11.12).
+      // No shippingDetails: delivery in Bali is included in the price, abroad the cost is agreed per order (Vladimir 23.12).
       hasMerchantReturnPolicy: {
         '@type': 'MerchantReturnPolicy',
         applicableCountry: 'US',
@@ -602,7 +609,7 @@ ${SHARED.navHTML(p.cat)}
       <a class="pp-trust-item" href="/shipping">
         <svg class="pp-trust-ic" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 5"/><path d="M1 7l3 3 3-3"/></svg>
         <span class="pp-trust-t">14-Day Returns</span>
-        <span class="pp-trust-s">Shipping cost agreed with our team</span>
+        <span class="pp-trust-s">Bali delivery included in the price</span>
       </a>
     </div>
   </div>

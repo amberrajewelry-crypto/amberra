@@ -37,7 +37,7 @@ const urlOf = fp => {
 };
 
 const m1 = (h, re) => (h.match(re) || [])[1]?.trim();
-const AU_UK = /australia|jewellery-uk|united-kingdom/i; // pages allowed BE spelling
+const AU_UK = /jewellery-uk|united-kingdom/i; // pages allowed BE spelling
 
 const rows = [];
 for (const fp of files) {
@@ -52,9 +52,7 @@ for (const fp of files) {
   const noindex = /noindex/i.test(h);
   const hreflang = (h.match(/hreflang=/gi) || []).length;
   const canonOk = canon === BASE + (url === '/' ? '/' : url) || canon === BASE + url + '/';
-  const beSpell = !AU_UK.test(fp) && /\b(jewellery|colour|favourite)\b/i.test(
-    h.replace(/<a[^>]*australia[^<]*<\/a>/gi, '').replace(/hreflang=["']en-AU["'][^>]*/gi, '')
-  );
+  const beSpell = !AU_UK.test(fp) && /\b(jewellery|colour|favourite)\b/i.test(h);
   // photo-credits lists third-party photo titles verbatim (e.g. "Bali 044 - Ubud") — not our claims.
   const falseClaim = !/photo-credits/.test(fp) && /Blessing:'|Sacred Spring Ritual|Sun & Moon Ritual|handcrafted with sacred|Bali Temple Necklace|\bUbud\b/i.test(h);
   rows.push({ url, title, desc, titleLen: wlen(decode(title)), descLen: wlen(decode(desc)), canon, canonOk, h1n, og, jsonld, noindex, hreflang, beSpell, falseClaim });
