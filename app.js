@@ -103,7 +103,7 @@ function renderWishlist(){
             <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" fill="var(--amber)" stroke="var(--amber)"/></svg>
           </button>
         </div>
-        <button class="wish-add-cart" onclick="event.stopPropagation();addToCart(${p.id})">Add to Cart</button>
+        ${p.soldOut?'<button class="wish-add-cart" disabled>Out of stock</button>':`<button class="wish-add-cart" onclick="event.stopPropagation();addToCart(${p.id})">Add to Cart</button>`}
       </div>
     </div>`).join('');
 }
@@ -133,7 +133,7 @@ let drawerProductId=null;
 function isInCart(id){return cart.some(x=>x.id===id)}
 function addToCart(id, size){
   const p=(typeof products!=='undefined'?products:[]).find(x=>x.id===id);
-  if(!p)return;
+  if(!p||p.soldOut)return;
   const sz=size||'';
   const existing=cart.find(x=>x.id===id && (x.size||'')===sz);
   if(existing){existing.qty=(existing.qty||1)+1;}
