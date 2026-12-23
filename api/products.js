@@ -9,6 +9,7 @@ function attachSizes(products) {
   for (const p of products) {
     const x = EXTRA[p.rec];
     if (x && Array.isArray(x.sizes)) p.sizes = x.sizes;
+    if (x && x.stock === 0) p.soldOut = true;
   }
   return products;
 }

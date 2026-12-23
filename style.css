@@ -380,6 +380,8 @@ html:has(body.page-home),body.page-home{background:#1c1308}
 .pbadge.bestseller{background:var(--charcoal);color:var(--white)}
 .pbadge.new{background:var(--white);color:var(--black);border:1px solid var(--mist)}
 .pbadge.limited{background:transparent;color:var(--amber-ink);border:1px solid var(--amber)}
+.pbadge.sold-out{top:auto;bottom:8px;background:var(--white);color:var(--charcoal);border:1px solid var(--mist)}
+.wish-add-cart:disabled{opacity:.55;cursor:not-allowed}
 /* ── ACCOUNT MODAL ────────────────────────────────────────────────────── */
 #acc-modal{position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;background:rgba(12,12,12,.7);backdrop-filter:blur(8px)}
 #acc-modal.open{display:flex}

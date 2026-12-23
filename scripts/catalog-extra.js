@@ -54,4 +54,7 @@ function attachExtras(products) {
   return families;
 }
 
-module.exports = { attachExtras, variantLabel, EXTRA };
+// Sold out = the inventory count is exactly 0 (unknown stock stays purchasable).
+function isSoldOut(p) { const x = EXTRA[p.rec]; return !!x && x.stock === 0; }
+
+module.exports = { attachExtras, variantLabel, isSoldOut, EXTRA };

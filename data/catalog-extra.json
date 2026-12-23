@@ -225,7 +225,7 @@
  },
  "recAjDwyocVxwLujr": {
   "family": "Solar Eclipse",
-  "stock": 1,
+  "stock": 0,
   "sku": "720102",
   "inv": [
    "D064"
@@ -444,7 +444,7 @@
  },
  "recrlev8Zfog01are": {
   "family": "Eternal Spiral",
-  "stock": 1,
+  "stock": 0,
   "sku": "820930",
   "inv": [
    "D102"
@@ -455,7 +455,7 @@
  },
  "recNdo2EYg6rVZxXx": {
   "family": "Eternal Spiral",
-  "stock": 1,
+  "stock": 0,
   "sku": "821930",
   "inv": [
    "D094"
@@ -869,7 +869,7 @@
  },
  "recnEis9dHsUMM0jA": {
   "family": "Solar Thread",
-  "stock": 1,
+  "stock": 0,
   "sku": "921005 Б",
   "inv": [
    "A113"

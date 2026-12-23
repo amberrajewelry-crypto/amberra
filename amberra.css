@@ -260,6 +260,7 @@ body{padding-top:144px;background:var(--white);color:var(--black);font-family:va
 .pbadge.bestseller{background:var(--slate);color:var(--white)}
 .pbadge.new{background:var(--white);color:var(--slate);border:1px solid var(--mist)}
 .pbadge.limited{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.pbadge.sold-out{top:auto;bottom:8px;background:var(--white);color:var(--slate);border:1px solid var(--mist)}
 .pc-body{padding:18px 16px 22px}
 .pcat{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;display:block}
 .pname{font-family:var(--serif);font-size:17px;font-weight:400;margin-bottom:4px;line-height:1.2}

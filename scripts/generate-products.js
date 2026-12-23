@@ -6,7 +6,7 @@ const SHARED = require('./generate-categories.js'); // one header/footer for the
 const path = require('path');
 const nimg = require('./img-norm');
 const { reviewsFor } = require('./sample-reviews');
-const { attachExtras, variantLabel } = require('./catalog-extra');
+const { attachExtras, variantLabel, isSoldOut } = require('./catalog-extra');
 const { srcset } = nimg;
 const HERO_SIZES = '(max-width:900px) 92vw, 720px';
 const absImg = (i) => nimg(absImg0(i));
@@ -294,7 +294,7 @@ function productHTML(p, slug) {
       '@type':        'Offer',
       price:          String(price),
       priceCurrency:  'USD',
-      availability:   'https://schema.org/InStock',
+      availability:   `https://schema.org/${isSoldOut(p) ? 'OutOfStock' : 'InStock'}`,
       itemCondition:  'https://schema.org/NewCondition',
       url:            canonical,
       priceValidUntil: String(new Date().getFullYear() + 1) + '-12-31',
@@ -344,7 +344,7 @@ function productHTML(p, slug) {
 
   // Buy CTA → real add-to-cart into amb_cart (same store app.js drawer uses),
   // then hand off to /shop which opens the drawer with ?added=1.
-  const buyBtn = `<button class="pp-cta" type="button"
+  const buyBtn = isSoldOut(p) ? `<button class="pp-cta" type="button" disabled>Out of stock</button>` : `<button class="pp-cta" type="button"
     onclick="ppAddCart(this)"
     data-id="${esc(slug)}"
     data-name="${esc(name)}"
@@ -509,6 +509,7 @@ ${breadcrumbSchema}
 .pp-size{margin:4px 0 18px}.pp-size-need .pp-size-lbl{color:#A3271F}.pp-size-need .pp-size-head::after{content:'Please choose a size';order:2;font:400 12px/1 var(--sans);color:#A3271F}.pp-size-need .pp-size-guide{order:3}.pp-size-head{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}.pp-size-lbl{font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--black)}.pp-size-one{font:400 13px/1.4 var(--sans);color:var(--charcoal)}.pp-size-guide{margin-left:auto;font:400 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--charcoal);text-decoration:underline;text-underline-offset:3px}.pp-sz-btns{display:flex;flex-wrap:wrap;gap:8px}@media(max-width:600px){.pp-sz-btns{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}.pp-sz-btns .pp-sz{min-width:0;padding:0}}.pp-sz{min-width:48px;min-height:44px;padding:0 12px;border:1px solid var(--stone);background:#fff;color:var(--black);font:400 13px/1 var(--sans);cursor:pointer;transition:border-color .2s var(--ease-standard),background .2s var(--ease-standard),color .2s var(--ease-standard)}.pp-sz:hover{border-color:var(--black)}.pp-sz.sel{background:var(--black);border-color:var(--black);color:#fff}.pp-sz:disabled{color:var(--stone);border-color:var(--mist);background:#fff;text-decoration:line-through;cursor:not-allowed}.pp-sz:disabled:hover{border-color:var(--mist)}.pp-assure-a{display:block;text-decoration:none;color:inherit}.pp-assure{list-style:none;margin:12px 0 4px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font:400 12px/1.5 var(--sans);letter-spacing:.04em;color:var(--charcoal)}.pp-assure li{position:relative}.pp-assure li+li::before{content:'·';position:absolute;left:-11px}
 .pp-cta{display:block;width:100%;padding:15px;background:var(--charcoal);color:var(--white);font:400 12.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-align:center;border:none;cursor:pointer;transition:background .2s}
 .pp-cta:hover{background:var(--amber)}
+.pp-cta:disabled,.pp-cta:disabled:hover{background:var(--mist);color:var(--charcoal);cursor:not-allowed}
 .pp-cta-ghost{display:block;width:100%;padding:13px;background:transparent;color:var(--black);font:400 12.5px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;text-align:center;text-decoration:none;border:1px solid var(--mist);margin-top:8px;transition:border-color .2s,color .2s}
 .pp-cta-ghost:hover{border-color:var(--black);color:var(--black)}
 .pp-footer{text-align:center;padding:40px 32px 48px;margin-top:32px;background:linear-gradient(180deg,#33250f 0%,#56401a 50%,#7a5c22 100%);border-top:1px solid rgba(232,208,128,.35)}
@@ -828,7 +829,7 @@ async function loadProducts() {
 const STATIC_EAGER_CARDS = 4;
 function staticShopCard(p, i) {
   const name = displayName(p);
-  const badge = p.badge
+  const badge = isSoldOut(p) ? '<div class="pbadge sold-out">Out of stock</div>' : p.badge
     ? `<div class="pbadge ${esc(p.badge)}">${p.badge === 'bestseller' ? 'Best Seller' : p.badge === 'limited' ? 'Limited' : 'New'}</div>`
     : '';
   return `<a class="pc" data-cat="${esc(p.cat)}" href="/products/${esc(p.slug)}" style="text-decoration:none;color:inherit">
@@ -896,7 +897,7 @@ function ldProduct(p) {
     sku: 'AMB-' + String(p.id != null ? p.id : p.slug).padStart(4, '0'),
     brand: { '@type': 'Brand', name: 'AMBERRA' }, material: p.material || '925 Sterling Silver',
     offers: { '@type': 'Offer', url, priceCurrency: 'USD', price: String(p.price),
-      availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition' },
+      availability: `https://schema.org/${isSoldOut(p) ? 'OutOfStock' : 'InStock'}`, itemCondition: 'https://schema.org/NewCondition' },
   };
 }
 function injectItemListLd(relFile, list) {
@@ -971,9 +972,9 @@ async function main() {
   const withSlug = products.filter(p => p.slug);
   for (const p of withSlug) {
     const shown = new Set([p, ...(p._variants || []), ...(p._set || [])]);
-    const same = withSlug.filter(q => !shown.has(q) && q.cat === p.cat).slice(0, 4);
+    const same = withSlug.filter(q => !shown.has(q) && !isSoldOut(q) && q.cat === p.cat).slice(0, 4);
     if (same.length < 4) {
-      const pad = withSlug.filter(q => !shown.has(q) && q.cat !== p.cat && !same.includes(q)).slice(0, 4 - same.length);
+      const pad = withSlug.filter(q => !shown.has(q) && !isSoldOut(q) && q.cat !== p.cat && !same.includes(q)).slice(0, 4 - same.length);
       p._related = same.concat(pad);
     } else {
       p._related = same;

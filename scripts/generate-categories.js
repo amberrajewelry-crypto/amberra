@@ -615,6 +615,7 @@ function esc(str) {
 
 // MUST match generate-products.js so cards link to real product pages
 const { toSlug, assignSlugs } = require('./slug');
+const { isSoldOut } = require('./catalog-extra');
 
 
 function introHTML(paras, heading) {
@@ -659,7 +660,7 @@ function secondImg(p, mainAbs) {
  return '';
 }
 function cardHTML(p, i) {
- const badgeHTML = p.badge
+ const badgeHTML = isSoldOut(p) ? '<span class="pbadge sold-out">Out of stock</span>' : p.badge
  ? `<span class="pbadge ${esc(p.badge)}">${p.badge === 'bestseller' ? 'Bestseller' : p.badge === 'limited' ? 'Limited' : 'New'}</span>`
  : '';
  const img = absImg(p.img) || '';
@@ -707,7 +708,7 @@ function itemListSchema(id, name, url, products) {
  url: purl,
  brand: { '@type': 'Brand', name: 'AMBERRA' },
  image: p.img ? [absImg(p.img)] : [],
- offers: { '@type': 'Offer', priceCurrency: 'USD', price: String(p.price), availability: 'https://schema.org/InStock', url: purl }
+ offers: { '@type': 'Offer', priceCurrency: 'USD', price: String(p.price), availability: `https://schema.org/${isSoldOut(p) ? 'OutOfStock' : 'InStock'}`, url: purl }
  }
  };
  });
