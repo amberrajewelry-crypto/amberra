@@ -2,6 +2,7 @@
 // (underscore = not deployed as a function).
 import products from '../data/products.json';
 import EXTRA from '../data/catalog-extra.json';
+import PROMO from '../data/promo.json';
 import { esc } from './contact.js';
 import { assignSlugs } from './products.js';
 
@@ -46,6 +47,21 @@ export function priceCart(items) {
   return { total, lines, description };
 }
 
+// Seasonal code (data/promo.json, same values in app.js): one piece or several, never combined.
+// The total is rounded down to a whole dollar, so the discount is never below the promised one.
+export function applyPromo(cart, code, now = Date.now()) {
+  if (!code) return cart;
+  if (String(code).trim().toUpperCase() !== PROMO.code || now >= Date.parse(PROMO.ends)) return { error: 'promo_invalid' };
+  const pieces = cart.lines.reduce((s, l) => s + l.qty, 0);
+  const pct = pieces > 1 ? PROMO.many : PROMO.one;
+  const total = Math.floor(Math.round(cart.total * (100 - pct)) / 100);
+  return {
+    ...cart, total, subtotal: cart.total,
+    promo: { code: PROMO.code, pct, discount: Math.round((cart.total - total) * 100) / 100, gift: PROMO.gift ? PROMO.giftName : '' },
+    description: `${cart.description.slice(0, 440)} | ${PROMO.code} -${pct}%${PROMO.gift ? ' + candle' : ''}`,
+  };
+}
+
 export function readCustomer(c) {
   const f = (v, max) => String(v ?? '').trim().slice(0, max);
   const out = {
@@ -79,7 +95,10 @@ export function orderEmail({ orderId, cart, customer, payment, invoiceUrl }) {
     reply_to: customer.email,
     html: wrap('New order', [
       row('Order', esc(orderId)), row('Payment', `<strong>${esc(payment)}</strong>`),
-      row('Pieces', items), row('Total', `<strong>$${cart.total}</strong>`),
+      row('Pieces', items),
+      cart.promo ? row('Promo code', `${cart.promo.code}: −${cart.promo.pct}% (−$${cart.promo.discount} from $${cart.subtotal})`) : '',
+      cart.promo?.gift ? row('Gift', `<strong>${cart.promo.gift}</strong> (1 per order, delivery in Bali only)`) : '',
+      row('Total', `<strong>$${cart.total}</strong>`),
       row('Name', c.name), row('WhatsApp', c.phone), row('Email', c.email), row('Address', c.address),
       c.note ? row('Note', c.note) : '',
       invoiceUrl ? row('Invoice', `<a href="${esc(invoiceUrl, 500)}">${esc(invoiceUrl, 500)}</a>`) : '',
@@ -124,7 +143,8 @@ export async function mailOwner({ subject, html, reply_to }, idempotencyKey) {
 
 // Validates cart, customer and the total the buyer saw. Sends the error itself and returns null.
 export function readOrder(req, res) {
-  const cart = priceCart(req.body?.items);
+  const priced = priceCart(req.body?.items);
+  const cart = priced.error ? priced : applyPromo(priced, req.body?.promo);
   if (cart.error) { res.status(cart.error === 'invalid_cart' ? 400 : 409).json(cart); return null; }
   const customer = readCustomer(req.body?.customer);
   if (!customer) { res.status(400).json({ error: 'invalid_customer' }); return null; }

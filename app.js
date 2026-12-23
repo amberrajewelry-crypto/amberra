@@ -243,14 +243,113 @@ function renderCart(){
         </div>
       </div>
     </div>`).join('');
-  const total=cart.reduce((s,p)=>s+(p.price*(p.qty||1)),0);
-  document.getElementById('cart-total').textContent=window.formatPrice?window.formatPrice(total):'$'+total;
+  document.getElementById('cart-total').textContent=promoSums().shown;
+  renderPromo(foot);
   foot.style.display='block';
   // index/shop have the crypto button in the markup, the other pages get it here.
   if(!document.getElementById('cart-crypto-btn')){
     foot.insertAdjacentHTML('beforeend','<button class="cart-checkout cart-crypto-btn" id="cart-crypto-btn" onclick="openCheckout(\'crypto\')">&#8383; Pay with Crypto</button>');
   }
 }
+// ── PROMO ── same values as data/promo.json (checked by tests/promo.test.mjs); the server recounts.
+const PROMO={code:'SUNWISH',ends:'2027-01-11T00:00:00+08:00',one:15,many:20,gift:true};
+const PROMO_DELAY_MS=9000,PROMO_RETRY_MS=2000,PROMO_REPEAT_MS=7*864e5,PROMO_IDR_STEP=10000;
+function promoLive(){return Date.now()<Date.parse(PROMO.ends);}
+function promoOn(){return promoLive()&&localStorage.getItem('amb_promo')===PROMO.code;}
+let promoOpen=false;
+// usd = what the server charges; shown/sub/off = the same sums in the page currency.
+function promoSums(){
+  const sub=cartUsd(),n=cart.reduce((s,x)=>s+(x.qty||1),0);
+  const val=window.priceValue||Number,fmt=window.formatMoney||(v=>'$'+v);
+  if(!n||!promoOn())return {n,pct:0,usd:sub,shown:fmt(val(sub))};
+  const pct=n>1?PROMO.many:PROMO.one;
+  const cut=(v,step)=>Math.floor(Math.round(v*(100-pct))/100/step)*step;
+  const v=val(sub),t=cut(v,val(1)>1?PROMO_IDR_STEP:1);
+  return {n,pct,usd:cut(sub,1),shown:fmt(t),sub:fmt(v),off:'−'+fmt(v-t),zero:fmt(0)};
+}
+function promoRows(s){
+  return `<div class="pr-row"><span>Subtotal</span><span>${s.sub}</span></div>
+    <div class="pr-row pr-off"><span>${s.n>1?'20% discount':'15% discount'}</span><span>${s.off}</span></div>`+
+    (PROMO.gift?`<div class="pr-row pr-off"><span>Candle as a gift</span><span>${s.zero}</span></div><p class="pr-note">One candle per order, delivery in Bali, while stocks last.</p>`:'');
+}
+function renderPromo(foot){
+  let el=document.getElementById('cart-promo');
+  if(!promoLive()){if(el)el.remove();return;}
+  if(!el){
+    el=document.createElement('div');el.id='cart-promo';
+    foot.insertBefore(el,foot.querySelector('.cart-total-row'));
+  }
+  const s=promoSums();
+  if(s.pct){
+    el.innerHTML=`<div class="pr-row pr-code"><span><span>Promo code</span> <b translate="no">${PROMO.code}</b></span><button type="button" class="pr-link" onclick="setPromo('')">Remove</button></div>`+promoRows(s)+
+      (s.n===1?'<p class="pr-hint">Add one more piece and get 20% off everything</p>':'');
+    return;
+  }
+  el.innerHTML=`<button type="button" class="pr-toggle" aria-expanded="${promoOpen}" aria-controls="pr-form"><span>Promo code</span><span aria-hidden="true">${promoOpen?'−':'+'}</span></button>
+    <form id="pr-form" class="pr-form"${promoOpen?'':' hidden'}><input id="pr-input" aria-label="Promo code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"><button type="submit">Apply</button></form>
+    <p class="pr-err" role="alert" hidden>This code is not valid</p>`;
+  el.querySelector('.pr-toggle').onclick=()=>{promoOpen=!promoOpen;renderPromo(foot);if(promoOpen)document.getElementById('pr-input').focus();};
+  el.querySelector('form').onsubmit=e=>{e.preventDefault();if(!setPromo(document.getElementById('pr-input').value||'-'))el.querySelector('.pr-err').hidden=false;};
+}
+function setPromo(code){
+  const ok=promoLive()&&code.trim().toUpperCase()===PROMO.code;
+  if(code&&!ok)return false;
+  if(ok)localStorage.setItem('amb_promo',PROMO.code);else localStorage.removeItem('amb_promo');
+  promoOpen=false;
+  if(document.getElementById('cart-foot'))renderCart();
+  return ok;
+}
+function promoEsc(e){if(e.key==='Escape')closePromo();}
+function closePromo(){
+  const el=document.getElementById('promo-pop');
+  if(el)el.remove();
+  document.removeEventListener('keydown',promoEsc);
+}
+function showPromo(){
+  localStorage.setItem('amb_promo_seen',Date.now());
+  document.body.insertAdjacentHTML('beforeend',`<div id="promo-pop" role="dialog" aria-labelledby="pp-title">
+    <div class="pp-card">
+      <img class="pp-img" src="/images/promo/new-year-candle.webp" width="800" height="1000" alt="AMBERRA candle with orange, cinnamon and star anise">
+      <div class="pp-txt">
+        <h2 id="pp-title">New Year’s Gift</h2>
+        <div class="pp-nums"><div><b>−15%</b><span>one piece</span></div><div><b>−20%</b><span>two or more pieces</span></div></div>
+        <p class="pp-gift">and a candle as a gift</p>
+        <button type="button" class="pp-btn" id="pp-use">Use code SUNWISH</button>
+        <p class="pp-terms">Until January 10. Discounts do not combine. One candle per order, delivery in Bali, while stocks last.</p>
+      </div>
+      <button type="button" class="pp-x" aria-label="Close" onclick="closePromo()">✕</button>
+    </div></div>`);
+  const pop=document.getElementById('promo-pop'),use=document.getElementById('pp-use');
+  pop.addEventListener('mousedown',e=>{if(e.target===pop)closePromo();});
+  document.addEventListener('keydown',promoEsc);
+  use.onclick=()=>{
+    setPromo(PROMO.code);
+    if(cart.length){closePromo();openCart();return;}
+    pop.querySelector('.pp-gift').textContent='The code is applied. You will see the discount in your cart.';
+    use.textContent='Choose a Piece';
+    use.onclick=()=>{location.href=(document.documentElement.lang==='id'?'/id':'')+'/shop';};
+  };
+}
+(function initPromo(){
+  if(!promoLive())return;
+  const u=new URL(location.href);
+  if((u.searchParams.get('code')||'').toUpperCase()===PROMO.code){ // link from Instagram or a QR card
+    setPromo(PROMO.code);u.searchParams.delete('code');history.replaceState(history.state,'',u);
+  }
+  if(/\/(thank-you|wholesale|privacy|terms|cookie)/.test(location.pathname))return;
+  if(promoOn()||Date.now()-Number(localStorage.getItem('amb_promo_seen')||0)<PROMO_REPEAT_MS)return;
+  // Wait for a free screen: cookie bar answered, no cart, form or menu open.
+  const busy=()=>{
+    const ck=document.getElementById('cookie-overlay');
+    return document.hidden||(ck&&ck.getClientRects().length)||document.body.style.overflow==='hidden'
+      ||document.querySelector('.open:is(#cart-panel,#wish-panel,#co-modal,#req-modal,#mob-nav-drawer,#quiz-modal,#size-guide,.chat-pop)');
+  };
+  setTimeout(function wait(){
+    if(promoOn())return;
+    if(busy()){setTimeout(wait,PROMO_RETRY_MS);return;}
+    showPromo();
+  },PROMO_DELAY_MS);
+})();
 // ── CHECKOUT ───────────────────────────────────────────────────────────────
 // One form for both ways to order: 'request' (email to the shop, /api/order) and
 // 'crypto' (NOWPayments invoice, /api/create-payment). Prices and stock are checked on the server.
@@ -261,6 +360,7 @@ const CO_ERR={
   sold_out:'This piece has just been sold. Please remove it from your cart:',
   not_enough:'We do not have that many of this piece. Please reduce the quantity:',
   price_changed:'The price has been updated. Please check the new total and confirm again.',
+  promo_invalid:'This promo code is no longer valid. Please check the new total and confirm again.',
   busy:'Too many attempts. Please try again in 10 minutes.',
   timeout:'The request timed out. Please try again.',
   other:'The order was not sent. Please try again or write to us on WhatsApp.'
@@ -311,7 +411,8 @@ function renderCheckout(){
     d.textContent=p.name+(p.size?' · '+p.size:'')+((p.qty||1)>1?' × '+p.qty:'');
     return d;
   }));
-  const usd=cartUsd(),shown=window.formatPrice?window.formatPrice(usd):'$'+usd;
+  const s=promoSums(),usd=s.usd,shown=s.shown;
+  if(s.pct)sum.insertAdjacentHTML('beforeend','<div class="co-promo">'+promoRows(s)+'</div>');
   document.getElementById('co-total').textContent=coMode==='crypto'&&!shown.includes('$')?'$'+usd+' ('+shown+')':shown;
 }
 function openCheckout(mode){
@@ -345,7 +446,7 @@ async function submitCheckout(){
   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),CO_TIMEOUT_MS);
   try{
     const r=await fetch(coMode==='crypto'?'/api/create-payment':'/api/order',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
-      body:JSON.stringify({items:cart.map(p=>({id:p.id,qty:p.qty||1,size:p.size||''})),total:cartUsd(),customer,lang:id?'id':'en'})});
+      body:JSON.stringify({items:cart.map(p=>({id:p.id,qty:p.qty||1,size:p.size||''})),total:promoSums().usd,promo:promoOn()?PROMO.code:'',customer,lang:id?'id':'en'})});
     const d=await r.json().catch(()=>({}));
     if(r.ok&&d.orderId){
       localStorage.setItem('amb_order',d.orderId);
@@ -356,6 +457,7 @@ async function submitCheckout(){
       cart.forEach((p,i)=>{if(d.prices[i]>0)p.price=d.prices[i];});
       localStorage.setItem('amb_cart',JSON.stringify(cart));renderCheckout();
     }
+    if(d.error==='promo_invalid'){setPromo('');renderCheckout();}
     coError(r.status===429?'busy':d.error||'other',d.item);
   }catch(e){coError(e.name==='AbortError'?'timeout':'other');}
   finally{clearTimeout(timer);}

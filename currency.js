@@ -24,6 +24,17 @@
     }).format(v);
   };
 
+  // Numeric amount in the page currency, and a formatter for sums already in it (cart promo).
+  window.priceValue = function (usd) {
+    return cur === 'IDR' ? Math.ceil(Number(usd) * IDR_RATE / IDR_STEP) * IDR_STEP : Number(usd);
+  };
+  window.formatMoney = function (v) {
+    var c = CFG[cur] || CFG.USD;
+    return new Intl.NumberFormat(c.locale, {
+      style: 'currency', currency: c.code, maximumFractionDigits: 0
+    }).format(v);
+  };
+
   // Reformat every static price node that declares its USD value, then re-render any
   // JS-driven surfaces present. Idempotent: always derives from data-usd, never from text.
   function apply() {
