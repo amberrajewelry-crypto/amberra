@@ -86,6 +86,14 @@ function pick(seed, arr) { let h = 0; for (let i = 0; i < seed.length; i++) h = 
 // No marketing claims that the source table does not state.
 const ABOUT_NOUN = { rings: 'ring', earrings: 'pair of earrings', pendants: 'pendant', bracelets: 'bracelet', chains: 'chain' };
 function stoneColor(p) { return (((p.props && p.props.Stone) || '').split(' · ')[1] || '').trim(); }
+// Green and blue Baltic amber is toned, not a natural color (Vladimir 24.12): say so on the piece itself.
+const TONED_RE = /\b(green|blue)\b/i;
+const isToned = (p) => TONED_RE.test(stoneColor(p));
+function stoneText(p, col) {
+  if (!col) return 'Baltic amber';
+  if (isToned(p)) return `genuine Baltic amber, toned ${col.toLowerCase().replace(' marble', '')}`;
+  return `Baltic amber in ${col === 'Mix' ? 'a mix of colors' : `a ${col.toLowerCase()} tone`}`;
+}
 function platingPhrase(metal) {
   const m = String(metal || '').replace(/^925 Sterling Silver,?\s*/i, '');
   if (!m) return '';
@@ -106,7 +114,7 @@ function aboutBlock(p) {
   const hasAmber = /amber/i.test(p.material || '');
   const plating = platingPhrase(metal);
   const s1 = hasAmber
-    ? `${p.name} is a ${noun} set with Baltic amber${col ? ` in a ${col === 'Mix' ? 'mix of' : ''}${col === 'Mix' ? ' colors' : col.toLowerCase() + ' tone'}` : ''}.`
+    ? `${p.name} is a ${noun} set with ${stoneText(p, col)}.`
     : `${p.name} is a ${noun} without stones.`;
   const s2 = /925/.test(metal) ? ` The metal is 925 sterling silver${plating ? ' with ' + plating : ''}.` : '';
   // Confirmed by Vladimir 09.12: pieces are made by AMBERRA's own craftsmen.
@@ -349,7 +357,7 @@ function productHTML(p, slug) {
   const refNo = sku;
   const passport = [...(refNo ? [['Ref.', refNo]] : []), ['Designed in', 'Bali']];
   const propsHTML = [...passport, ...Object.entries(props || {})].map(([k, v]) =>
-    `<div class="pp-prop"><span class="pp-pk">${esc(k)}</span><span class="pp-pv">${esc(v)}</span></div>`
+    `<div class="pp-prop"><span class="pp-pk">${esc(k)}</span><span class="pp-pv">${esc(k === 'Stone' && isToned(p) ? `${v} (toned)` : v)}</span></div>`
   ).join('');
 
   // Secondary actions under Add to Cart: gift, consultation (WhatsApp, prefilled), share.
@@ -602,6 +610,7 @@ ${SHARED.navHTML(p.cat)}
     <hr class="pp-divider">
     <p class="pp-desc">${esc(desc)}</p>
     ${aboutBlock(p)}
+    ${cat === 'rings' && /amber/i.test(material || '') ? `<p class="pp-colorhub"><a href="/amber-rings" style="color:#8A6D0F;text-decoration:none;border-bottom:1px solid currentColor">See all amber rings →</a></p>` : ''}
     ${liveAmberColor(p) ? `<p class="pp-colorhub"><a href="/amber/${liveAmberColor(p)}" style="color:#8A6D0F;text-decoration:none;border-bottom:1px solid currentColor">Explore all ${liveAmberColor(p)} amber →</a></p>` : ''}
     ${propsHTML ? `<div class="pp-props">${propsHTML}</div>` : ''}
     <a class="pp-cta-ghost" href="/shop?cat=${esc(cat)}">View All ${esc(catLabel)}</a>

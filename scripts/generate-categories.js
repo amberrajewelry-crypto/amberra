@@ -905,10 +905,13 @@ ${faq || ''}
 ${links || ''}`;
 }
 
+// Amber-first ring page: linked wherever amber is browsed by type, otherwise Google sees it as an orphan.
+const AMBER_RINGS_LINK = [[`/${AMBER_RINGS.slug}`, AMBER_RINGS.label]];
+
 function typePage(slug, cat, products) {
  const url = `${SITE}/${slug}`;
  const links = linksBlock('Shop amber by color',
- [...LIVE_COLORS].map(c => [`/amber/${c}`, COLORS[c].label]).concat([['/amber', 'All Amber Jewelry'], [`/${SILVER.slug}`, 'Sterling Silver Amber']]));
+ [...LIVE_COLORS].map(c => [`/amber/${c}`, COLORS[c].label]).concat([...(slug === 'rings' ? AMBER_RINGS_LINK : []), ['/amber', 'All Amber Jewelry'], [`/${SILVER.slug}`, 'Sterling Silver Amber']]));
  const schema = { '@context': 'https://schema.org', '@graph': [
  { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, isPartOf: { '@id': `${SITE}/#website` }, inLanguage: 'en', publisher: { '@id': `${SITE}/#organization` }, name: cat.metaTitle, description: cat.metaDesc,
  breadcrumb: breadcrumb([{name:'Home',url:SITE},{name:cat.label,url}]) },
@@ -922,7 +925,7 @@ function typePage(slug, cat, products) {
 function colorPage(colorKey, color, products) {
  const url = `${SITE}/amber/${colorKey}`;
  const links = linksBlock('Shop amber by type',
- Object.keys(TYPES).map(t => [`/${t}`, TYPES[t].label]).concat([['/amber', 'All Amber Jewelry'], [`/${SILVER.slug}`, 'Sterling Silver Amber']]));
+ Object.keys(TYPES).map(t => [`/${t}`, TYPES[t].label]).concat([...AMBER_RINGS_LINK, ['/amber', 'All Amber Jewelry'], [`/${SILVER.slug}`, 'Sterling Silver Amber']]));
  const schema = { '@context': 'https://schema.org', '@graph': [
  { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, isPartOf: { '@id': `${SITE}/#website` }, inLanguage: 'en', publisher: { '@id': `${SITE}/#organization` }, name: color.metaTitle, description: color.metaDesc,
  breadcrumb: breadcrumb([{name:'Home',url:SITE},{name:'Amber',url:`${SITE}/amber`},{name:color.label,url}]) },
@@ -952,7 +955,7 @@ function orderBy(products, key) {
 function hubPage(products, colorCounts) {
  const url = `${SITE}/amber`;
  const typeLinks = linksBlock('Shop amber by type',
- Object.keys(TYPES).map(t => [`/${t}`, TYPES[t].label]).concat([[`/${SILVER.slug}`, 'Sterling Silver Amber']]));
+ Object.keys(TYPES).map(t => [`/${t}`, TYPES[t].label]).concat([...AMBER_RINGS_LINK, [`/${SILVER.slug}`, 'Sterling Silver Amber']]));
  const colorLinks = linksBlock('Shop amber by color',
  Object.keys(COLORS).filter(c => (colorCounts[c] || 0) >= MIN_SKU).map(c => [`/amber/${c}`, COLORS[c].label]));
  const schema = { '@context': 'https://schema.org', '@graph': [
@@ -972,7 +975,7 @@ function hubPage(products, colorCounts) {
 function metalPage(products) {
  const url = `${SITE}/${SILVER.slug}`;
  const links = linksBlock('Shop amber by type',
- Object.keys(TYPES).map(t => [`/${t}`, TYPES[t].label]).concat([['/amber', 'All Amber Jewelry']]));
+ Object.keys(TYPES).map(t => [`/${t}`, TYPES[t].label]).concat([...AMBER_RINGS_LINK, ['/amber', 'All Amber Jewelry']]));
  const schema = { '@context': 'https://schema.org', '@graph': [
  { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, isPartOf: { '@id': `${SITE}/#website` }, inLanguage: 'en', publisher: { '@id': `${SITE}/#organization` }, name: SILVER.metaTitle, description: SILVER.metaDesc,
  breadcrumb: breadcrumb([{name:'Home',url:SITE},{name:'Amber',url:`${SITE}/amber`},{name:SILVER.label,url}]) },
@@ -1029,7 +1032,7 @@ function pillarPage(products) {
  const url = `${SITE}/${HANDMADE.slug}`;
  const links = linksBlock('Shop by type',
  Object.keys(TYPES).map(t => [`/${t}`, TYPES[t].label])
- .concat([['/amber', 'All Amber Jewelry'], [`/${SILVER.slug}`, 'Sterling Silver Amber']]));
+ .concat([...AMBER_RINGS_LINK, ['/amber', 'All Amber Jewelry'], [`/${SILVER.slug}`, 'Sterling Silver Amber']]));
  const schema = { '@context': 'https://schema.org', '@graph': [
  { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, isPartOf: { '@id': `${SITE}/#website` }, inLanguage: 'en', publisher: { '@id': `${SITE}/#organization` }, name: HANDMADE.metaTitle, description: HANDMADE.metaDesc,
  breadcrumb: breadcrumb([{name:'Home',url:SITE},{name:'Shop',url:`${SITE}/shop`},{name:HANDMADE.label,url}]) },
