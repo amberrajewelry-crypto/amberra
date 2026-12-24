@@ -1308,6 +1308,8 @@ function ckClose(){
 function ckAccept(){
   localStorage.setItem('ck_choice','accepted');
   ckClose();
+  // Google Tag Manager, Analytics and Clarity: loader in <head> waits for this consent
+  if(window.ambTrack)window.ambTrack();
   // Init PostHog analytics now that user has consented
   if(window.posthog && typeof posthog._i!=='undefined' && !posthog.__loaded){
     posthog.init('phc_UqL7ychAdg6sU0vOBr2z8ACypL6NgvRUKQ9u9If99Il',{

@@ -274,7 +274,7 @@ const ARTISAN = {
  ]
 };
 
-// Amber-first ring spoke (targets "amber rings" 1900). Same 20 rings as /rings,
+// Amber-first ring spoke (targets "amber rings" 1900). Same 36 rings as /rings,
 // but framed by the stone rather than the metal — /rings leads on "sterling silver
 // rings" (74000), this leads on "amber rings". Differentiated copy + self-canonical.
 const AMBER_RINGS = {
@@ -282,7 +282,7 @@ const AMBER_RINGS = {
  label: 'Amber Rings',
  h1: 'Amber Rings in Sterling Silver',
  metaTitle: 'Amber Rings — Natural Baltic Amber in 925 Silver | AMBERRA',
- metaDesc: 'Natural Baltic amber rings, hand-set in 925 sterling silver by our artisans. Cherry, cognac, green & honey amber. US sizes 5–9, free returns.',
+ metaDesc: 'Natural Baltic amber rings, hand-set in 925 sterling silver by our artisans. Cherry, cognac, green & honey amber. US sizes 5–9, certificate included.',
  intro: [
  'An amber ring is the most personal way to wear Baltic amber — a single natural stone, warm against the skin, framed in hand-worked 925 sterling silver. Because the amber is genuine, no two AMBERRA rings are the same: the color runs from deep cherry and cognac to golden honey, green and rare blue.',
  'Choose a bold cocktail stone or a fine everyday band. Every ring is set by hand by our artisans, comes in US sizes 5–9, and ships with a certificate of authenticity.'
@@ -839,7 +839,7 @@ function shell({ metaTitle, metaDesc, canonical, schema, activeSlug, ogImage }, 
  return `<!DOCTYPE html>
 <html lang="en">
 <head>
-<script>/* GTM (+gtag): events queue now, scripts load after load+idle or first interaction */(function(w,d){w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var done=0;function add(s){var j=d.createElement('script');j.async=true;j.src=s;d.head.appendChild(j)}function go(){if(done)return;done=1;add('https://www.googletagmanager.com/gtm.js?id=GTM-PJ5682RJ');add('https://www.googletagmanager.com/gtag/js?id=G-EDNK88SKWD')}function later(){setTimeout(function(){'requestIdleCallback' in w?requestIdleCallback(go,{timeout:2000}):go()},15000)}if(d.readyState==='complete')later();else w.addEventListener('load',later);['pointerdown','keydown','scroll','touchstart'].forEach(function(e){w.addEventListener(e,go,{once:true,passive:true})});})(window,document);</script>
+<script>/* GTM (+gtag): loads only after cookie consent (ck_choice=accepted) */(function(w,d){w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var done=0;function add(s){var j=d.createElement('script');j.async=true;j.src=s;d.head.appendChild(j)}function go(){if(done)return;done=1;add('https://www.googletagmanager.com/gtm.js?id=GTM-PJ5682RJ');add('https://www.googletagmanager.com/gtag/js?id=G-EDNK88SKWD')}w.ambTrack=go;var ok=0;try{ok=localStorage.getItem('ck_choice')==='accepted'}catch(e){}if(!ok)return;function later(){setTimeout(function(){'requestIdleCallback' in w?requestIdleCallback(go,{timeout:2000}):go()},15000)}if(d.readyState==='complete')later();else w.addEventListener('load',later);['pointerdown','keydown','scroll','touchstart'].forEach(function(e){w.addEventListener(e,go,{once:true,passive:true})});})(window,document);</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EDNK88SKWD');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -870,7 +870,6 @@ function shell({ metaTitle, metaDesc, canonical, schema, activeSlug, ogImage }, 
 <link rel="stylesheet" href="/style.css?v=${ASSET_V}">
 </head>
 <body class="page-light page-cat">
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PJ5682RJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <canvas id="particles-canvas"></canvas>
 ${mobNavHTML()}
 ${navHTML(activeSlug)}

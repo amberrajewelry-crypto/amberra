@@ -112,19 +112,24 @@ function aboutBlock(p) {
   const s3 = hasAmber ? ' Amber is a natural material, so the tone and pattern of each stone differ slightly from the photo.' : '';
   const story = storyOf(p);
   return `<div class="pp-about"><h2 class="pp-about-h">About this piece</h2>${story ? `<p>${esc(story)}</p>` : ''}<p>${esc(s1 + s2 + s3 + s4)}</p>`
-    + `</div>` + infoBlock(/silver|925/i.test(metal));
+    + `</div>` + infoBlock({ isSilver: /silver|925/i.test(metal), hasAmber, isEarring: p.cat === 'earrings' });
 }
 
 // Policy copy taken verbatim from faq.html (care, returns) and services.html (certificate).
 // ponytail: duplicated text — if those pages change, update here.
-function infoBlock(isSilver) {
-  const cert = 'Each piece ships with a signed certificate verifying genuine natural Baltic amber'
-    + (isSilver ? ', hand-set in 925 sterling silver.' : '.');
+const AMBER_CARE = 'Amber is soft and organic. Keep it away from perfumes, cosmetics, household chemicals, and prolonged direct sunlight. Clean with a soft, slightly damp cloth — never ultrasonic or steam cleaners. Store pieces separately in a pouch to avoid scratching.';
+const SILVER_CARE = 'Keep silver away from perfumes, cosmetics, chlorine and household chemicals. Clean it with a soft, dry cloth and store it separately in a pouch to slow tarnishing and avoid scratches.';
+const RETURNS_COPY = 'We accept returns within 14 days of delivery for items in original, unworn condition with all packaging. Custom-made and personalized pieces are not eligible for return.';
+const RETURNS_EARRINGS = 'Earrings cannot be returned for hygiene reasons unless they arrive defective. If yours do, contact us within 48 hours of delivery for a replacement or full refund.';
+function infoBlock({ isSilver, hasAmber, isEarring }) {
+  const cert = hasAmber
+    ? 'Each piece ships with a signed certificate verifying genuine natural Baltic amber' + (isSilver ? ', hand-set in 925 sterling silver.' : '.')
+    : 'This piece is made of 925 sterling silver and has no stones.';
   return `<details class="pp-care"><summary class="pp-about-h">Care, shipping &amp; authenticity</summary><ul class="pp-info-l">`
-    + `<li><strong>Care.</strong> Amber is soft and organic. Keep it away from perfumes, cosmetics, household chemicals, and prolonged direct sunlight. Clean with a soft, slightly damp cloth — never ultrasonic or steam cleaners. Store pieces separately in a pouch to avoid scratching.</li>`
+    + `<li><strong>Care.</strong> ${hasAmber ? AMBER_CARE : SILVER_CARE}</li>`
     + `<li><strong>Authenticity.</strong> ${cert}</li>`
     + `<li><strong>Shipping.</strong> Delivery within Bali is included in the price; worldwide tracked shipping is agreed with our team. <a href="/shipping">Shipping &amp; Returns</a></li>`
-    + `<li><strong>Returns.</strong> We accept returns within 14 days of delivery for items in original, unworn condition with all packaging. Custom-made and personalized pieces are not eligible for return.</li>`
+    + `<li><strong>Returns.</strong> ${isEarring ? RETURNS_EARRINGS : RETURNS_COPY}</li>`
     + `</ul></details>`;
 }
 
@@ -220,7 +225,7 @@ function sizeHTML(cat, props, have) {
   if (cat === 'earrings') return one('One size · fits all');
   return '';
 }
-const TRUST_HTML = `<ul class="pp-assure"><li>Bali delivery included</li><li>Worldwide shipping</li><li>14-day returns</li></ul>`;
+const trustHTML = (cat) => `<ul class="pp-assure"><li>Bali delivery included</li><li>Worldwide shipping</li><li>${cat === 'earrings' ? 'Defects replaced or refunded' : '14-day returns'}</li></ul>`;
 
 // imgs comes as an array or as a Python-style list string "['/a.webp', '/b.webp']".
 function imgList(raw) {
@@ -265,6 +270,7 @@ function productHTML(p, slug) {
   // "Eternity Earrings · Gold" already names the type: no second "Earrings".
   const titleName = (!typeWord || dispName.split(' · ')[0].endsWith(typeWord)) ? dispName : `${dispName} ${typeWord}`;
   // One template, silver first (law: handmade 925 silver is the core, amber the modifier), ≤60 chars.
+  const hasAmber = /amber/i.test(material || '');
   const amberWord = /amber/i.test(`${material || ''} ${stone}`) ? ' & Amber' : '';
   const TITLE_TAILS = [
     ` — Handmade Sterling Silver${amberWord} | AMBERRA`,
@@ -306,13 +312,18 @@ function productHTML(p, slug) {
       url:            canonical,
       priceValidUntil: String(new Date().getFullYear() + 1) + '-12-31',
       // No shippingDetails: delivery in Bali is included in the price, abroad the cost is agreed per order (Vladimir 23.12).
-      hasMerchantReturnPolicy: {
+      // Earrings: no returns for hygiene unless defective; everything else 14 days, buyer pays return shipping (shipping.html).
+      hasMerchantReturnPolicy: cat === 'earrings' ? {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'US',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted'
+      } : {
         '@type': 'MerchantReturnPolicy',
         applicableCountry: 'US',
         returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
         merchantReturnDays: 14,
         returnMethod: 'https://schema.org/ReturnByMail',
-        returnFees: 'https://schema.org/FreeReturn'
+        returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility'
       },
       seller: { '@type': 'Organization', name: 'AMBERRA', url: SITE }
     }
@@ -384,7 +395,7 @@ function productHTML(p, slug) {
   <h2 class="pp-related-head">Complete the Set</h2>
   <div class="pp-related-grid">
     ${setItems.map(r => `<a class="pp-rel-card" href="/products/${esc(r.slug)}">
-      <div class="pp-rel-img"><img src="${esc(relImg(absImg(r.img)))}"${srcset(relImg(absImg(r.img)))} alt="${esc(displayName(r))} — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
+      <div class="pp-rel-img"><img src="${esc(relImg(absImg(r.img)))}"${srcset(relImg(absImg(r.img)))} alt="${esc(displayName(r))} — AMBERRA ${/amber/i.test(r.material || '') ? 'amber' : 'silver'} jewelry" loading="lazy" width="300" height="400"></div>
       <div class="pp-rel-name">${esc(displayName(r))}</div>
       <div class="pp-rel-price" data-usd="${r.price}">$${r.price}</div>
     </a>`).join('')}
@@ -400,7 +411,7 @@ function productHTML(p, slug) {
   <h2 class="pp-related-head">You May Also Like</h2>
   <div class="pp-related-grid">
     ${related.map(r => `<a class="pp-rel-card" href="/products/${esc(r.slug)}">
-      <div class="pp-rel-img"><img src="${esc(relImg(absImg(r.img)))}"${srcset(relImg(absImg(r.img)))} alt="${esc(displayName(r))} — AMBERRA amber jewelry" loading="lazy" width="300" height="400"></div>
+      <div class="pp-rel-img"><img src="${esc(relImg(absImg(r.img)))}"${srcset(relImg(absImg(r.img)))} alt="${esc(displayName(r))} — AMBERRA ${/amber/i.test(r.material || '') ? 'amber' : 'silver'} jewelry" loading="lazy" width="300" height="400"></div>
       <div class="pp-rel-name">${esc(displayName(r))}</div>
       <div class="pp-rel-price" data-usd="${r.price}">$${r.price}</div>
     </a>`).join('')}
@@ -411,7 +422,7 @@ function productHTML(p, slug) {
 <html lang="en" translate="no">
 <head>
 <meta charset="UTF-8">
-<script>/* GTM (+gtag): events queue now, scripts load after load+idle or first interaction */(function(w,d){w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var done=0;function add(s){var j=d.createElement('script');j.async=true;j.src=s;d.head.appendChild(j)}function go(){if(done)return;done=1;add('https://www.googletagmanager.com/gtm.js?id=GTM-PJ5682RJ');add('https://www.googletagmanager.com/gtag/js?id=G-EDNK88SKWD')}function later(){setTimeout(function(){'requestIdleCallback' in w?requestIdleCallback(go,{timeout:2000}):go()},15000)}if(d.readyState==='complete')later();else w.addEventListener('load',later);['pointerdown','keydown','scroll','touchstart'].forEach(function(e){w.addEventListener(e,go,{once:true,passive:true})});})(window,document);</script>
+<script>/* GTM (+gtag): loads only after cookie consent (ck_choice=accepted) */(function(w,d){w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var done=0;function add(s){var j=d.createElement('script');j.async=true;j.src=s;d.head.appendChild(j)}function go(){if(done)return;done=1;add('https://www.googletagmanager.com/gtm.js?id=GTM-PJ5682RJ');add('https://www.googletagmanager.com/gtag/js?id=G-EDNK88SKWD')}w.ambTrack=go;var ok=0;try{ok=localStorage.getItem('ck_choice')==='accepted'}catch(e){}if(!ok)return;function later(){setTimeout(function(){'requestIdleCallback' in w?requestIdleCallback(go,{timeout:2000}):go()},15000)}if(d.readyState==='complete')later();else w.addEventListener('load',later);['pointerdown','keydown','scroll','touchstart'].forEach(function(e){w.addEventListener(e,go,{once:true,passive:true})});})(window,document);</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EDNK88SKWD');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>window.sentryOnLoad=function(){Sentry.init({environment:'production',release:'amberra@1.0.0',tracesSampleRate:0.2});};</script>
@@ -565,7 +576,7 @@ ${SHARED.navHTML(p.cat)}
 <main class="pp-wrap">
   <div class="pp-gallery">
   <div class="pp-img-wrap">
-    <img id="pp-main" src="${esc(relImg(imgAbs))}"${srcset(relImg(imgAbs), HERO_SIZES)} fetchpriority="high" alt="${esc(dispName)} — AMBERRA handcrafted amber jewelry" loading="eager" width="800" height="800">
+    <img id="pp-main" src="${esc(relImg(imgAbs))}"${srcset(relImg(imgAbs), HERO_SIZES)} fetchpriority="high" alt="${esc(dispName)} — AMBERRA handcrafted ${hasAmber ? 'amber' : 'silver'} jewelry" loading="eager" width="800" height="800">
   </div>
   ${gallery.length > 1 ? `<div class="pp-thumbs">${gallery.map((g, i) => `<button type="button" class="pp-thumb${i === 0 ? ' on' : ''}" data-src="${esc(g)}" aria-label="${esc(dispName)} — photo ${i + 1} of ${gallery.length}"><img src="${esc(thumbOf(g))}"${srcset(g, '120px')} alt="" loading="lazy" width="120" height="120"></button>`).join('')}</div>` : ''}
   </div>
@@ -584,7 +595,7 @@ ${SHARED.navHTML(p.cat)}
     ${sizeHTML(cat, props, p.sizes)}
     ${stockHTML}
     <div class="pp-buy">${buyBtn}</div>
-    <a class="pp-assure-a" href="/shipping">${TRUST_HTML}</a>
+    <a class="pp-assure-a" href="/shipping">${trustHTML(cat)}</a>
     ${actsHTML}
     <hr class="pp-divider">
     <p class="pp-desc">${esc(desc)}</p>
@@ -595,8 +606,8 @@ ${SHARED.navHTML(p.cat)}
     <div class="pp-trust">
       <a class="pp-trust-item" href="/faq">
         <svg class="pp-trust-ic" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M9 9l2 2 4-4"/><path d="M8.5 14L7 21l5-2.4L17 21l-1.5-7"/></svg>
-        <span class="pp-trust-t">Certificate of Authenticity</span>
-        <span class="pp-trust-s">Natural Baltic amber</span>
+        <span class="pp-trust-t">${hasAmber ? 'Certificate of Authenticity' : '925 Sterling Silver'}</span>
+        <span class="pp-trust-s">${hasAmber ? 'Natural Baltic amber' : 'Chain without stones'}</span>
       </a>
       <a class="pp-trust-item" href="/our-story">
         <svg class="pp-trust-ic" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.5-6.5-10.5A6.5 6.5 0 0 1 18.5 10.5C18.5 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>
@@ -610,7 +621,7 @@ ${SHARED.navHTML(p.cat)}
       </a>
       <a class="pp-trust-item" href="/shipping">
         <svg class="pp-trust-ic" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 5"/><path d="M1 7l3 3 3-3"/></svg>
-        <span class="pp-trust-t">14-Day Returns</span>
+        <span class="pp-trust-t">${cat === 'earrings' ? 'Defects Replaced or Refunded' : '14-Day Returns'}</span>
         <span class="pp-trust-s">Bali delivery included in the price</span>
       </a>
     </div>
@@ -853,7 +864,7 @@ function staticShopCard(p, i) {
           const orig = relImg(absO), webp = w && relImg(w);
           const load = Number.isInteger(i) && i < STATIC_EAGER_CARDS
             ? `loading="eager"${i === 0 ? ' fetchpriority="high"' : ''}` : 'loading="lazy"';
-          const a = `alt="${esc(name)} — AMBERRA amber jewelry" ${load} width="400" height="400"`;
+          const a = `alt="${esc(name)} — AMBERRA ${/amber/i.test(p.material || "") ? "amber" : "silver"} jewelry" ${load} width="400" height="400"`;
           return webp
             ? `<img src="${esc(webp)}" onerror="this.onerror=null;this.src='${esc(orig)}'" ${a}>`
             : `<img src="${esc(orig)}"${srcset(orig)} ${a}>`;
@@ -877,12 +888,15 @@ function injectBestsellers(relFile, products) {
   const ei = html.indexOf('<!-- BS_END -->');
   if (si === -1 || ei === -1) return;
   const startClose = html.indexOf('-->', si) + 3;
-  const withSlug = products.filter(x => x.slug);
+  // In stock and with a dark-block cutout on disk: a sold-out piece must not be featured.
+  const cutout = (x) => relImg(absImg(x.img)).split('?')[0].replace(/-u(-m)?\.webp$/, '-ubs.webp');
+  const withSlug = products.filter(x => x.slug && !isSoldOut(x) && /-ubs\.webp$/.test(cutout(x))
+    && fs.existsSync(path.join(__dirname, '..', cutout(x))));
   // Curated: only pieces that cut out cleanly on the dark block (no white inside the silhouette).
   const CURATED = [
     ['earrings', 'Sunset Earrings'], ['pendants', 'Fruit of the Sun Pendant'],
     ['rings', 'Solar Sphere Ring · Red'], ['earrings', 'Circle of the Sun Earrings'],
-    ['rings', 'All-Seeing Eye Ring · Cognac'], ['rings', 'Eternal Spiral Ring'],
+    ['rings', 'All-Seeing Eye Ring · Cognac'], ['rings', 'Sunset Ring'],
   ];
   const pick = (cat, name) => withSlug.find(x => x.cat === cat && x.name === name);
   const list = CURATED.map(([c, n]) => pick(c, n)).filter(Boolean);
