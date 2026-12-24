@@ -78701,12 +78701,6 @@
   "live:/",
   "live:/shop"
  ],
- "₿ Pay with Crypto": [
-  "index.html",
-  "shop.html",
-  "live:/",
-  "live:/shop"
- ],
  "Pay via Wise / Bank Transfer": [
   "index.html",
   "shop.html",
@@ -78743,19 +78737,7 @@
   "live:/",
   "live:/shop"
  ],
- "By proceeding, you acknowledge that all cryptocurrency payments are <0>final and non-refundable</0>. Once sent, transactions cannot be reversed. Please ensure your order is correct before continuing.": [
-  "index.html",
-  "shop.html",
-  "live:/",
-  "live:/shop"
- ],
  "<0/> <1>I understand that all sales are final and no refunds will be issued</1>": [
-  "index.html",
-  "shop.html",
-  "live:/",
-  "live:/shop"
- ],
- "Confirm & Pay with Crypto": [
   "index.html",
   "shop.html",
   "live:/",
@@ -108174,13 +108156,7 @@
  "Note (optional)": [
   "runtime"
  ],
- "You will go to the NOWPayments page to choose a coin and pay. The amount is charged in US dollars.": [
-  "runtime"
- ],
  "No payment now. We will contact you on WhatsApp to arrange payment and delivery.": [
-  "runtime"
- ],
- "Continue to Payment": [
   "runtime"
  ],
  "Send Order": [
@@ -108213,9 +108189,6 @@
  "The order was not sent. Please try again or write to us on WhatsApp.": [
   "runtime"
  ],
- "I understand that all sales are final and no refunds will be issued": [
-  "runtime"
- ],
  "Your Name": [
   "runtime"
  ],
@@ -108232,7 +108205,7 @@
   "wholesale.html",
   "live:/wholesale"
  ],
- "We accept cryptocurrency payments and international bank transfers via SWIFT in any currency — USD, EUR, GBP, JPY, SGD and more. Transfers are processed through Wise, so your bank sends in your local currency and we receive in USD with no hidden conversion fees. All transactions are processed securely and encrypted.": [
+ "We accept international bank transfers via SWIFT in any currency — USD, EUR, GBP, JPY, SGD and more. Transfers are processed through Wise, so your bank sends in your local currency and we receive in USD with no hidden conversion fees. All transactions are processed securely and encrypted.": [
   "runtime"
  ],
  "Thank You | AMBERRA": [
@@ -108251,9 +108224,6 @@
   "thank-you.html"
  ],
  "Your order has been received. We will contact you on WhatsApp within 24 hours to confirm payment and delivery.": [
-  "thank-you.html"
- ],
- "If you paid with crypto, the network may need some time to confirm the payment. You do not need to pay again.": [
   "thank-you.html"
  ],
  "Your AMBERRA order has been received.": [

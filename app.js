@@ -246,10 +246,6 @@ function renderCart(){
   document.getElementById('cart-total').textContent=promoSums().shown;
   renderPromo(foot);
   foot.style.display='block';
-  // index/shop have the crypto button in the markup, the other pages get it here.
-  if(!document.getElementById('cart-crypto-btn')){
-    foot.insertAdjacentHTML('beforeend','<button class="cart-checkout cart-crypto-btn" id="cart-crypto-btn" onclick="openCheckout(\'crypto\')">&#8383; Pay with Crypto</button>');
-  }
 }
 // ── PROMO ── same values as data/promo.json (checked by tests/promo.test.mjs); the server recounts.
 const PROMO={code:'SUNWISH',ends:'2027-01-11T00:00:00+08:00',one:15,many:20,gift:true};
@@ -351,8 +347,7 @@ function showPromo(){
   },PROMO_DELAY_MS);
 })();
 // ── CHECKOUT ───────────────────────────────────────────────────────────────
-// One form for both ways to order: 'request' (email to the shop, /api/order) and
-// 'crypto' (NOWPayments invoice, /api/create-payment). Prices and stock are checked on the server.
+// Order request: email to the shop (/api/order). Prices and stock are checked on the server.
 const CO_TIMEOUT_MS=20000;
 const CO_ERR={
   invalid_cart:'Something is wrong with your cart. Please remove the piece and add it again.',
@@ -365,9 +360,7 @@ const CO_ERR={
   timeout:'The request timed out. Please try again.',
   other:'The order was not sent. Please try again or write to us on WhatsApp.'
 };
-let coMode='request';
-function checkoutCart(){openCheckout('request');}
-function openCryptoDisclaimer(){openCheckout('crypto');}
+function checkoutCart(){openCheckout();}
 function buildCheckout(){
   const f=(id,label,type,ac)=>`<div class="fg"><label for="co-${id}">${label}</label><input type="${type}" id="co-${id}" autocomplete="${ac}" required></div>`;
   document.body.insertAdjacentHTML('beforeend',`<div id="co-modal" role="dialog" aria-modal="true" aria-labelledby="co-title">
@@ -381,23 +374,19 @@ function buildCheckout(){
       ${f('email','Email','email','email')}
       <div class="fg"><label for="co-address">Delivery Address</label><textarea id="co-address" autocomplete="street-address" required></textarea></div>
       <div class="fg"><label for="co-note">Note (optional)</label><input type="text" id="co-note"></div>
-      <div id="co-crypto">
-        <p class="co-hint">You will go to the NOWPayments page to choose a coin and pay. The amount is charged in US dollars.</p>
-        <label class="crypto-disc-check"><input type="checkbox" id="co-agree"><span>I understand that all sales are final and no refunds will be issued</span></label>
-      </div>
-      <p class="co-hint" id="co-req">No payment now. We will contact you on WhatsApp to arrange payment and delivery.</p>
+      <p class="co-hint">No payment now. We will contact you on WhatsApp to arrange payment and delivery.</p>
       <p class="co-err" id="co-err" role="alert" hidden><span id="co-err-t"></span> <b id="co-err-i"></b></p>
       <button class="cart-checkout" type="submit" id="co-send"></button>
     </form></div>`);
   document.getElementById('co-form').addEventListener('submit',e=>{e.preventDefault();submitCheckout();});
-  // A corrected field or a ticked box clears the previous error.
-  document.getElementById('co-form').addEventListener('input',()=>{coError('');document.querySelector('#co-crypto label').classList.remove('need');});
+  // A corrected field clears the previous error.
+  document.getElementById('co-form').addEventListener('input',()=>coError(''));
   document.getElementById('co-modal').addEventListener('mousedown',e=>{if(e.target.id==='co-modal')closeCheckout();});
 }
 function coSend(busy){
   const b=document.getElementById('co-send');
   b.disabled=!!busy;
-  b.textContent=busy?'Sending…':coMode==='crypto'?'Continue to Payment':'Send Order';
+  b.textContent=busy?'Sending…':'Send Order';
 }
 function coError(code,item){
   document.getElementById('co-err').hidden=!code;
@@ -411,18 +400,14 @@ function renderCheckout(){
     d.textContent=p.name+(p.size?' · '+p.size:'')+((p.qty||1)>1?' × '+p.qty:'');
     return d;
   }));
-  const s=promoSums(),usd=s.usd,shown=s.shown;
+  const s=promoSums();
   if(s.pct)sum.insertAdjacentHTML('beforeend','<div class="co-promo">'+promoRows(s)+'</div>');
-  document.getElementById('co-total').textContent=coMode==='crypto'&&!shown.includes('$')?'$'+usd+' ('+shown+')':shown;
+  document.getElementById('co-total').textContent=s.shown;
 }
-function openCheckout(mode){
+function openCheckout(){
   if(!cart.length)return;
-  coMode=mode;
   if(!document.getElementById('co-modal'))buildCheckout();
   closeCart();
-  document.getElementById('co-crypto').hidden=mode!=='crypto';
-  document.getElementById('co-req').hidden=mode==='crypto';
-  document.getElementById('co-agree').checked=false;
   coError('');coSend(false);renderCheckout();
   document.getElementById('co-modal').classList.add('open');
   document.getElementById('nav-shell').classList.add('nav-hidden');
@@ -439,18 +424,16 @@ async function submitCheckout(){
   const bad=['name','phone','email','address'].find(k=>!customer[k]||!document.getElementById('co-'+k).checkValidity())
     ||(customer.phone.replace(/\D/g,'').length<7?'phone':'');
   if(bad){coError('invalid_customer');document.getElementById('co-'+bad).focus();return;}
-  const agree=document.getElementById('co-agree');
-  if(coMode==='crypto'&&!agree.checked){agree.focus();agree.closest('label').classList.add('need');return;}
   coError('');coSend(true);
   const id=/^\/id(\/|$)/.test(location.pathname);
   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),CO_TIMEOUT_MS);
   try{
-    const r=await fetch(coMode==='crypto'?'/api/create-payment':'/api/order',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
+    const r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
       body:JSON.stringify({items:cart.map(p=>({id:p.id,qty:p.qty||1,size:p.size||''})),total:promoSums().usd,promo:promoOn()?PROMO.code:'',customer,lang:id?'id':'en'})});
     const d=await r.json().catch(()=>({}));
     if(r.ok&&d.orderId){
       localStorage.setItem('amb_order',d.orderId);
-      location.href=d.invoiceUrl||(id?'/id':'')+'/thank-you?order='+encodeURIComponent(d.orderId);
+      location.href=(id?'/id':'')+'/thank-you?order='+encodeURIComponent(d.orderId);
       return;
     }
     if(d.error==='price_changed'&&Array.isArray(d.prices)){

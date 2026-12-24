@@ -1,5 +1,5 @@
 // currency.js — USD base on EN pages; rupiah (IDR) on /id/ pages.
-// DISPLAY ONLY: cart numeric base stays USD everywhere (amb_cart, data-price, crypto invoice).
+// DISPLAY ONLY: cart numeric base stays USD everywhere (amb_cart, data-price, order total).
 // A price node opts in by carrying data-usd="<usdInteger>"; JS-rendered surfaces call formatPrice.
 (function () {
   var cur = 'USD';
