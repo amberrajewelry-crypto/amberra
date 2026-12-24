@@ -583,9 +583,9 @@ const SVC={
 consultation:{title:'Book an Appointment',body:`
 <div class="sg-section">
 <div class="sg-section-title">Your Personal Jewelry Appointment</div>
-<p class="sg-intro">Every great piece of jewelry begins with a conversation. Our specialists in Bali are available for private one-on-one consultations — by WhatsApp, video call, or in our atelier.</p>
+<p class="sg-intro">Every great piece of jewelry begins with a conversation. Our specialists in Bali are available for private one-on-one consultations by WhatsApp or video call.</p>
 <div class="sg-method">
-<div class="sg-method-step"><span class="sg-method-num">01</span><div class="sg-method-text"><b>Choose Your Format</b>WhatsApp consultation (instant) · Video call via Zoom or FaceTime · In-person visit to our Bali studio by appointment. All consultations are complimentary and carry no obligation.</div></div>
+<div class="sg-method-step"><span class="sg-method-num">01</span><div class="sg-method-text"><b>Choose Your Format</b>WhatsApp consultation (instant) · Video call via Zoom or FaceTime. To see pieces in person, visit our partner boutique, Awakened Dreamers in Canggu, Bali, open daily 10:00–20:00. All consultations are complimentary and carry no obligation.</div></div>
 <div class="sg-method-step"><span class="sg-method-num">02</span><div class="sg-method-text"><b>What to Expect</b>Share your occasion, style references, and budget. Our specialist will guide you through the collection, recommend pieces that suit your proportions and skin tone, and explain the story behind each amber stone.</div></div>
 <div class="sg-method-step"><span class="sg-method-num">03</span><div class="sg-method-text"><b>After Your Consultation</b>We will send you a curated selection with high-resolution images and pricing. Reserved pieces are held for 48 hours. Full bespoke proposals are available within 5–7 business days.</div></div>
 <div class="sg-method-step"><span class="sg-method-num">04</span><div class="sg-method-text"><b>Book Now</b>Contact us on WhatsApp at +62 878 5386 7120 or email <a href="mailto:amberrajewelry@gmail.com" style="color:var(--amber-ink)">amberrajewelry@gmail.com</a>. We respond within 4 hours during Bali business hours (08:00–20:00 WITA).</div></div>
@@ -717,7 +717,7 @@ care:{title:'Care & Warranty',body:`
 custom:{title:'Custom Orders',body:`
 <div class="sg-section">
 <div class="sg-section-title">Your Bespoke Piece</div>
-<p class="sg-intro">Every amber stone is unique — no two are alike. Our Bali studio accepts fully bespoke commissions: from a ring made to your exact size and stone preference, to a multi-piece set designed for a special occasion.</p>
+<p class="sg-intro">Every amber stone is unique — no two are alike. We accept fully bespoke commissions: from a ring made to your exact size and stone preference, to a multi-piece set designed for a special occasion.</p>
 <div class="sg-method">
 <div class="sg-method-step"><span class="sg-method-num">01</span><div class="sg-method-text"><b>Initial Consultation</b>Share your vision via WhatsApp or email. Reference images, stone colors, finish preferences (925 silver, 18k gold or rose gold plating, rhodium), occasion, and budget. No brief is too simple or too ambitious.</div></div>
 <div class="sg-method-step"><span class="sg-method-num">02</span><div class="sg-method-text"><b>Stone Selection</b>We will present 3–5 amber specimens matching your specifications — photographed on white and on skin. You select the stone you feel drawn to. This is your piece, beginning with your choice.</div></div>
