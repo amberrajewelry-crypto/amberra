@@ -1201,12 +1201,12 @@ function addMsg(text,type){
 const legalContent={
   privacy:`
     <h3>Privacy Policy</h3>
-    <p>Last updated: March 2026</p>
+    <p>Last updated: December 2026</p>
     <p>AMBERRA ("we", "our", or "us") is committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you visit amberrajewelry.com.</p>
     <h3>Information We Collect</h3>
     <ul>
       <li><strong>Contact information</strong> — name, email address, phone number when you submit an inquiry or request form.</li>
-      <li><strong>Usage data</strong> — pages visited, time spent, browser type, collected automatically via cookies and analytics tools (PostHog, Sentry).</li>
+      <li><strong>Usage data</strong> — pages visited, time spent, browser type, collected via cookies and analytics tools (Google Analytics, Microsoft Clarity, PostHog) only if you accept cookies, and via Sentry for technical errors.</li>
       <li><strong>Wishlist &amp; cart data</strong> — stored locally in your browser (localStorage) and never transmitted to our servers.</li>
     </ul>
     <h3>How We Use Your Information</h3>
@@ -1216,7 +1216,7 @@ const legalContent={
       <li>To monitor and fix technical errors (Sentry error tracking).</li>
     </ul>
     <h3>Data Sharing</h3>
-    <p>We do not sell, trade, or transfer your personal information to third parties. We use the following trusted service providers: Resend (email delivery), PostHog (analytics), Sentry (error monitoring), Vercel (hosting), Airtable (product catalog).</p>
+    <p>We do not sell, trade, or transfer your personal information to third parties. We use the following trusted service providers: Resend (email delivery), Google Analytics, Microsoft Clarity and PostHog (analytics), Sentry (error monitoring), Vercel (hosting), Airtable (product catalog).</p>
     <h3>Data Retention</h3>
     <p>Inquiry data is retained for up to 2 years. You may request deletion at any time by emailing us at amberrajewelry@gmail.com.</p>
     <h3>Your Rights</h3>
@@ -1245,22 +1245,22 @@ const legalContent={
 
   cookies:`
     <h3>Cookie Policy</h3>
-    <p>Last updated: March 2026</p>
+    <p>Last updated: December 2026</p>
     <p>This Cookie Policy explains how AMBERRA uses cookies and similar technologies on amberrajewelry.com.</p>
     <h3>What Are Cookies</h3>
     <p>Cookies are small text files placed on your device when you visit a website. They help the site remember your preferences and improve your experience.</p>
     <h3>Cookies We Use</h3>
     <ul>
       <li><strong>Essential cookies</strong> — necessary for the site to function (e.g., remembering your cookie preference, cart, and wishlist). Cannot be disabled.</li>
-      <li><strong>Analytics cookies</strong> — PostHog collects anonymized data about pages visited and interactions to help us improve the site. Only set if you accept cookies.</li>
+      <li><strong>Analytics cookies</strong> — Google Analytics (loaded through Google Tag Manager), Microsoft Clarity and PostHog collect data about pages visited and interactions to help us improve the site. Only loaded if you accept cookies.</li>
       <li><strong>Error monitoring</strong> — Sentry collects technical error data to help us identify and fix bugs. Active on all sessions for site stability.</li>
     </ul>
     <h3>localStorage (Not Cookies)</h3>
     <p>Your cart and wishlist are stored in your browser's localStorage — this data never leaves your device and is not tracked by us.</p>
     <h3>Managing Cookies</h3>
-    <p>You can reject non-essential cookies using the "Reject All" button on our cookie banner. You can also clear cookies at any time through your browser settings. Note that rejecting cookies may affect certain site features.</p>
+    <p>You can reject non-essential cookies using the "Decline" button on our cookie banner. You can also clear cookies at any time through your browser settings. Note that rejecting cookies may affect certain site features.</p>
     <h3>Third-Party Services</h3>
-    <p>PostHog (analytics) and Sentry (error monitoring) may set their own cookies. Please refer to their respective privacy policies for details.</p>
+    <p>Google Analytics, Microsoft Clarity, PostHog (analytics) and Sentry (error monitoring) may set their own cookies. Please refer to their respective privacy policies for details.</p>
     <h3>Contact</h3>
     <p>Questions about our cookie use? Email us at amberrajewelry@gmail.com</p>`
 };
