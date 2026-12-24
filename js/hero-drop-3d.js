@@ -63,6 +63,8 @@ function init() {
   const coarse = matchMedia('(pointer:coarse)').matches;
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  // reading shader logs is a synchronous GPU round trip per program; only useful for debugging
+  renderer.debug.checkShaderErrors = false;
   renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.5 : 2.5)); // phones: -44% pixels
   renderer.setSize(W(), H());
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
