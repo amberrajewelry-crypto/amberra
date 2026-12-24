@@ -86,8 +86,8 @@ function pick(seed, arr) { let h = 0; for (let i = 0; i < seed.length; i++) h = 
 // No marketing claims that the source table does not state.
 const ABOUT_NOUN = { rings: 'ring', earrings: 'pair of earrings', pendants: 'pendant', bracelets: 'bracelet', chains: 'chain' };
 function stoneColor(p) { return (((p.props && p.props.Stone) || '').split(' · ')[1] || '').trim(); }
-// Green and blue Baltic amber is toned, not a natural color (Vladimir 24.12): say so on the piece itself.
-const TONED_RE = /\b(green|blue)\b/i;
+// These shades of Baltic amber are toned, not natural colors (Vladimir 24.12): say so on the piece itself.
+const TONED_RE = /\b(green|blue|red|emerald|turquoise)\b/i;
 const isToned = (p) => TONED_RE.test(stoneColor(p));
 function stoneText(p, col) {
   if (!col) return 'Baltic amber';
