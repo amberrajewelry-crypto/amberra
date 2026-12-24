@@ -159,7 +159,7 @@ function renderProducts(){
     const wish=`<button class="pc-wish${isWished(p.id)?' on':''}" data-id="${p.id}" aria-label="Add to wishlist" onclick="toggleWish(${p.id},event)"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>`;
     const cam=``;
     const props=Object.entries(p.props||{}).slice(0,3).map(([k,v])=>
-      `<div class="pc-xprop"><span class="pc-xpk">${k}</span><span class="pc-xpv">${k==='Stone'&&/ · .*\b(green|blue|red|emerald|turquoise)\b/i.test(v)?v+' (toned)':v}</span></div>`).join('');
+      `<div class="pc-xprop"><span class="pc-xpk">${k}</span><span class="pc-xpv">${k==='Stone'&&/amber/i.test(v)?v+' (toned)':v}</span></div>`).join('');
     const hasMulti=p.imgs&&p.imgs.length>1;
     const imgHtml=hasMulti
       ? `<div class="pc-slides">${p.imgs.map((src,si)=>`<img src="${wsrc(src)}"${mss(wsrc(src))} onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${src}'" alt="${p.name}" class="pcs${si===0?' active':''}" loading="${i<4&&si===0?'eager':'lazy'}"${i<2&&si===0?' fetchpriority="high"':''} width="400" height="400">`).join('')}</div><div class="pc-sdots">${p.imgs.map((_,si)=>`<span class="pc-sdot${si===0?' on':''}"></span>`).join('')}</div>`
