@@ -77,7 +77,7 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=60');
 
   // Catalog = the committed snapshot data/products.json — the same data the product pages are
-  // built from, so card links, ids (cart, api/create-payment) and texts always match the pages.
+  // built from, so card links, ids (cart, api/order) and texts always match the pages.
   // Live Airtable reads gave different slugs/ids (26 cards → 404, audit 09.12) and burned the API
   // quota. Airtable changes go live via: SYNC_AIRTABLE=1 build → commit data/products.json → deploy.
   res.status(200).json(attachSizes(assignSlugs(normImgs(structuredClone(fallbackProducts)))));

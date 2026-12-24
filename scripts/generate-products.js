@@ -785,7 +785,7 @@ function normalizeAirtable(records) {
 }
 
 // Airtable is the source of names/prices/texts, but the snapshot also holds fields Airtable has
-// no columns for: stable numeric id (cart + api/create-payment), photo gallery (imgs) and extra
+// no columns for: stable numeric id (cart + api/order), photo gallery (imgs) and extra
 // spec rows (Colors, Plating, Width…). Carry them over by Airtable record id (name+category for
 // snapshots written before 09.12) so a sync — or a rename — never drops them or changes the id.
 // The gallery is kept only while Airtable still points at the same photo number.

@@ -86,7 +86,7 @@ function wrap(title, rows) {
   <table style="width:100%;border-collapse:collapse;font-size:13px">${rows}</table></div></div>`;
 }
 
-export function orderEmail({ orderId, cart, customer, payment, invoiceUrl }) {
+export function orderEmail({ orderId, cart, customer, payment }) {
   const c = Object.fromEntries(Object.entries(customer).map(([k, v]) => [k, esc(v, 2000).replace(/\n/g, '<br>')]));
   const items = cart.lines
     .map(l => `${esc(l.name)}${l.size ? ` · ${esc(l.size)}` : ''} × ${l.qty} — $${l.price * l.qty}`).join('<br>');
@@ -101,20 +101,6 @@ export function orderEmail({ orderId, cart, customer, payment, invoiceUrl }) {
       row('Total', `<strong>$${cart.total}</strong>`),
       row('Name', c.name), row('WhatsApp', c.phone), row('Email', c.email), row('Address', c.address),
       c.note ? row('Note', c.note) : '',
-      invoiceUrl ? row('Invoice', `<a href="${esc(invoiceUrl, 500)}">${esc(invoiceUrl, 500)}</a>`) : '',
-    ].join('')),
-  };
-}
-
-export function paymentEmail(p) {
-  const title = { finished: 'PAID', partially_paid: 'PAID PARTIALLY', failed: 'PAYMENT FAILED' }[p.payment_status];
-  return {
-    subject: `${title}: ${String(p.order_id || '').slice(0, 60)} — $${Number(p.price_amount) || 0}`,
-    html: wrap(title, [
-      row('Order', esc(p.order_id)), row('Pieces', esc(p.order_description, 600)),
-      row('Order total', `$${Number(p.price_amount) || 0}`),
-      row('Received', `${esc(p.actually_paid)} ${esc(String(p.pay_currency || '').toUpperCase())} of ${esc(p.pay_amount)}`),
-      row('Payment ID', esc(p.payment_id)),
     ].join('')),
   };
 }

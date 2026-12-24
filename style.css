@@ -455,8 +455,6 @@ html:has(body.page-home),body.page-home{background:#1c1308}
 .cart-checkout:hover{background:var(--amber)}
 .cart-wise-btn{width:100%;padding:14px;background:linear-gradient(135deg,#d8d8d8,#a8a8a8);color:#2a2a2a;font-family:var(--sans);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;border:none;cursor:pointer;transition:all .3s;text-align:center;margin-bottom:6px}
 .cart-wise-btn:hover{background:linear-gradient(135deg,#e8e8e8,#b8b8b8)}
-.cart-crypto-btn{background:linear-gradient(135deg,#C9A832,#a07830);color:#0a0600;font-weight:700;margin-bottom:0}
-.cart-crypto-btn:hover{background:linear-gradient(135deg,#dbb85c,#b08840)}
 #wise-modal-drop{display:none;position:fixed;inset:0;background:rgba(26,23,20,.55);z-index:1100;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(3px)}
 #wise-modal{background:var(--white);max-width:420px;width:100%;padding:48px 44px 40px;position:relative;text-align:center}
 .wise-copy-btn{width:100%;padding:12px;background:transparent;border:1px solid var(--mist);font-family:var(--sans);font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;color:var(--black);transition:all .2s}
@@ -467,11 +465,6 @@ html:has(body.page-home),body.page-home{background:#1c1308}
 .crypto-disc-title{font-family:var(--serif);font-size:22px;letter-spacing:.12em;text-transform:uppercase;font-weight:400;color:var(--black);margin:0 0 16px}
 .crypto-disc-text{font-family:var(--sans);font-size:14px;line-height:1.7;color:var(--black);margin:0 0 24px}
 .crypto-disc-text strong{color:var(--black);font-weight:600}
-.crypto-disc-check{display:flex;align-items:flex-start;gap:10px;text-align:left;cursor:pointer;margin-bottom:24px}
-.crypto-disc-check input{margin-top:2px;accent-color:var(--amber-ink);flex-shrink:0;width:14px;height:14px}
-.crypto-disc-check span{font-family:var(--sans);font-size:13px;letter-spacing:.05em;color:var(--black);line-height:1.6}
-.crypto-disc-confirm:disabled{opacity:.4;cursor:not-allowed}
-.crypto-disc-confirm:disabled:hover{background:linear-gradient(135deg,#C9A832,#a07830)}
 .btn-cart{padding:13px 36px;background:var(--amber);color:var(--white);font-size:12px;letter-spacing:.18em;text-transform:uppercase;border:none;font-family:var(--sans);transition:background .3s,transform .2s;cursor:pointer}
 .btn-cart:hover{background:var(--charcoal);transform:translateY(-2px)}
 .btn-cart.in-cart{background:var(--charcoal)}
@@ -774,7 +767,6 @@ footer{background:linear-gradient(180deg,#33250f 0%,#56401a 50%,#7a5c22 100%);co
 .co-box .fg input,.co-box .fg textarea{font-size:16px}
 .co-box .fg input:focus-visible,.co-box .fg textarea:focus-visible{outline:2px solid var(--amber-ink);outline-offset:1px}
 .co-hint{font-family:var(--sans);font-size:13px;line-height:1.6;color:var(--black);margin:0 0 18px}
-.crypto-disc-check.need{outline:2px solid #a4262c;outline-offset:6px}
 .co-err{font-family:var(--sans);font-size:13px;line-height:1.6;color:#a4262c;margin:0 0 16px}
 .co-box .cart-checkout{min-height:48px;margin:0}
 .co-box .cart-checkout:disabled{opacity:.6;cursor:wait}
@@ -1216,28 +1208,6 @@ body.page-light .mob-menu-btn svg{stroke:#000}
   .ftab{padding:7px 10px;font-size:12px}
   .f-row{gap:3px}
 }
-
-/* === AMBERRA CRYPTO PAYMENT === */
-.payment-section{padding:60px 20px;background:#0a0600;text-align:center}
-.payment-section h2{font-family:"Cormorant Garamond",serif;color:var(--amber-ink);font-size:32px;letter-spacing:.12em;margin-bottom:8px}
-.payment-section p{color:#666;font-size:13px;letter-spacing:.1em;margin-bottom:36px}
-.btn-crypto{background:linear-gradient(135deg,#C9A832,#a07830);color:#0a0600;border:none;padding:13px 28px;font-family:"Montserrat",sans-serif;font-size:13px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .25s}
-.btn-crypto:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(201,168,76,.3)}
-.pay-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.88);z-index:9999;align-items:center;justify-content:center}
-.pay-overlay.open{display:flex}
-.pay-modal{background:#111008;border:1px solid #C9A832;padding:36px;max-width:460px;width:92%;position:relative}
-.pay-modal h3{font-family:"Cormorant Garamond",serif;color:var(--amber-ink);font-size:22px;margin-bottom:20px;letter-spacing:.05em}
-.pay-addr{background:#1a1200;border:1px solid #2a2000;padding:10px 14px;margin:8px 0;font-size:14px;color:#bbb;word-break:break-all;line-height:1.9}
-.pay-addr b{color:var(--amber-ink);display:block;margin-bottom:3px;font-size:12px;letter-spacing:.08em}
-.pay-copy{background:#1a1200;border:1px solid #2a2000;color:var(--amber-ink);font-size:12px;letter-spacing:.08em;padding:3px 8px;cursor:pointer;float:right;margin-top:-2px}
-.pay-copy:hover{background:#2a2000}
-.pay-note{color:#666;font-size:14px;margin-top:18px;line-height:1.7;border-top:1px solid #1e1600;padding-top:14px}
-.pay-note a{color:var(--amber-ink)}
-.pay-close{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--amber-ink);font-size:20px;cursor:pointer}
-.crypto-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
-.crypto-badge{background:#1a1200;border:1px solid #2a2000;color:var(--amber-ink);padding:3px 12px;font-size:12px;letter-spacing:.1em}
-.pay-security{color:#555;font-size:14px;line-height:1.8;text-align:center;padding:0 20px 60px;background:#0a0600;margin:0}
-/* === END CRYPTO PAYMENT === */
 
 /* === FLUID BG — ALL SECTIONS TRANSPARENT === */
 #hero{background:transparent}

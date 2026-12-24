@@ -1,10 +1,9 @@
-// node --test tests/payment.test.mjs — order pricing, stock, customer data, handlers, IPN signature.
+// node --test tests/payment.test.mjs — order pricing, stock, customer data, order handler.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { createHmac } from 'node:crypto';
 
 // Vercel bundles bare JSON imports; plain node needs a shim.
 registerHooks({
@@ -20,8 +19,6 @@ const extra = read('catalog-extra.json');
 const { priceCart, readCustomer } = await import('../api/_order.js');
 const { assignSlugs } = await import('../api/products.js');
 const order = (await import('../api/order.js')).default;
-const pay = (await import('../api/create-payment.js')).default;
-const ipn = (await import('../api/payment-ipn.js')).default;
 
 const single = products.find(p => extra[p.rec]?.stock === 1);
 const sold = products.find(p => extra[p.rec]?.stock === 0);
@@ -36,12 +33,10 @@ const mockFetch = (mailOk = true) => {
   sent = [];
   globalThis.fetch = async (url, o) => {
     sent.push({ url: String(url), body: JSON.parse(o.body), headers: o.headers });
-    return String(url).includes('nowpayments')
-      ? { ok: true, json: async () => ({ id: 1, invoice_url: 'https://nowpayments.io/payment/?iid=1' }) }
-      : { ok: mailOk, json: async () => ({}) };
+    return { ok: mailOk, json: async () => ({}) };
   };
 };
-process.env.RESEND_API_KEY = 'k'; process.env.NOWPAYMENTS_API_KEY = 'k'; process.env.NOWPAYMENTS_IPN_SECRET = 'secret';
+process.env.RESEND_API_KEY = 'k';
 
 test('price comes from the catalog', () => {
   assert.equal(priceCart([{ id: single.id, qty: 1, price: 1 }]).total, single.price);
@@ -79,30 +74,9 @@ test('order fails loudly when the email is not accepted', async () => {
 });
 test('changed price is reported, nothing is sent', async () => {
   mockFetch();
-  const r = await call(pay, { items: [{ id: single.id }], total: 1, customer });
+  const r = await call(order, { items: [{ id: single.id }], total: 1, customer });
   assert.equal(r.code, 409); assert.deepEqual(r.body.prices, [single.price]); assert.equal(sent.length, 0);
 });
-test('crypto: invoice in USD, order emailed, page language kept', async () => {
-  mockFetch();
-  const r = await call(pay, { items: [{ id: single.id }], total: single.price, customer, lang: 'id' });
-  assert.equal(r.code, 200); assert.ok(r.body.invoiceUrl);
-  const inv = sent[0].body;
-  assert.equal(inv.price_amount, single.price); assert.equal(inv.price_currency, 'usd');
-  assert.equal(inv.success_url, `https://www.amberrajewelry.com/id/thank-you?order=${r.body.orderId}`);
-  assert.match(inv.ipn_callback_url, /payment-ipn$/);
-  assert.match(sent[1].body.html, /waiting for payment/);
-});
 test('foreign origin is refused', async () => {
-  assert.equal((await call(pay, {}, { origin: 'https://evil.com' })).code, 403);
-});
-test('IPN: only signed notifications send an email', async () => {
-  mockFetch();
-  const body = { payment_status: 'finished', payment_id: 7, order_id: 'AMBERRA-1', price_amount: 99, fee: { currency: 'btc', a: 1 } };
-  const sorted = '{"fee":{"a":1,"currency":"btc"},"order_id":"AMBERRA-1","payment_id":7,"payment_status":"finished","price_amount":99}';
-  const sig = createHmac('sha512', 'secret').update(sorted).digest('hex');
-  assert.equal((await call(ipn, body, { 'x-nowpayments-sig': 'ab' })).code, 401);
-  assert.equal((await call(ipn, { ...body, price_amount: 1 }, { 'x-nowpayments-sig': sig })).code, 401);
-  assert.equal(sent.length, 0);
-  assert.equal((await call(ipn, body, { 'x-nowpayments-sig': sig })).code, 200);
-  assert.match(sent[0].body.subject, /^PAID: AMBERRA-1/);
+  assert.equal((await call(order, {}, { origin: 'https://evil.com' })).code, 403);
 });
