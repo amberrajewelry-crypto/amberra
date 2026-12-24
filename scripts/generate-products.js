@@ -71,10 +71,12 @@ function webpSibling(absUrl) {
 }
 
 // Amber hue for schema `color` (GMC requires it) + product→color-hub interlink.
+// Catalog shade names → hub (keep in sync with COLOR_MATCH in generate-categories.js).
+const SHADE_HUB = [[/\b(milky|white)\b/, 'butterscotch'], [/\b(yellow|lemon)\b/, 'honey'], [/\bred\b/, 'cherry'], [/\bmix\b/, 'mosaic']];
 const AMBER_COLORS = ['blue','butterscotch','cherry','cognac','green','honey','mosaic','raw'];
 // Color hub link only when /amber/<color> exists (thin colors are 301 → /amber, see generate-categories).
 function liveAmberColor(prod) { const c = amberColor(prod); return c && fs.existsSync(path.join(__dirname, '..', 'amber', `${c}.html`)) ? c : ''; }
-function amberColor(prod) { const hay = `${prod.name} ${(prod.props && prod.props.Stone) || ''}`.toLowerCase(); return AMBER_COLORS.find(c => hay.includes(c)) || ''; }
+function amberColor(prod) { const hay = `${prod.name} ${(prod.props && prod.props.Stone) || ''}`.toLowerCase(); return AMBER_COLORS.find(c => hay.includes(c)) || (SHADE_HUB.find(([re]) => re.test(hay)) || [])[1] || ''; }
 
 // Deterministic index from a string — used to vary copy per SKU so 94 product
 // pages don't share identical "About" paragraphs (avoids near-duplicate demotion).

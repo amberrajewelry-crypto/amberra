@@ -15,12 +15,12 @@
       "permanent": true
     },
     {
-      "source": "/amber/:c(cherry|honey|raw|butterscotch|mosaic)",
+      "source": "/amber/raw",
       "destination": "/amber",
       "permanent": true
     },
     {
-      "source": "/id/amber/:c(cherry|honey|raw|butterscotch|mosaic)",
+      "source": "/id/amber/raw",
       "destination": "/id/amber",
       "permanent": true
     },
@@ -962,6 +962,116 @@
     {
       "source": "/id/products/woven-amber-bracelet",
       "destination": "/id/bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/products/all-seeing-eye",
+      "destination": "/products/all-seeing-eye-ring-milky",
+      "permanent": true
+    },
+    {
+      "source": "/products/all-seeing-eye-1",
+      "destination": "/products/all-seeing-eye-earrings-milky",
+      "permanent": true
+    },
+    {
+      "source": "/products/empire-of-the-sun",
+      "destination": "/products/empire-of-the-sun-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/products/empire-of-the-sun-28",
+      "destination": "/products/empire-of-the-sun-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/products/four-blessing",
+      "destination": "/products/four-blessings-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/products/four-blessing-36",
+      "destination": "/products/four-blessings-bracelet",
+      "permanent": true
+    },
+    {
+      "source": "/products/amber-blossom",
+      "destination": "/products/amber-blossom-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/products/amber-blossom-3",
+      "destination": "/products/amber-blossom-ring",
+      "permanent": true
+    },
+    {
+      "source": "/care-and-warranty",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/journal/balinese-amber-healing-properties",
+      "destination": "/journal/baltic-amber-meaning",
+      "permanent": true
+    },
+    {
+      "source": "/journal/journey-of-every-amberra-stone",
+      "destination": "/our-story",
+      "permanent": true
+    },
+    {
+      "source": "/id/products/all-seeing-eye",
+      "destination": "/id/products/all-seeing-eye-ring-milky",
+      "permanent": true
+    },
+    {
+      "source": "/id/products/all-seeing-eye-1",
+      "destination": "/id/products/all-seeing-eye-earrings-milky",
+      "permanent": true
+    },
+    {
+      "source": "/id/products/empire-of-the-sun",
+      "destination": "/id/products/empire-of-the-sun-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/id/products/empire-of-the-sun-28",
+      "destination": "/id/products/empire-of-the-sun-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/id/products/four-blessing",
+      "destination": "/id/products/four-blessings-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/id/products/four-blessing-36",
+      "destination": "/id/products/four-blessings-bracelet",
+      "permanent": true
+    },
+    {
+      "source": "/id/products/amber-blossom",
+      "destination": "/id/products/amber-blossom-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/id/products/amber-blossom-3",
+      "destination": "/id/products/amber-blossom-ring",
+      "permanent": true
+    },
+    {
+      "source": "/id/care-and-warranty",
+      "destination": "/id/services",
+      "permanent": true
+    },
+    {
+      "source": "/id/journal/balinese-amber-healing-properties",
+      "destination": "/id/journal/baltic-amber-meaning",
+      "permanent": true
+    },
+    {
+      "source": "/id/journal/journey-of-every-amberra-stone",
+      "destination": "/id/our-story",
       "permanent": true
     }
   ],

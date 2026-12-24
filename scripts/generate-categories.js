@@ -107,10 +107,13 @@ const COLOR_MATCH = [
  ['cherry','cherry'], ['honey','honey'], ['cognac','cognac'], ['green','green'],
  ['blue','blue'], ['butterscotch','butterscotch'], ['butter','butterscotch'],
  ['mosaic','mosaic'], ['multi','mosaic'], ['raw','raw'],
+ // catalog shade names (Stone: "Baltic Amber · Milky"), checked against product photos 24.12.2026
+ ['milky','butterscotch'], ['white','butterscotch'], ['yellow','honey'], ['lemon','honey'],
+ ['red','cherry'], ['mix','mosaic'],
 ];
 function colorOf(stone) {
  const s = String(stone || '').toLowerCase();
- for (const [needle, key] of COLOR_MATCH) if (s.includes(needle)) return key;
+ for (const [needle, key] of COLOR_MATCH) if (new RegExp(`\\b${needle}\\b`).test(s)) return key;
  return null;
 }
 
@@ -120,21 +123,21 @@ const COLORS = {
  metaDesc: 'Handmade cherry amber jewelry in 925 sterling silver. Deep red natural Baltic amber rings, earrings & pendants, handcrafted.',
  intro: [
  'Cherry amber is natural Baltic amber in its deepest red-to-cognac tones — warm, translucent and richly colored. AMBERRA sets it by hand in 925 sterling silver.',
- 'Genuine cherry deepens with age; each piece is one of a kind and arrives with a certificate of authenticity.'
+ 'In our catalog these pieces are listed as Red or Cherry. Each one is unique and arrives with a certificate of authenticity.'
  ],
  faq: [
- ['Is cherry amber real amber?', 'Yes, cherry amber is genuine natural Baltic amber in its deepest red-to-mahogany tones, not glass, plastic or bakelite. It is the same fossilised conifer resin known as succinite, formed around 40 million years ago in the Baltic region, and its rich color develops as it oxidises and darkens over time. Held to strong light, real cherry stays translucent and glows red rather than looking flat and black. You can also recognize genuine amber because it is warm and light in the hand, floats in salt water, and carries faint natural inclusions. AMBERRA certifies every piece as authentic.'],
- ['Is cherry amber dyed?', 'AMBERRA cherry amber is naturally dark Baltic amber, so its deep red color comes from the stone itself and from age rather than from dye. The rich, wine-like hue develops as amber is exposed to oxygen over decades and centuries, its surface slowly oxidising from gold toward cognac and finally cherry, which is why so much genuinely antique jewelry carries these tones. Some sellers deepen pale stones with heat treatment or pass off red glass as cherry, but our stones are naturally dark, genuine, and one of a kind, each set by hand in 925 sterling silver.']
+ ['Is cherry amber real amber?', 'Cherry is a color name, not a separate stone: it describes Baltic amber in red-to-mahogany tones. Red glass, plastic and bakelite are also sold under the same name, so it is worth checking. Real amber feels warm and light in the hand and floats in salt water, while glass is cold and sinks. Held to strong light, translucent cherry amber glows red instead of looking flat and black. Every AMBERRA piece comes with a certificate of authenticity.'],
+ ['Can cherry amber be heated or dyed?', 'It can. Amber darkens on its own as it ages, and it can also be heated or dyed to change its color; the Gemological Institute of America (GIA) describes both treatments. The color alone does not show which one you are looking at. Ask the seller about the particular stone, and treat all red amber gently: keep it away from heat, long sunlight and chemicals, because dyes can be unstable. If you want to know more about one of our pieces, message us before you order.']
  ] },
- honey: { label: 'Honey Amber', h1: 'Honey Amber Jewelry',
- metaTitle: 'Honey Amber Jewelry in Sterling Silver | AMBERRA',
+ honey: { label: 'Honey Amber', h1: 'Honey & Golden Amber Jewelry',
+ metaTitle: 'Honey Amber Jewelry: Golden & Yellow Amber | AMBERRA',
  metaDesc: 'Handmade honey amber jewelry in 925 sterling silver — warm golden Baltic amber rings, earrings & pendants, handcrafted.',
  intro: [
- 'Honey amber is the classic warm-gold Baltic amber — clear, glowing and timeless. AMBERRA hand-sets it in 925 sterling silver.',
- 'Each honey piece is natural and unique, finished by our artisans.'
+ 'Honey amber is Baltic amber in warm gold, from lemon yellow to deep honey. AMBERRA hand-sets it in 925 sterling silver.',
+ 'In our catalog these pieces are listed as Honey, Yellow or Lemon. Some stones are clear, others are softly clouded, and no two are the same.'
  ],
  faq: [
- ['What is honey amber?', 'Honey amber is natural Baltic amber in a warm golden, translucent tone, the most classic amber color and the shade most people picture when they think of amber. It is the same fossilised conifer resin known as succinite, formed around 40 million years ago in the Baltic region, and it owes its clarity to resin that hardened with few trapped bubbles, letting light pass straight through. Honey stones often preserve faint natural inclusions of ancient bark or plant fiber. Because it flatters every skin tone and reads as both classic and contemporary, honey is an ideal first amber, hand-set by AMBERRA in 925 sterling silver.']
+ ['What is honey amber?', 'Honey amber is Baltic amber in a warm golden tone, the shade most people picture when they think of amber. It is fossilised conifer resin, known as succinite, that formed around 40 million years ago in the Baltic region. Clear honey stones have few trapped bubbles, so light passes through them; stones with more bubbles look softer and cloudier. Yellow and lemon amber belong to the same golden family, only lighter. AMBERRA sets honey, yellow and lemon amber by hand in 925 sterling silver.']
  ] },
  cognac: { label: 'Cognac Amber', h1: 'Cognac Amber Jewelry',
  metaTitle: 'Cognac Amber Jewelry in Sterling Silver | AMBERRA',
@@ -166,12 +169,12 @@ const COLORS = {
  faq: [
  ['Why is blue amber so rare?', 'Blue amber is among the rarest amber in the world because its blue is not pigment but a natural optical effect that forms only under specific conditions. The body of the stone stays golden, while trace compounds formed as the resin fossilised absorb ultraviolet light and re-emit it as a luminous blue, strongest in sunlight and daylight. Only a small fraction of mined Baltic amber shows this fluorescence, which is why untreated blue stones sit among the most sought-after fossil resins on earth. Because supply is so limited, AMBERRA blue pieces are made in small numbers, each genuine natural and unique.']
  ] },
- butterscotch: { label: 'Butterscotch Amber', h1: 'Butterscotch Amber Jewelry',
- metaTitle: 'Butterscotch Amber Jewelry in Sterling Silver | AMBERRA',
- metaDesc: 'Handmade butterscotch amber jewelry in 925 sterling silver — creamy opaque natural Baltic amber, handcrafted.',
+ butterscotch: { label: 'Butterscotch Amber', h1: 'Butterscotch & Milky Amber Jewelry',
+ metaTitle: 'Butterscotch & Milky Amber Jewelry | AMBERRA',
+ metaDesc: 'Butterscotch, milky and white Baltic amber rings, earrings, pendants and bracelets, set by hand in 925 sterling silver. Delivery in Bali included.',
  intro: [
  'Butterscotch amber is creamy, opaque natural Baltic amber — soft, buttery and warm. AMBERRA sets it by hand in 925 sterling silver.',
- 'Each butterscotch piece is genuine and unique, made by our artisans.'
+ 'In our catalog these pieces are listed as Milky or White. Each one is unique, from ivory to warm cream, and made by our artisans.'
  ],
  faq: [
  ['What is butterscotch amber?', 'Butterscotch amber, sometimes called butter amber, is natural Baltic amber that is creamy and opaque rather than clear and translucent. It is the same fossilised conifer resin known as succinite that formed around 40 million years ago in the Baltic region, and its soft, milky warmth comes from countless microscopic air bubbles trapped in the resin. Where clear honey amber transmits light, these bubbles scatter it, producing a gentle, buttery glow, and the denser the bubbles the deeper the butterscotch tone. The look is soft, antique and quietly luxurious, which is why AMBERRA sets it by hand in 925 sterling silver for elegant everyday pieces.']
@@ -184,7 +187,7 @@ const COLORS = {
  'Every mosaic piece is a one-off arrangement of genuine amber, handmade.'
  ],
  faq: [
- ['Is mosaic amber dyed?', 'No, mosaic or multi-color amber uses genuine natural Baltic amber of different tones combined by hand, never dyed or artificially colored stone. Every fragment is authentic succinite, the fossilised conifer resin that formed around 40 million years ago, and its cherry, cognac, honey and green shades all come from how each piece aged and formed naturally over that long history. Because each mosaic is assembled by hand from individually chosen fragments, no two pieces can ever match exactly, so a mosaic bracelet or pendant is genuinely one of a kind. AMBERRA sets every mosaic in 925 sterling silver and includes a certificate of authenticity.']
+ ['What is multi-color amber jewelry?', 'Multi-color or mosaic amber jewelry combines Baltic amber stones of different tones in one piece, for example dark cognac next to honey and cream. In our catalog these pieces are listed as Mix. The stones are matched by hand, so two pieces of the same design will still differ in shade and pattern. AMBERRA sets multi-color amber in 925 sterling silver and includes a certificate of authenticity.']
  ] },
  raw: { label: 'Raw Amber', h1: 'Raw Amber Jewelry',
  metaTitle: 'Raw Amber Jewelry in Sterling Silver | AMBERRA',
@@ -406,11 +409,11 @@ const SECTIONS = {
  ['How to Wear Cherry Amber', [
  'Cherry’s depth reads as elegant and dressy. Against 925 sterling silver it turns cool and modern; against gold-plated settings it warms into something vintage and rich. A cherry ring or pendant makes a natural statement piece, while studs keep the color subtle.'
  ]],
- ['Is Cherry Amber Real or Treated?', [
- 'Some sellers deepen pale amber with heat treatment; others sell red glass or bakelite as "cherry amber". AMBERRA cherry amber is naturally dark Baltic amber, genuine. Real cherry stones are warm and light in the hand, carries faint natural inclusions, and glows red under strong light — plastic does not.'
+ ['Natural, Treated or Imitation?', [
+ 'Red amber on the market can be natural, heated or dyed, and red glass or bakelite is sometimes sold as "cherry amber". Simple checks help with the imitations: real amber is warm and light in the hand and floats in salt water, while glass is cold and sinks. Heating and dyeing are harder to see, so ask the seller about the stone.'
  ]],
  ['Why Aged Amber Turns Cherry', [
- 'The deep red of this shade is largely a story of time. As amber is exposed to oxygen over decades and centuries, its surface slowly oxidises and darkens from gold toward cognac and finally cherry. This is why so much genuinely antique amber carries these rich tones, and why cherry amber feels heirloom even when newly set.'
+ 'The deep red of this shade is largely a story of time. As amber is exposed to oxygen over decades and centuries, its surface slowly oxidises and darkens from gold toward cognac and finally cherry. This is why old amber beads are often darker than new ones, and why cherry amber feels heirloom even when newly set.'
  ]],
  ['Cherry Amber as a Gift', [
  'Its jewel-like depth makes cherry a memorable gift — striking enough to feel special, classic enough to wear for years. A cherry pendant or ring in 925 sterling silver arrives boxed with its certificate of authenticity, ready to give.'
@@ -418,16 +421,16 @@ const SECTIONS = {
  ],
  honey: [
  ['What Is Honey Amber?', [
- 'Honey amber is the classic golden Baltic amber — clear, warm and glowing, the color most people picture when they think of amber. It flatters every skin tone and pairs effortlessly with 925 sterling silver for everyday wear.'
+ 'Honey amber is the classic golden Baltic amber, the color most people picture when they think of amber. It ranges from pale lemon to deep gold and pairs easily with 925 sterling silver for everyday wear.'
  ]],
  ['Styling & Care', [
  'Because honey amber is bright and versatile, it works from daytime to evening. Keep it away from perfume, hairspray and heat, wipe with a soft cloth, and store it separately from harder gemstones to protect its surface.'
  ]],
  ['The Most Versatile Amber', [
- 'If you are buying your first amber, honey is the natural place to start. Its clear golden warmth flatters every skin tone, reads as both classic and contemporary, and pairs with everything from jeans to eveningwear. Set in 925 sterling silver, honey earrings or a pendant become pieces you reach for again and again.'
+ 'If you are buying your first amber, honey is the natural place to start. Its golden warmth reads as both classic and contemporary, and pairs with everything from jeans to eveningwear. Set in 925 sterling silver, honey earrings or a pendant become pieces you reach for again and again.'
  ]],
  ['The Science of Golden Amber', [
- 'Honey owes its clarity to resin that fossilised with few trapped bubbles, letting light pass straight through. As succinite, Baltic amber is unusually rich in succinic acid, and honey stones often preserve faint inclusions of ancient conifer bark or plant fiber — tiny time capsules from the Eocene forests that produced the resin some 40 million years ago.'
+ 'Clear honey amber fossilised with few trapped bubbles, letting light pass straight through. As succinite, Baltic amber is unusually rich in succinic acid, and stones can preserve faint inclusions of ancient conifer bark or plant fiber — tiny time capsules from the Eocene forests that produced the resin some 40 million years ago.'
  ]]
  ],
  cognac: [
@@ -483,21 +486,21 @@ const SECTIONS = {
  'Opaque "butter" amber has been treasured for generations and carries a distinctly vintage, heirloom feeling. Its soft, creamy surface hides the microscopic bubbles that scatter light and give the stone its glow. For anyone drawn to antique and old-world jewelry, butterscotch is the natural choice.'
  ]],
  ['Why Butterscotch Is Opaque', [
- 'The creamy opacity of butterscotch comes from countless microscopic air bubbles suspended in the succinite. Where clear honey amber transmits light, these bubbles scatter it, producing a soft, milky glow. The denser the bubbles, the deeper the butterscotch — an entirely natural clouding that was once reserved for ceremonial and royal pieces.'
+ 'The creamy opacity of butterscotch comes from countless microscopic air bubbles suspended in the succinite. Where clear honey amber transmits light, these bubbles scatter it, producing a soft, milky glow. The denser the bubbles, the deeper the butterscotch — which is why some stones look almost white and others a warm caramel cream.'
  ]]
  ],
  mosaic: [
  ['What Is Mosaic Amber?', [
  'Mosaic (multi-color) amber brings together natural Baltic amber of many tones — cherry, cognac, honey and green — arranged by hand in a single piece. Each mosaic is a one-off composition, impossible to repeat exactly.'
  ]],
- ['Handmade, Never Dyed', [
- 'Our mosaic pieces use genuine amber of different natural colors, not dyed stone. The result is a rich, layered look set in 925 sterling silver — one of the most distinctive styles AMBERRA makes.'
+ ['Matched by Hand', [
+ 'Our artisans choose stones of different tones and arrange them so that the colors balance. The result is a rich, layered look set in 925 sterling silver.'
  ]],
  ['One of a Kind by Design', [
  'Because each mosaic is assembled by hand from individually chosen amber fragments, no two pieces can ever match exactly. That is the appeal: a mosaic amber bracelet or pendant is genuinely unique, a small composition of cherry, cognac, honey and green tones that exists nowhere else.'
  ]],
- ['A Gallery of Natural Tones', [
- 'Every color in a mosaic piece — cherry, cognac, honey, green — is genuine Baltic amber that oxidised and formed differently across its 40-million-year history, then was matched by hand for balance. Nothing is dyed. A single mosaic effectively gathers the whole natural range of amber into one composition, which is why no two can repeat.'
+ ['Several Tones in One Piece', [
+ 'Amber is not one color. It runs from ivory and lemon through honey and cognac to deep red, and a multi-color piece puts several of these tones side by side. If you cannot decide on one shade, it is an easy way to wear them together.'
  ]]
  ],
  raw: [
