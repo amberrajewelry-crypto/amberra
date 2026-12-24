@@ -86,13 +86,13 @@ function pick(seed, arr) { let h = 0; for (let i = 0; i < seed.length; i++) h = 
 // No marketing claims that the source table does not state.
 const ABOUT_NOUN = { rings: 'ring', earrings: 'pair of earrings', pendants: 'pendant', bracelets: 'bracelet', chains: 'chain' };
 function stoneColor(p) { return (((p.props && p.props.Stone) || '').split(' · ')[1] || '').trim(); }
-// These shades of Baltic amber are toned, not natural colors (Vladimir 24.12): say so on the piece itself.
-const TONED_RE = /\b(green|blue|red|emerald|turquoise)\b/i;
-const isToned = (p) => TONED_RE.test(stoneColor(p));
+// All AMBERRA amber is toned, whatever the shade (Vladimir 24.12): say so on the piece itself.
+const isToned = (p) => /amber/i.test((p.props && p.props.Stone) || '');
 function stoneText(p, col) {
-  if (!col) return 'Baltic amber';
-  if (isToned(p)) return `genuine Baltic amber, toned ${col.toLowerCase().replace(' marble', '')}`;
-  return `Baltic amber in ${col === 'Mix' ? 'a mix of colors' : `a ${col.toLowerCase()} tone`}`;
+  if (!isToned(p)) return 'Baltic amber';
+  if (!col) return 'genuine Baltic amber, toned to reach its color';
+  if (col === 'Mix') return 'genuine Baltic amber in a mix of toned colors';
+  return `genuine Baltic amber, toned ${col.toLowerCase().replace(' marble', '')}`;
 }
 function platingPhrase(metal) {
   const m = String(metal || '').replace(/^925 Sterling Silver,?\s*/i, '');
