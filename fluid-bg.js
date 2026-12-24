@@ -42,6 +42,8 @@ const renderer = new THREE.WebGLRenderer({
 renderer.setSize(innerWidth, innerHeight)
 renderer.setPixelRatio(Math.min(devicePixelRatio, IS_MOBILE ? 1 : 1.5))
 renderer.autoClear = false
+// reading shader logs is a synchronous GPU round trip per program; only useful for debugging
+renderer.debug.checkShaderErrors = false
 
 const SLOW_FRAME_MS = 120        // CPU time of one frame that means "no real GPU"
 const SLOW_FRAMES_TO_STOP = 3    // consecutive slow frames before holding the last frame
@@ -171,9 +173,6 @@ void main() {
   gl_FragColor=vec4(0.90*g,0.72*g,0.16*g,1);
 }`,{})
 
-renderTo(velInitMat,velA); renderTo(velInitMat,velB)
-renderTo(colInitMat,colA); renderTo(colInitMat,colB)
-renderTo(clearMat,pressA); renderTo(clearMat,pressB)
 
 const compMat = makeMat(`
 precision highp float; varying vec2 vUV;
@@ -226,6 +225,55 @@ composer.addPass(new RenderPass(dispScene, dispCamera))
 composer.addPass(new EffectPass(dispCamera, new BloomEffect({
   intensity:1.5, luminanceThreshold:0.42, luminanceSmoothing:0.5, radius:0.70,
 })))
+
+// registered before the async compile so a rotation meanwhile is not lost
+window.addEventListener('resize',()=>{
+  renderer.setSize(innerWidth,innerHeight)
+  composer.setSize(innerWidth,innerHeight)
+  dispRT.setSize(innerWidth,innerHeight)
+  forceMat.uniforms.uAspect.value=innerWidth/innerHeight
+  injectMat.uniforms.uAspect.value=innerWidth/innerHeight
+  // a resized canvas is cleared: redraw the held frame once
+  if (fluidFrozen) { renderTo(compMat,dispRT); renderer.setRenderTarget(null); composer.render() }
+})
+
+// Compile every sim shader off the main thread (KHR_parallel_shader_compile) before the first
+// draw: linking them synchronously inside the first frame froze phones for seconds.
+// The render target is part of the program key, so compile against the one used for drawing.
+// One at a time: a full compile queue would stall the 3D drop, which shares the GPU process.
+const nextTask = () => new Promise(r => setTimeout(r, 0))
+async function precompile(mat, target) {
+  quad.material = mat
+  renderer.setRenderTarget(target)
+  const done = renderer.compileAsync(simScene, simCamera).catch(() => {})
+  renderer.setRenderTarget(null)
+  await done
+}
+// materials owned by the bloom passes (nested passes and effects included)
+function passMaterials(root) {
+  const seen = new Set(), mats = new Set()
+  const walk = (o, depth) => {
+    if (!o || typeof o !== 'object' || seen.has(o) || depth > 4) return
+    seen.add(o)
+    if (o.isMaterial) { mats.add(o); return }
+    if (o.isObject3D || o.isTexture || o.isRenderTarget || o === renderer) return
+    for (const v of o instanceof Map ? o.values() : Object.values(o)) walk(v, depth + 1)
+  }
+  walk(root, 0)
+  return mats
+}
+for (const m of [advMat, forceMat, divMat, jacMat, gradMat, injectMat, clearMat, velInitMat, colInitMat, compMat]) {
+  await precompile(m, velA)
+}
+const screenMat = composer.passes[composer.passes.length - 1].fullscreenMaterial
+for (const m of passMaterials(composer.passes)) await precompile(m, m === screenMat ? null : velA)
+
+renderTo(velInitMat,velA); renderTo(velInitMat,velB)
+await nextTask()
+renderTo(colInitMat,colA); renderTo(colInitMat,colB)
+await nextTask()
+renderTo(clearMat,pressA); renderTo(clearMat,pressB)
+await nextTask()
 
 const mouseUV=new THREE.Vector2(-1,-1), prevUV=new THREE.Vector2(-1,-1), delta=new THREE.Vector2(0,0)
 let active=false, lastUserMove=0
@@ -322,15 +370,5 @@ function animate(){
 }
 animate()
 requestAnimationFrame(() => { window.__ambFluidReady = true; dispatchEvent(new Event('amberra:fluid-ready')) })
-
-window.addEventListener('resize',()=>{
-  renderer.setSize(innerWidth,innerHeight)
-  composer.setSize(innerWidth,innerHeight)
-  dispRT.setSize(innerWidth,innerHeight)
-  forceMat.uniforms.uAspect.value=innerWidth/innerHeight
-  injectMat.uniforms.uAspect.value=innerWidth/innerHeight
-  // a resized canvas is cleared: redraw the held frame once
-  if (fluidFrozen) { renderTo(compMat,dispRT); renderer.setRenderTarget(null); composer.render() }
-})
 
 }
