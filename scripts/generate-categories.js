@@ -41,13 +41,13 @@ const TYPES = {
  metaTitle: 'Handmade Sterling Silver Rings with Baltic Amber | AMBERRA',
  metaDesc: 'Handmade Baltic amber rings in 925 sterling silver, shaped by hand by our artisans. Cherry, cognac, green & honey amber.',
  intro: [
- 'Amber rings from AMBERRA are cut from genuine Baltic amber and set by hand in 925 sterling silver. Every stone is natural — no two are alike, from deep cherry and cognac to green, honey and rare blue amber.',
+ 'Amber rings from AMBERRA are cut from genuine Baltic amber and set by hand in 925 sterling silver. No two stones are alike, from deep cherry, cognac and honey to toned green and blue amber.',
  'Choose a bold cocktail silhouette or a fine everyday band. Each ring ships with a certificate of authenticity and is available in US ring sizes 5–9.',
  'An amber ring also makes a meaningful promise ring or anniversary gift. Baltic amber is resin that has kept its warmth for forty million years, an easy symbol of something made to last. A handmade sterling silver band set with a single warm stone reads as personal rather than mass-produced, and because every amber cabochon is unique, no one else wears exactly the same ring.',
- 'Shop amber rings by color: cherry and cognac for depth, honey and butterscotch for everyday warmth, green and rare blue for something unusual. Unsure of a size? Measure a ring the wearer already owns and match it to the size guide on each product page, or contact us for guidance and custom sizing. Every ring is nickel-free 925 sterling silver, hypoallergenic and gentle on the skin.'
+ 'Shop amber rings by color: cherry and cognac for depth, honey and butterscotch for everyday warmth, toned green and blue for something unusual. Unsure of a size? Measure a ring the wearer already owns and match it to the size guide on each product page, or contact us for guidance and custom sizing. Every ring is nickel-free 925 sterling silver, hypoallergenic and gentle on the skin.'
  ],
  faq: [
- ['Are AMBERRA amber rings real Baltic amber?', 'Yes, every AMBERRA amber ring is set with genuine natural Baltic amber, the fossilised conifer resin known to gemologists as succinite, formed around 40 million years ago in the Baltic region. Each ring is hand-set in solid 925 sterling silver by our silversmiths, and ships with a certificate of authenticity. Because the stone is natural rather than pressed or dyed, every ring is one of a kind, with its own color and inclusions. To verify amber yourself, note that real amber is warm to the touch, floats in salt water, and is far lighter than glass.'],
+ ['Are AMBERRA amber rings real Baltic amber?', 'Yes, every AMBERRA amber ring is set with genuine natural Baltic amber, the fossilised conifer resin known to gemologists as succinite, formed around 40 million years ago in the Baltic region. Each ring is hand-set in solid 925 sterling silver by our silversmiths, and ships with a certificate of authenticity. Because the stone is genuine amber and never pressed, every ring is one of a kind, with its own color and inclusions. To verify amber yourself, note that real amber is warm to the touch, floats in salt water, and is far lighter than glass.'],
  ['What ring sizes do you offer?', 'AMBERRA amber rings are available in US ring sizes 5 to 9, covering most adult finger sizes. Each product page includes a size guide to help you choose, and you can contact us if you need guidance or custom sizing. Because natural Baltic amber is remarkably light, even bold cocktail styles wear comfortably all day. Every ring is hand-set in 925 sterling silver by our artisans, and arrives with a certificate of authenticity. If you are unsure of your size, measure a ring you already own and compare it to the guide.'],
  ['How do I care for an amber ring?', 'To care for an amber ring, avoid perfume, heat and ultrasonic cleaners, since amber is a soft, organic stone that can be damaged by chemicals and vibration. Wipe it gently with a soft cloth and store it separately from harder gemstones and metals that could scratch its surface. Put your ring on last, after applying lotion and hairspray, and take it off before showering, swimming or sleeping. The 925 sterling silver setting can darken slowly with air; a soft cloth restores its shine. Cared for simply, an amber ring keeps its warm glow for decades.']
  ] },
@@ -62,7 +62,7 @@ const TYPES = {
  ],
  faq: [
  ['Are the earrings sterling silver?', 'Yes, AMBERRA earrings are made from solid 925 sterling silver, with some pieces finished in 18k gold plating over sterling. The hooks and posts are hypoallergenic sterling silver, which makes them a gentle choice for sensitive ears that react to base-metal jewelry. Sterling silver is one of the traditional metals for Baltic amber, cool and neutral in tone so it frames the warm stone rather than competing with it. Every pair is hand-forged one at a time by our artisans and arrives with a certificate of authenticity covering both the amber and the metal.'],
- ['Is the amber natural?', 'Yes, every AMBERRA earring uses natural Baltic amber, the fossilised conifer resin known as succinite that formed around 40 million years ago in the Baltic region. Color and inclusions vary from pair to pair because the stone is genuine, never pressed, reconstituted or dyed. That natural variation means no two pairs are exactly alike, from deep cherry and cognac to golden honey, green and rare blue amber. To recognize real amber, note that it is warm to the touch, light in weight, and often carries tiny natural bubbles or inclusions. Each pair ships with a certificate of authenticity.']
+ ['Is the amber natural?', 'Yes, every AMBERRA earring uses natural Baltic amber, the fossilised conifer resin known as succinite that formed around 40 million years ago in the Baltic region. Color and inclusions vary from pair to pair because the stone is genuine, never pressed or reconstituted. That natural variation means no two pairs are exactly alike, from deep cherry and cognac to golden honey, toned green and blue amber. To recognize real amber, note that it is warm to the touch, light in weight, and often carries tiny natural bubbles or inclusions. Each pair ships with a certificate of authenticity.']
  ] },
  pendants: { label: 'Pendants', h1: 'Handmade Sterling Silver Pendants with Baltic Amber',
  metaTitle: 'Sterling Silver Amber Pendants, Handmade | AMBERRA',
@@ -70,12 +70,12 @@ const TYPES = {
  intro: [
  'Amber pendant necklaces from AMBERRA frame a single natural Baltic amber cabochon in hand-worked sterling silver. Wear one alone or layered; pair with any AMBERRA silver chain.',
  'Each pendant is one of a kind, cut from genuine Baltic amber and finished by hand.',
- 'Shop amber pendants by color and by scale: a fine honey cabochon for daily layering, a deep cherry or cognac drop for a single statement, green or rare blue amber for something unusual. A shorter chain keeps the stone high on the collarbone, while a longer one lets it fall for a layered look.',
+ 'Shop amber pendants by color and by scale: a fine honey cabochon for daily layering, a deep cherry or cognac drop for a single statement, toned green or blue amber for something unusual. A shorter chain keeps the stone high on the collarbone, while a longer one lets it fall for a layered look.',
  'An amber pendant is one of the easiest amber gifts to get right — it suits any neckline and needs no sizing. Set in nickel-free 925 sterling silver, it is hypoallergenic and made to be worn every day, and because the stone is natural, no two pendants are exactly alike.'
  ],
  faq: [
  ['Do pendants come with a chain?', 'Some AMBERRA pendants include a matching chain, while others are sold as the pendant alone so you can choose your own length and style. Where a chain is not included, pair the pendant with any AMBERRA sterling silver chain from our Chains collection to build your own necklace. Our chains come in cable and link styles and lengths from 40 to 60 cm: a shorter chain keeps the amber high on the collarbone, while a longer one lets it fall for a layered look. Match the chain metal tone to the pendant setting for a seamless finish.'],
- ['What amber colors are available?', 'AMBERRA amber pendants are available in a full spectrum of natural Baltic amber tones, including cherry, cognac, honey, green, butterscotch and rare blue amber, depending on the individual piece. Every color is natural to the stone rather than dyed or artificially treated, so each pendant is one of a kind, cut from genuine Baltic amber and finished by hand. The tone of amber depends on how the resin formed and how light passes through it, which is why shades range from clear golden honey to deep translucent cherry and opaque creamy butterscotch.']
+ ['What amber colors are available?', 'AMBERRA amber pendants are available in a range of Baltic amber colors, including cherry, cognac, honey, butterscotch and toned green and blue, depending on the individual piece. Green and blue stones are toned to reach their color. Each pendant is one of a kind, cut from genuine Baltic amber and finished by hand. The tone of amber depends on how the resin formed and how light passes through it, which is why shades range from clear golden honey to deep translucent cherry and opaque creamy butterscotch.']
  ] },
  bracelets: { label: 'Bracelets', h1: 'Handmade Sterling Silver Bracelets with Baltic Amber',
  metaTitle: 'Handmade Sterling Silver Bracelets with Amber | AMBERRA',
@@ -88,7 +88,7 @@ const TYPES = {
  ],
  faq: [
  ['What bracelet sizes are available?', 'Most AMBERRA bracelets fit wrists of about 15 to 19 cm, and beaded styles are adjustable for extra give. To find your size, wrap a soft tape measure snugly around your wrist and add a little room for comfort, then check the sizing note on each product page. Because natural Baltic amber is remarkably light, even bold cuff and link bracelets wear comfortably all day. Every bracelet is hand-set in 925 sterling silver by our artisans and ships with a certificate of authenticity. Contact us if you need guidance or a custom length for a wrist outside this range.'],
- ['Is multi-color amber natural?', 'Yes, multi-color or mosaic amber combines pieces of natural Baltic amber in different tones, arranged by hand rather than dyed or artificially colored. Each fragment is genuine succinite, the fossilised conifer resin that formed around 40 million years ago, and its cherry, cognac, honey and green shades all come from how the resin aged and formed naturally. Because a mosaic is assembled by hand from individually chosen fragments, no two pieces are ever exactly alike, which makes every mosaic bracelet genuinely one of a kind. Each piece is set in 925 sterling silver and arrives with a certificate of authenticity.']
+ ['Is multi-color amber natural?', 'Yes, multi-color or mosaic amber combines pieces of genuine Baltic amber in different tones, arranged by hand. Green and blue stones are toned. Each fragment is genuine succinite, the fossilised conifer resin that formed around 40 million years ago. Because a mosaic is assembled by hand from individually chosen fragments, no two pieces are ever exactly alike, which makes every mosaic bracelet genuinely one of a kind. Each piece is set in 925 sterling silver and arrives with a certificate of authenticity.']
  ] },
  chains: { label: 'Chains', h1: 'Sterling Silver Chains',
  metaTitle: 'Sterling Silver Chains — Handcrafted | AMBERRA',
@@ -151,23 +151,23 @@ const COLORS = {
  ] },
  green: { label: 'Green Amber', h1: 'Green Amber Jewelry',
  metaTitle: 'Green Amber Jewelry in Sterling Silver | AMBERRA',
- metaDesc: 'Handmade green amber jewelry in 925 sterling silver — natural Baltic amber with green tones, handcrafted.',
+ metaDesc: 'Handmade green amber jewelry in 925 sterling silver: genuine Baltic amber toned to a deep green, set by hand.',
  intro: [
- 'Green amber is natural Baltic amber with cool green depths — distinctive and eye-catching against sterling silver.',
+ 'Our green amber is genuine Baltic amber, toned to a cool, deep green that stands out against sterling silver.',
  'AMBERRA green amber is genuine and hand-finished; each piece is unique.'
  ],
  faq: [
- ['Is green amber natural?', 'Yes, AMBERRA green amber is genuine natural Baltic amber, the fossilised conifer resin known as succinite that formed around 40 million years ago in the Baltic region. Its cool green depth is not a dye: the effect appears when translucent amber is set over a darker backing that draws out its green undertones, or where fine plant and mineral inclusions scatter light toward the green end of the spectrum. Because genuine green tones are far rarer than honey or cognac, each green piece is produced in small numbers, authenticated and set individually by hand in 925 sterling silver, making every one a distinctive, one-of-a-kind piece.']
+ ['Is green amber natural?', 'The stone is genuine Baltic amber, a fossilised conifer resin known as succinite. The green is not its natural color: AMBERRA green amber is toned to reach that shade. Inclusions and small variations in the stone make each piece one of a kind. Each one is set by hand in 925 sterling silver and arrives with a certificate of authenticity.']
  ] },
  blue: { label: 'Blue Amber', h1: 'Blue Amber Jewelry',
  metaTitle: 'Blue Amber Jewelry in Sterling Silver | AMBERRA',
- metaDesc: 'Handmade blue amber jewelry in 925 sterling silver — rare natural blue amber, handcrafted. A collector favorite.',
+ metaDesc: 'Handmade blue amber jewelry in 925 sterling silver: genuine Baltic amber toned to a deep blue, set by hand.',
  intro: [
- 'Blue amber is among the rarest natural amber, shifting blue under daylight. AMBERRA sets each rare stone by hand in 925 sterling silver.',
- 'Because blue amber is scarce, pieces are limited and each is one of a kind with a certificate of authenticity.'
+ 'Our blue amber is genuine Baltic amber, toned to a deep blue. AMBERRA sets each stone by hand in 925 sterling silver.',
+ 'Each piece is one of a kind and arrives with a certificate of authenticity.'
  ],
  faq: [
- ['Why is blue amber so rare?', 'Blue amber is among the rarest amber in the world because its blue is not pigment but a natural optical effect that forms only under specific conditions. The body of the stone stays golden, while trace compounds formed as the resin fossilised absorb ultraviolet light and re-emit it as a luminous blue, strongest in sunlight and daylight. Only a small fraction of mined Baltic amber shows this fluorescence, which is why untreated blue stones sit among the most sought-after fossil resins on earth. Because supply is so limited, AMBERRA blue pieces are made in small numbers, each genuine natural and unique.']
+ ['Is blue amber natural?', 'The stone is genuine Baltic amber, a fossilised conifer resin known as succinite. The blue is not its natural color: AMBERRA blue amber is toned to reach that shade. Each piece is set by hand in 925 sterling silver and arrives with a certificate of authenticity.']
  ] },
  butterscotch: { label: 'Butterscotch Amber', h1: 'Butterscotch & Milky Amber Jewelry',
  metaTitle: 'Butterscotch & Milky Amber Jewelry | AMBERRA',
@@ -207,10 +207,10 @@ const HUB = {
  metaDesc: 'Handmade Baltic amber jewelry in 925 sterling silver — rings, earrings, pendants & bracelets in cherry, cognac, honey, green & blue amber. Handcrafted.',
  intro: [
  'AMBERRA is a handcrafted jewelry house, illuminated in Bali. Every piece pairs genuine Baltic amber — a 40-million-year-old fossil resin — with 925 sterling silver, shaped one at a time by our artisans.',
- 'Explore amber by type — rings, earrings, pendants, bracelets and chains — or by color, from deep cherry and cognac to golden honey, green and rare blue amber. Each piece is one of a kind and arrives with a certificate of authenticity.'
+ 'Explore amber by type — rings, earrings, pendants, bracelets and chains — or by color, from deep cherry and cognac to golden honey, toned green and blue amber. Each piece is one of a kind and arrives with a certificate of authenticity.'
  ],
  faq: [
- ['What is Baltic amber?', 'Baltic amber, known to gemologists as succinite, is fossilised tree resin roughly 40 million years old, formed from ancient conifer forests that grew around the Baltic Sea and the wider Baltic region including Poland, Lithuania and Latvia. Over millions of years the resin hardened and mineralised into the warm, glowing stone used in jewelry today. It is prized for its rich color, its light weight, and the tiny natural inclusions of air, plant matter or occasionally insects that prove its origin. AMBERRA works only with authentic natural Baltic amber, never pressed, reconstituted or dyed substitutes, setting each stone by hand in 925 sterling silver.'],
+ ['What is Baltic amber?', 'Baltic amber, known to gemologists as succinite, is fossilised tree resin roughly 40 million years old, formed from ancient conifer forests that grew around the Baltic Sea and the wider Baltic region including Poland, Lithuania and Latvia. Over millions of years the resin hardened and mineralised into the warm, glowing stone used in jewelry today. It is prized for its rich color, its light weight, and the tiny natural inclusions of air, plant matter or occasionally insects that prove its origin. AMBERRA works only with authentic natural Baltic amber, never pressed or reconstituted substitutes, setting each stone by hand in 925 sterling silver.'],
  ['How do I know AMBERRA amber is real?', 'Every AMBERRA piece uses genuine natural Baltic amber and ships with a certificate of authenticity, so authenticity is guaranteed with each order. You can also confirm real amber yourself using the simple tests jewelers rely on: genuine amber floats in salt water, feels warm to the touch rather than cold like glass, becomes electrostatic and attracts light objects when rubbed, and smells faintly of pine or resin when warmed. Real amber is also noticeably lighter than glass or plastic and usually contains natural bubbles or inclusions. Our journal explains these at-home tests in more detail if you would like to verify amber yourself.'],
  ['What metal do you use?', 'AMBERRA sets its Baltic amber primarily in solid 925 sterling silver, the international standard for fine jewelry at 92.5 percent pure silver, with selected pieces finished in 18k gold plating over sterling. We never use plated base metal. Sterling silver is durable, hypoallergenic and neutral in tone, so it protects the soft amber stone and lets its warm color lead. All settings, including the hooks and posts on earrings, are hand-forged by our artisans, which is why no two pieces are identical. Each order includes a certificate of authenticity covering both the amber and the metal.'],
  ['Do you ship to the US?', 'Yes, AMBERRA ships worldwide, including to the United States; the cost is agreed with our team. Delivery within Bali is included in the price. Every order is tracked from our studio, so you can follow your piece on its way. Because each item is handcrafted with natural Baltic amber and 925 sterling silver, orders are prepared individually and boxed with a certificate of authenticity, ready to wear or to give. Whether you are ordering a ring, earrings, a pendant or a bracelet, delivery is available internationally with tracking. If you have questions about your destination or delivery, our team is happy to help before you order.']
@@ -287,12 +287,12 @@ const AMBER_RINGS = {
  metaTitle: 'Amber Rings — Natural Baltic Amber in 925 Silver | AMBERRA',
  metaDesc: 'Natural Baltic amber rings, hand-set in 925 sterling silver by our artisans. Cherry, cognac, green & honey amber. US sizes 5–9, certificate included.',
  intro: [
- 'An amber ring is the most personal way to wear Baltic amber — a single natural stone, warm against the skin, framed in hand-worked 925 sterling silver. Because the amber is genuine, no two AMBERRA rings are the same: the color runs from deep cherry and cognac to golden honey, green and rare blue.',
+ 'An amber ring is the most personal way to wear Baltic amber — a single natural stone, warm against the skin, framed in hand-worked 925 sterling silver. Because the amber is genuine, no two AMBERRA rings are the same: the color runs from deep cherry and cognac to golden honey, toned green and blue.',
  'Choose a bold cocktail stone or a fine everyday band. Every ring is set by hand by our artisans, comes in US sizes 5–9, and ships with a certificate of authenticity.'
  ],
  faq: [
- ['Are AMBERRA amber rings genuine Baltic amber?', 'Yes, every AMBERRA amber ring is set with genuine natural Baltic amber — the fossilised conifer resin gemologists call succinite, formed around 40 million years ago in the Baltic region — hand-set in solid 925 sterling silver. Because the stone is natural rather than pressed or dyed, every ring is one of a kind, with its own color and inclusions, and each ships with a certificate of authenticity. To check amber yourself, note that it is warm to the touch, floats in salt water, and is far lighter than glass.'],
- ['What amber colors do the rings come in?', 'AMBERRA amber rings are cut from the full natural spectrum of Baltic amber, from deep cherry and cognac through golden honey to green and rare blue amber, depending on the individual stone. Every tone is natural to the resin rather than dyed or heat-forced, which is why each ring is genuinely one of a kind. Cherry and cognac read rich and formal, honey is the timeless classic, and green and blue are the rarest and most collectible. Each ring is hand-set in 925 sterling silver.'],
+ ['Are AMBERRA amber rings genuine Baltic amber?', 'Yes, every AMBERRA amber ring is set with genuine natural Baltic amber — the fossilised conifer resin gemologists call succinite, formed around 40 million years ago in the Baltic region — hand-set in solid 925 sterling silver. Because the stone is genuine amber and never pressed, every ring is one of a kind, with its own color and inclusions, and each ships with a certificate of authenticity. To check amber yourself, note that it is warm to the touch, floats in salt water, and is far lighter than glass.'],
+ ['What amber colors do the rings come in?', 'AMBERRA amber rings are made in a wide range of Baltic amber colors, from deep cherry and cognac through golden honey to toned green and blue, depending on the individual stone. Green and blue stones are toned to reach their color. Inclusions and small variations make each ring one of a kind. Cherry and cognac read rich and formal, honey is the timeless classic, and toned green and blue are the most unusual. Each ring is hand-set in 925 sterling silver.'],
  ['What ring sizes are available?', 'AMBERRA amber rings come in US ring sizes 5 to 9, which covers most adult finger sizes, and every product page includes a size guide. Because natural Baltic amber is remarkably light, even a bold cocktail stone wears comfortably all day. If you need a size outside this range or custom sizing, contact us — because we work by hand, we can often accommodate it. Every ring is hand-set in 925 sterling silver and arrives with a certificate of authenticity.'],
  ['How do I care for an amber ring?', 'Avoid perfume, heat and ultrasonic cleaners, since amber is a soft, organic stone that chemicals and vibration can damage. Wipe the ring gently with a soft cloth and store it apart from harder gemstones that could scratch it. Put the ring on last, after lotion and hairspray, and take it off before showering, swimming or sleeping. The 925 sterling silver setting darkens slowly with air; a soft silver cloth restores its shine. Cared for simply, an amber ring keeps its warm glow for decades.']
  ]
@@ -306,7 +306,7 @@ const SECTIONS = {
  'That organic nature is exactly why an amber ring feels personal. Each stone carries its own color, its own faint inclusions, its own way of catching light — so your ring is not one of a production run but the only one shaped around that particular piece of amber.'
  ]],
  ['Choosing Your Amber Color', [
- 'The single biggest choice in an amber ring is color, and it is entirely natural to the stone. Cherry and cognac are the deepest, most saturated tones — dramatic on the hand and flattering as a formal or statement ring. Honey is the classic warm gold most people picture when they think of amber: versatile, timeless and easy to wear every day. Green and blue amber are the rarest, prized by collectors for how they shift under different light.',
+ 'The single biggest choice in an amber ring is color. Cherry and cognac are the deepest, most saturated tones — dramatic on the hand and flattering as a formal or statement ring. Honey is the classic warm gold most people picture when they think of amber: versatile, timeless and easy to wear every day. Our green and blue amber is toned to reach its color.',
  'Because every stone is genuine, the exact shade of the ring you receive is unique to it. If you have a specific tone in mind, tell us — our artisans set each ring by hand and can often match a color preference to an available stone.'
  ]],
  ['Set by Hand in 925 Sterling Silver', [
@@ -356,17 +356,17 @@ const SECTIONS = {
  'The amber itself travels much further. It is genuine Baltic amber, fossil resin from the forests that grew around the Baltic Sea some 40 million years ago — a material with its own long story, brought together with hand-worked 925 sterling silver.'
  ]],
  ['Honest Materials, Built to Last', [
- 'We use two materials and no shortcuts: natural Baltic amber, never pressed reconstitute or dyed imitation, and solid 925 sterling silver, never plated base metal. Real materials cost more and demand more skill to work, but they are what let a piece be repaired, re-polished and handed on rather than thrown away.',
+ 'We use two materials and no shortcuts: natural Baltic amber, never pressed reconstitute or plastic imitation, and solid 925 sterling silver, never plated base metal. Real materials cost more and demand more skill to work, but they are what let a piece be repaired, re-polished and handed on rather than thrown away.',
  'That is also why we send a certificate of authenticity with every order, covering both the amber and the silver. You should know exactly what you are wearing — and be able to keep it for a lifetime.'
  ]]
  ],
  hub: [
  ['What Is Baltic Amber?', [
  'Baltic amber, known to gemologists as succinite, is fossilised resin from ancient conifer forests that grew around the Baltic Sea some 40 million years ago. Over millennia the resin hardened, mineralised and was carried by rivers and seas into the deposits mined today. It is remarkably light, warm to the touch, and glows from within — qualities no glass or plastic imitation can match.',
- 'Genuine Baltic amber often holds tiny inclusions — trapped air, plant matter, occasionally an insect — small proofs of its natural origin. AMBERRA works only with authentic Baltic amber, never copal (young resin) or pressed and dyed substitutes.'
+ 'Genuine Baltic amber often holds tiny inclusions — trapped air, plant matter, occasionally an insect — small proofs of its natural origin. AMBERRA works only with authentic Baltic amber, never copal (young resin) or pressed substitutes.'
  ]],
- ['A Spectrum of Natural Color', [
- 'Amber is not a single color. Depending on how the resin formed and how light passes through it, a stone can be deep cherry red, warm cognac, golden honey, cool green, rare blue, creamy butterscotch, or a mosaic of many tones at once. Every color in the AMBERRA collection is natural to the stone.',
+ ['A Spectrum of Color', [
+ 'Amber is not a single color. Depending on how the resin formed and how light passes through it, a stone can be deep cherry red, warm cognac, golden honey, creamy butterscotch, or a mosaic of many tones at once. Our green and blue stones are toned to reach their color.',
  'Explore by color to find the tone that suits you — from the everyday warmth of honey and cognac to the collector rarity of blue amber.'
  ]],
  ['Illuminated in Bali, Crafted by Hand', [
@@ -391,7 +391,7 @@ const SECTIONS = {
  ]],
  ['Baltic Amber vs Other World Ambers', [
  'Amber is found in several places — the Dominican Republic, Mexico, Myanmar and elsewhere — but Baltic amber is the most prized for jewelry. It is the oldest widely used amber and the only kind with a high content of succinic acid, which is why gemologists call it succinite. That composition gives Baltic amber its particular warmth, durability and depth of color.',
- 'Younger resins such as copal are often sold as amber but are only thousands, not millions, of years old; they stay softer and can craze or cloud with time. Every AMBERRA piece uses true Baltic amber, never copal, pressed reconstitute or dyed imitation — so what you buy keeps its beauty for generations.'
+ 'Younger resins such as copal are often sold as amber but are only thousands, not millions, of years old; they stay softer and can craze or cloud with time. Every AMBERRA piece uses true Baltic amber, never copal, pressed reconstitute or plastic imitation — so what you buy keeps its beauty for generations.'
  ]],
  ['Amber as a Meaningful Gift', [
  'For centuries amber has been given as a token of warmth, protection and lasting affection — a fragment of sunlight to carry with you. Because each stone is unique and quietly luxurious, amber jewelry makes a gift that feels personal rather than mass-produced, suitable for birthdays, anniversaries, weddings or simply as a keepsake.',
@@ -449,30 +449,30 @@ const SECTIONS = {
  ],
  green: [
  ['What Is Green Amber?', [
- 'Green amber is natural Baltic amber showing cool green depths, usually seen when translucent amber is set over a dark backing that draws out its green undertones. The effect is striking and unusual against sterling silver.'
+ 'At AMBERRA, green amber is genuine Baltic amber toned to a cool, deep green. The effect is striking and unusual against sterling silver.'
  ]],
  ['Is Green Amber Natural?', [
- 'AMBERRA green amber is genuine Baltic amber — the green comes from the stone and its setting, not from dye. As with all our amber, each green piece is genuine and one of a kind.'
+ 'The amber is genuine; the green shade is not natural to it. The stone is toned to reach this color, and we say so openly, so you know exactly what you are buying.'
  ]],
  ['Styling Green Amber', [
  'Green amber’s cool, unexpected depth makes it a natural conversation piece. It stands out against 925 sterling silver and pairs well with green, teal and earth-toned outfits. Choose a bold green ring or pendant when you want something distinctive rather than expected.'
  ]],
- ['Where Green Tones Come From', [
- 'Green is one of the scarcer natural expressions of Baltic amber. The cool depth appears when translucent succinite is backed by darker material or carries fine plant and mineral inclusions that scatter light toward the green end of the spectrum. Because genuine green tones are far rarer than honey or cognac, each green piece is produced in small numbers and set individually in 925 silver.'
+ ['Caring for Green Amber', [
+ 'Keep it away from heat, long sunlight, perfume and household chemicals. Wipe it with a soft, dry or slightly damp cloth and store it apart from harder stones.'
  ]]
  ],
  blue: [
  ['What Is Blue Amber?', [
- 'Blue amber is among the rarest amber in the world. In daylight its surface fluoresces a soft blue, while the body of the stone stays golden — a natural optical effect caused by the way the resin scatters light. True blue amber is scarce, which is why it is prized by collectors.'
+ 'At AMBERRA, blue amber is genuine Baltic amber toned to a deep blue. The effect is bold and cool against sterling silver.'
  ]],
- ['A Collector’s Choice', [
- 'Because supply is so limited, AMBERRA blue amber pieces are made in small numbers and each is unique. Every one is genuine natural Baltic amber and set by hand in 925 sterling silver.'
+ ['Is Blue Amber Natural?', [
+ 'The amber is genuine; the blue shade is not natural to it. The stone is toned to reach this color, and we say so openly, so you know exactly what you are buying.'
  ]],
- ['How Blue Amber Gets Its Color', [
- 'Blue amber is not blue like a sapphire. The body of the stone is golden; the blue appears only as light strikes its surface and is scattered back to the eye, glowing strongest under sunlight and UV. This rare fluorescence, combined with scarce supply, is why it commands a premium among collectors worldwide.'
+ ['Styling Blue Amber', [
+ 'Blue amber pairs well with white, navy and gray, and with other pieces in sterling silver. Choose studs for a small touch of color or a ring when you want the stone to lead.'
  ]],
- ['The Rarest Fluorescence in Amber', [
- 'The blue itself is not pigment — it is fluorescence. Trace aromatic hydrocarbons formed as the resin fossilised absorb ultraviolet light and re-emit it as a luminous blue, strongest in sunlight. Only a small fraction of mined Baltic amber shows this effect, which is why untreated blue stones sit among the most sought-after fossil resins on earth.'
+ ['Caring for Blue Amber', [
+ 'Keep it away from heat, long sunlight, perfume and household chemicals. Wipe it with a soft, dry or slightly damp cloth and store it apart from harder stones.'
  ]]
  ],
  butterscotch: [
@@ -546,7 +546,7 @@ const SECTIONS = {
  'Our amber earrings come in every silhouette. Studs place a single warm cabochon close to the ear for quiet, everyday elegance. Drops and dangles catch the light and lengthen the neckline, ideal for evening. Hoops and filigree designs frame the amber in openwork sterling silver. Whichever you choose, the stone is natural Baltic amber, so no two pairs are identical.'
  ]],
  ['Colors & Comfort', [
- 'Amber is one of the lightest gemstones, so even large drops stay comfortable all day. Choose cherry or cognac for depth, honey for classic warmth, or rare blue amber for something collectible.'
+ 'Amber is one of the lightest gemstones, so even large drops stay comfortable all day. Choose cherry or cognac for depth, honey for classic warmth, or toned blue amber for something unusual.'
  ]],
  ['Hypoallergenic by Design', [
  'Because our posts, hooks and settings are 925 sterling silver — some with 18k gold plating — AMBERRA earrings suit sensitive ears that react to base-metal jewelry. Sterling silver is one of the gentlest metals for piercings, and amber itself is a natural, non-metallic material, making the pairing an easy choice for all-day wear.'
