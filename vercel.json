@@ -5,6 +5,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/amber-rings",
+      "destination": "/rings",
+      "permanent": true
+    },
+    {
+      "source": "/id/amber-rings",
+      "destination": "/id/rings",
+      "permanent": true
+    },
+    {
       "source": "/amber-jewellery-australia",
       "destination": "/shop",
       "permanent": true

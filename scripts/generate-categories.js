@@ -37,8 +37,9 @@ function absImg0(img) {
 // ── content maps (methodology: data × template) ──────────────────────────────
 
 const TYPES = {
- rings: { label: 'Rings', h1: 'Handmade Sterling Silver Rings with Baltic Amber',
- metaTitle: 'Handmade Sterling Silver Rings with Baltic Amber | AMBERRA',
+ // /amber-rings was merged into this page on 25.12.2026 (same 36 rings), 301 in vercel.json.
+ rings: { label: 'Rings', heading: 'Amber Rings', h1: 'Handmade Sterling Silver Rings with Baltic Amber',
+ metaTitle: 'Amber Rings: Baltic Amber in Handmade 925 Silver | AMBERRA',
  metaDesc: 'Handmade Baltic amber rings in 925 sterling silver, shaped by hand by our artisans. Cherry, cognac, green & honey amber.',
  intro: [
  'Amber rings from AMBERRA are cut from genuine Baltic amber and set by hand in 925 sterling silver. No two stones are alike, from deep cherry, cognac and honey to green and blue amber, all toned to reach their color.',
@@ -48,6 +49,7 @@ const TYPES = {
  ],
  faq: [
  ['Are AMBERRA amber rings real Baltic amber?', 'Yes, every AMBERRA amber ring is set with genuine natural Baltic amber, the fossilised conifer resin known to gemologists as succinite, formed around 40 million years ago in the Baltic region. Each ring is hand-set in solid 925 sterling silver by our silversmiths, and ships with a certificate of authenticity. Because the stone is genuine amber and never pressed, every ring is one of a kind, with its own color and inclusions. To verify amber yourself, note that real amber is warm to the touch, floats in salt water, and is far lighter than glass.'],
+ ['What amber colors do the rings come in?', 'AMBERRA amber rings are made in a wide range of Baltic amber colors, from deep cherry and cognac through golden honey to green and blue, depending on the individual stone. Our amber stones are toned to reach their color. Inclusions and small variations make each ring one of a kind. Cherry and cognac read rich and formal, honey is the timeless classic, and green and blue are the most unusual. Each ring is hand-set in 925 sterling silver.'],
  ['What ring sizes do you offer?', 'AMBERRA amber rings are available in US ring sizes 5 to 9, covering most adult finger sizes. Each product page includes a size guide to help you choose, and you can contact us if you need guidance or custom sizing. Because natural Baltic amber is remarkably light, even bold cocktail styles wear comfortably all day. Every ring is hand-set in 925 sterling silver by our artisans, and arrives with a certificate of authenticity. If you are unsure of your size, measure a ring you already own and compare it to the guide.'],
  ['How do I care for an amber ring?', 'To care for an amber ring, avoid perfume, heat and ultrasonic cleaners, since amber is a soft, organic stone that can be damaged by chemicals and vibration. Wipe it gently with a soft cloth and store it separately from harder gemstones and metals that could scratch its surface. Put your ring on last, after applying lotion and hairspray, and take it off before showering, swimming or sleeping. The 925 sterling silver setting can darken slowly with air; a soft cloth restores its shine. Cared for simply, an amber ring keeps its warm glow for decades.']
  ] },
@@ -280,40 +282,9 @@ const ARTISAN = {
 // Amber-first ring spoke (targets "amber rings" 1900). Same 36 rings as /rings,
 // but framed by the stone rather than the metal — /rings leads on "sterling silver
 // rings" (74000), this leads on "amber rings". Differentiated copy + self-canonical.
-const AMBER_RINGS = {
- slug: 'amber-rings',
- label: 'Amber Rings',
- h1: 'Amber Rings in Sterling Silver',
- metaTitle: 'Amber Rings — Natural Baltic Amber in 925 Silver | AMBERRA',
- metaDesc: 'Natural Baltic amber rings, hand-set in 925 sterling silver by our artisans. Cherry, cognac, green & honey amber. US sizes 5–9, certificate included.',
- intro: [
- 'An amber ring is the most personal way to wear Baltic amber — a single natural stone, warm against the skin, framed in hand-worked 925 sterling silver. Because the amber is genuine, no two AMBERRA rings are the same: the color runs from deep cherry and cognac to golden honey, green and blue, all toned to reach their color.',
- 'Choose a bold cocktail stone or a fine everyday band. Every ring is set by hand by our artisans, comes in US sizes 5–9, and ships with a certificate of authenticity.'
- ],
- faq: [
- ['Are AMBERRA amber rings genuine Baltic amber?', 'Yes, every AMBERRA amber ring is set with genuine natural Baltic amber — the fossilised conifer resin gemologists call succinite, formed around 40 million years ago in the Baltic region — hand-set in solid 925 sterling silver. Because the stone is genuine amber and never pressed, every ring is one of a kind, with its own color and inclusions, and each ships with a certificate of authenticity. To check amber yourself, note that it is warm to the touch, floats in salt water, and is far lighter than glass.'],
- ['What amber colors do the rings come in?', 'AMBERRA amber rings are made in a wide range of Baltic amber colors, from deep cherry and cognac through golden honey to green and blue, depending on the individual stone. Our amber stones are toned to reach their color. Inclusions and small variations make each ring one of a kind. Cherry and cognac read rich and formal, honey is the timeless classic, and green and blue are the most unusual. Each ring is hand-set in 925 sterling silver.'],
- ['What ring sizes are available?', 'AMBERRA amber rings come in US ring sizes 5 to 9, which covers most adult finger sizes, and every product page includes a size guide. Because natural Baltic amber is remarkably light, even a bold cocktail stone wears comfortably all day. If you need a size outside this range or custom sizing, contact us — because we work by hand, we can often accommodate it. Every ring is hand-set in 925 sterling silver and arrives with a certificate of authenticity.'],
- ['How do I care for an amber ring?', 'Avoid perfume, heat and ultrasonic cleaners, since amber is a soft, organic stone that chemicals and vibration can damage. Wipe the ring gently with a soft cloth and store it apart from harder gemstones that could scratch it. Put the ring on last, after lotion and hairspray, and take it off before showering, swimming or sleeping. The 925 sterling silver setting darkens slowly with air; a soft silver cloth restores its shine. Cared for simply, an amber ring keeps its warm glow for decades.']
- ]
-};
-
 // deep content sections (unique per page; distributed so nothing repeats) — H2 + paragraphs
 const SECTIONS = {
- 'amber-rings': [
- ['What Makes an Amber Ring Special', [
- 'A gemstone ring is usually about the mineral — its cut, its clarity, its fire. An amber ring is different: amber is not a mined crystal but fossilised tree resin, warm and organic, that formed in ancient forests around 40 million years ago. Wearing one is closer to wearing a piece of deep time than a faceted stone, and it sits warm against the skin rather than cold like quartz or glass.',
- 'That organic nature is exactly why an amber ring feels personal. Each stone carries its own color, its own faint inclusions, its own way of catching light — so your ring is not one of a production run but the only one shaped around that particular piece of amber.'
- ]],
- ['Choosing Your Amber Color', [
- 'The single biggest choice in an amber ring is color. Cherry and cognac are the deepest, most saturated tones — dramatic on the hand and flattering as a formal or statement ring. Honey is the classic warm gold most people picture when they think of amber: versatile, timeless and easy to wear every day. All our amber is toned to reach its color.',
- 'Because every stone is genuine, the exact shade of the ring you receive is unique to it. If you have a specific tone in mind, tell us — our artisans set each ring by hand and can often match a color preference to an available stone.'
- ]],
- ['Set by Hand in 925 Sterling Silver', [
- 'Every AMBERRA amber ring is set in solid 925 sterling silver — 92.5% pure, nickel-free and hypoallergenic — never plated base metal. Our artisans cut each bezel to the exact outline of its irregular amber cabochon, so the stone is held securely and the silver frames rather than competes with the warm resin.',
- 'Sterling silver has been the traditional partner for Baltic amber for centuries: its cool, bright luster is the ideal foil for cherry, cognac and honey tones. Each setting is forged and finished by hand, which is why no two rings — even in the same design — are ever quite identical.'
- ]]
- ],
+
  silver: [
  ['Why 925 Sterling Silver?', [
  'Sterling silver is an alloy of 92.5% pure silver with 7.5% other metals — usually copper — added for strength. Pure silver alone is too soft to hold a stone; the “925” standard keeps the bright, white luster of silver while making it durable enough for daily wear. It is the metal jewelers have paired with Baltic amber for centuries.',
@@ -518,6 +489,10 @@ const SECTIONS = {
  ]]
  ],
  rings: [
+ ['Choosing Your Amber Color', [
+ 'The single biggest choice in an amber ring is color. Cherry and cognac are the deepest, most saturated tones — dramatic on the hand and flattering as a formal or statement ring. Honey is the classic warm gold most people picture when they think of amber: versatile, timeless and easy to wear every day. All our amber is toned to reach its color.',
+ 'Because every stone is genuine, the exact shade of the ring you receive is unique to it. If you have a specific tone in mind, tell us — our artisans set each ring by hand and can often match a color preference to an available stone.'
+ ]],
  ['The Craft Behind Our Amber Rings', [
  'Each AMBERRA amber ring begins with a single natural Baltic amber cabochon, chosen for color and clarity, then set into a hand-forged 925 sterling silver band by our artisans. Filigree, granulation and open settings are all done by hand, so every ring is unique.'
  ]],
@@ -905,19 +880,16 @@ ${faq || ''}
 ${links || ''}`;
 }
 
-// Amber-first ring page: linked wherever amber is browsed by type, otherwise Google sees it as an orphan.
-const AMBER_RINGS_LINK = [[`/${AMBER_RINGS.slug}`, AMBER_RINGS.label]];
-
 function typePage(slug, cat, products) {
  const url = `${SITE}/${slug}`;
  const links = linksBlock('Shop amber by color',
- [...LIVE_COLORS].map(c => [`/amber/${c}`, COLORS[c].label]).concat([...(slug === 'rings' ? AMBER_RINGS_LINK : []), ['/amber', 'All Amber Jewelry'], [`/${SILVER.slug}`, 'Sterling Silver Amber']]));
+ [...LIVE_COLORS].map(c => [`/amber/${c}`, COLORS[c].label]).concat([['/amber', 'All Amber Jewelry'], [`/${SILVER.slug}`, 'Sterling Silver Amber']]));
  const schema = { '@context': 'https://schema.org', '@graph': [
  { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, isPartOf: { '@id': `${SITE}/#website` }, inLanguage: 'en', publisher: { '@id': `${SITE}/#organization` }, name: cat.metaTitle, description: cat.metaDesc,
  breadcrumb: breadcrumb([{name:'Home',url:SITE},{name:cat.label,url}]) },
  itemListSchema(url, `AMBERRA ${cat.label}`, url, products),
  faqSchema(cat.faq) ].filter(Boolean) };
- const main = catBody({ kicker:'The Collection', h1:cat.h1, short:cat.label, count:products.length,
+ const main = catBody({ kicker:'The Collection', h1:cat.h1, short:cat.heading || cat.label, bcName:cat.label, count:products.length,
  intro: introHTML(cat.intro, cat.h1), sections: sectionsHTML(SECTIONS[slug]), links, grid: products.map(cardHTML).join('\n'), faq: faqBlock(cat.faq) });
  return shell({ metaTitle:cat.metaTitle, metaDesc:cat.metaDesc, canonical:url, schema, activeSlug:slug, ogImage: ogFor(slug) }, main);
 }
@@ -925,7 +897,7 @@ function typePage(slug, cat, products) {
 function colorPage(colorKey, color, products) {
  const url = `${SITE}/amber/${colorKey}`;
  const links = linksBlock('Shop amber by type',
- Object.keys(TYPES).map(t => [`/${t}`, TYPES[t].label]).concat([...AMBER_RINGS_LINK, ['/amber', 'All Amber Jewelry'], [`/${SILVER.slug}`, 'Sterling Silver Amber']]));
+ Object.keys(TYPES).map(t => [`/${t}`, TYPES[t].label]).concat([['/amber', 'All Amber Jewelry'], [`/${SILVER.slug}`, 'Sterling Silver Amber']]));
  const schema = { '@context': 'https://schema.org', '@graph': [
  { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, isPartOf: { '@id': `${SITE}/#website` }, inLanguage: 'en', publisher: { '@id': `${SITE}/#organization` }, name: color.metaTitle, description: color.metaDesc,
  breadcrumb: breadcrumb([{name:'Home',url:SITE},{name:'Amber',url:`${SITE}/amber`},{name:color.label,url}]) },
@@ -955,7 +927,7 @@ function orderBy(products, key) {
 function hubPage(products, colorCounts) {
  const url = `${SITE}/amber`;
  const typeLinks = linksBlock('Shop amber by type',
- Object.keys(TYPES).map(t => [`/${t}`, TYPES[t].label]).concat([...AMBER_RINGS_LINK, [`/${SILVER.slug}`, 'Sterling Silver Amber']]));
+ Object.keys(TYPES).map(t => [`/${t}`, TYPES[t].label]).concat([[`/${SILVER.slug}`, 'Sterling Silver Amber']]));
  const colorLinks = linksBlock('Shop amber by color',
  Object.keys(COLORS).filter(c => (colorCounts[c] || 0) >= MIN_SKU).map(c => [`/amber/${c}`, COLORS[c].label]));
  const schema = { '@context': 'https://schema.org', '@graph': [
@@ -975,7 +947,7 @@ function hubPage(products, colorCounts) {
 function metalPage(products) {
  const url = `${SITE}/${SILVER.slug}`;
  const links = linksBlock('Shop amber by type',
- Object.keys(TYPES).map(t => [`/${t}`, TYPES[t].label]).concat([...AMBER_RINGS_LINK, ['/amber', 'All Amber Jewelry']]));
+ Object.keys(TYPES).map(t => [`/${t}`, TYPES[t].label]).concat([['/amber', 'All Amber Jewelry']]));
  const schema = { '@context': 'https://schema.org', '@graph': [
  { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, isPartOf: { '@id': `${SITE}/#website` }, inLanguage: 'en', publisher: { '@id': `${SITE}/#organization` }, name: SILVER.metaTitle, description: SILVER.metaDesc,
  breadcrumb: breadcrumb([{name:'Home',url:SITE},{name:'Amber',url:`${SITE}/amber`},{name:SILVER.label,url}]) },
@@ -1032,7 +1004,7 @@ function pillarPage(products) {
  const url = `${SITE}/${HANDMADE.slug}`;
  const links = linksBlock('Shop by type',
  Object.keys(TYPES).map(t => [`/${t}`, TYPES[t].label])
- .concat([...AMBER_RINGS_LINK, ['/amber', 'All Amber Jewelry'], [`/${SILVER.slug}`, 'Sterling Silver Amber']]));
+ .concat([['/amber', 'All Amber Jewelry'], [`/${SILVER.slug}`, 'Sterling Silver Amber']]));
  const schema = { '@context': 'https://schema.org', '@graph': [
  { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, isPartOf: { '@id': `${SITE}/#website` }, inLanguage: 'en', publisher: { '@id': `${SITE}/#organization` }, name: HANDMADE.metaTitle, description: HANDMADE.metaDesc,
  breadcrumb: breadcrumb([{name:'Home',url:SITE},{name:'Shop',url:`${SITE}/shop`},{name:HANDMADE.label,url}]) },
@@ -1056,21 +1028,6 @@ function artisanPage(products) {
  const main = catBody({ kicker:'Independent Studio · Handmade', h1:ARTISAN.h1, short:ARTISAN.label, count:products.length,
  intro: introHTML(ARTISAN.intro, ARTISAN.h1), sections: sectionsHTML(SECTIONS.artisan), links, grid: orderBy(products, 'artisan').map(cardHTML).join('\n'), faq: faqBlock(ARTISAN.faq) });
  return shell({ metaTitle:ARTISAN.metaTitle, metaDesc:ARTISAN.metaDesc, canonical:url, schema, activeSlug:'shop', ogImage: ogFor(ARTISAN.slug) }, main);
-}
-
-function amberRingsPage(products) {
- const url = `${SITE}/${AMBER_RINGS.slug}`;
- const links = linksBlock('Shop amber by color',
- [...LIVE_COLORS].map(c => [`/amber/${c}`, COLORS[c].label])
- .concat([['/amber', 'All Amber Jewelry'], ['/rings', 'All Silver Rings'], [`/${SILVER.slug}`, 'Sterling Silver Amber']]));
- const schema = { '@context': 'https://schema.org', '@graph': [
- { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, isPartOf: { '@id': `${SITE}/#website` }, inLanguage: 'en', publisher: { '@id': `${SITE}/#organization` }, name: AMBER_RINGS.metaTitle, description: AMBER_RINGS.metaDesc,
- breadcrumb: breadcrumb([{name:'Home',url:SITE},{name:'Amber',url:`${SITE}/amber`},{name:AMBER_RINGS.label,url}]) },
- itemListSchema(url, `AMBERRA ${AMBER_RINGS.label}`, url, products),
- faqSchema(AMBER_RINGS.faq) ].filter(Boolean) };
- const main = catBody({ kicker:'Baltic Amber · 925 Sterling Silver', h1:AMBER_RINGS.h1, short:AMBER_RINGS.label, count:products.length,
- intro: introHTML(AMBER_RINGS.intro, AMBER_RINGS.h1), sections: sectionsHTML(SECTIONS['amber-rings']), links, grid: products.map(cardHTML).join('\n'), faq: faqBlock(AMBER_RINGS.faq) });
- return shell({ metaTitle:AMBER_RINGS.metaTitle, metaDesc:AMBER_RINGS.metaDesc, canonical:url, schema, activeSlug:'amber', ogImage: ogFor('rings') }, main);
 }
 
 // ── data sources ─────────────────────────────────────────────────────────────
@@ -1152,12 +1109,6 @@ async function main() {
  fs.writeFileSync(path.join(ROOT, `${ARTISAN.slug}.html`), artisanPage(products), 'utf8');
  written.push(`/${ARTISAN.slug}`); console.log(` ✓ ${ARTISAN.slug}.html (${products.length})`);
 
- // 2e) /amber-rings — amber-first ring spoke (amber rings 1900)
- const ringItems = products.filter(p => p.cat === 'rings');
- if (ringItems.length) {
- fs.writeFileSync(path.join(ROOT, `${AMBER_RINGS.slug}.html`), amberRingsPage(ringItems), 'utf8');
- written.push(`/${AMBER_RINGS.slug}`); console.log(` ✓ ${AMBER_RINGS.slug}.html (${ringItems.length})`);
- }
 
  // 2f) /gifts — gift edit by budget
  fs.writeFileSync(path.join(ROOT, 'gifts.html'), giftsPage(products), 'utf8');
