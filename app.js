@@ -159,6 +159,33 @@ function closeWishPanel(){
   document.body.style.paddingRight='';
 }
 
+// ── ANALYTICS EVENTS ───────────────────────────────────────────────────────
+// Google Analytics: view_item, add_to_cart, generate_lead (order sent), whatsapp_click.
+// Only the piece, its price and quantity are sent, never the buyer's details. gtag() just queues
+// the event: nothing leaves the browser until the visitor accepts cookies (loader in <head>).
+function gaItem(p,qty){return {item_id:String(p.id),item_name:p.name,price:Number(p.price)||0,quantity:qty||1};}
+function gaEvent(name,items){
+  if(typeof gtag!=='function')return;
+  gtag('event',name,items?{currency:'USD',value:Math.round(items.reduce((s,x)=>s+x.price*x.quantity,0)*100)/100,items}:{});
+}
+// The page is about to change: keep the event for the next page, else it is lost with this one.
+function gaNext(name,items){
+  try{if(localStorage.getItem('ck_choice')==='accepted')sessionStorage.setItem('amb_ga',JSON.stringify([name,items]));}catch(e){}
+}
+(function(){
+  try{
+    const e=JSON.parse(sessionStorage.getItem('amb_ga')||'null');
+    sessionStorage.removeItem('amb_ga');
+    if(e)gaEvent(e[0],e[1]);
+  }catch(err){}
+  // Product page: the buy button carries the piece.
+  const b=document.querySelector('.pp-cta[data-id]');
+  if(b)gaEvent('view_item',[gaItem(b.dataset)]);
+  document.addEventListener('click',e=>{
+    if(e.target.closest&&e.target.closest('a[href*="wa.me/"],a[href*="api.whatsapp.com"]'))gaEvent('whatsapp_click');
+  },true); // capture: some cards stop the click from bubbling
+})();
+
 // ── CART ───────────────────────────────────────────────────────────────────
 // /thank-you?order=… — order placed or paid: empty the cart of that order, show its number.
 (function(){
@@ -194,6 +221,7 @@ function addToCart(id, size){
   localStorage.setItem('amb_cart',JSON.stringify(cart));
   updateCartBadge();
   updateMobBadges();
+  gaEvent('add_to_cart',[gaItem(p)]);
 }
 function addToCartFromDrawer(){
   if(!drawerProductId)return;
@@ -481,6 +509,7 @@ async function submitCheckout(){
     const d=await r.json().catch(()=>({}));
     if(r.ok&&d.orderId){
       localStorage.setItem('amb_order',d.orderId);
+      gaNext('generate_lead',cart.map(p=>gaItem(p,p.qty)));
       location.href=(id?'/id':'')+'/thank-you?order='+encodeURIComponent(d.orderId);
       return;
     }

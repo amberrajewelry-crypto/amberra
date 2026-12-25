@@ -9,7 +9,8 @@ const ASSETS = /(?:src|href)="([a-zA-Z0-9_\-./]+\.(?:css|js))(\?v=[^"]*)?"/g;
 const LOCAL = /^(?:\.?\/)?(?:js\/)?[a-zA-Z0-9_\-]+\.(?:css|js)$/;
 
 let changed = 0, files = 0;
-for (const f of readdirSync('.').filter(n => n.endsWith('.html'))) {
+const pages = ['.', 'journal'].flatMap(d => readdirSync(d).filter(n => n.endsWith('.html')).map(n => `${d}/${n}`));
+for (const f of pages) {
   const src = readFileSync(f, 'utf8');
   let hits = 0;
   const out = src.replace(ASSETS, (m, path, ver) => {

@@ -310,6 +310,7 @@ function getSelectedSize(){
 function openDrawer(id){
   const p=products.find(x=>x.id===id);if(!p)return;
   drawerProductId=id;
+  gaEvent('view_item',[gaItem(p)]);
   const cartBtn=document.getElementById('d-cart');
   if(cartBtn){
     const item=cart.find(x=>x.id===id);

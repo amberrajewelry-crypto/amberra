@@ -1063,6 +1063,26 @@ function loadLocalProducts() {
  return items;
 }
 
+// Journal articles: <div class="art-products" data-picks="slug,slug,…"> gets the first 3 pieces in stock.
+const ART_PICKS = 3;
+function artPickHTML(p) {
+ const img = absImg(p.img);
+ return `<a class="art-prod" href="/products/${esc(p.slug)}">
+ <div class="art-prod-img"><img src="${esc(img)}"${srcset(img, '(max-width:600px) 90vw, 360px')} alt="${esc(p.name)} — AMBERRA ${esc(p.cat)}" loading="lazy" width="400" height="400"></div>
+ <div class="art-prod-info">
+ <div class="art-prod-name">${esc(p.name)}</div>
+ <div class="art-prod-price" data-usd="${p.price}">$${p.price}</div>
+ <span class="art-prod-btn">View Piece</span>
+ </div>
+</a>`;
+}
+function fillArticlePicks(html, products) {
+ return html.replace(/(<div class="art-products" data-picks="([^"]+)">)[\s\S]*?(<!-- \/picks -->)/g, (m, open, slugs, end) => {
+ const items = slugs.split(',').map(s => products.find(p => p.slug === s)).filter(p => p && !isSoldOut(p)).slice(0, ART_PICKS);
+ return `${open}\n${items.map(artPickHTML).join('\n')}\n${end}`;
+ });
+}
+
 // ── main ─────────────────────────────────────────────────────────────────────
 
 async function main() {
@@ -1128,6 +1148,13 @@ async function main() {
  written.push(`/amber/${key}`); console.log(` ✓ amber/${key}.html (${items.length})`);
  }
 
+ // 3b) product blocks inside journal articles
+ for (const f of fs.readdirSync(path.join(ROOT, 'journal')).filter(n => n.endsWith('.html'))) {
+ const file = path.join(ROOT, 'journal', f), html = fs.readFileSync(file, 'utf8');
+ const out = fillArticlePicks(html, products);
+ if (out !== html) { fs.writeFileSync(file, out, 'utf8'); console.log(` ✓ journal/${f} — pieces`); }
+ }
+
  // 4) sitemap — refresh catalog landing URLs
  const smPath = path.join(ROOT, 'sitemap.xml');
  if (fs.existsSync(smPath)) {
@@ -1142,5 +1169,5 @@ async function main() {
  console.log(`Done: ${written.length} landing pages.`);
 }
 
-module.exports = { navHTML, mobNavHTML, footerHTML, sharedModals };
+module.exports = { fillArticlePicks, navHTML, mobNavHTML, footerHTML, sharedModals };
 if (require.main === module) main().catch(err => { console.error('Error:', err.message); process.exit(0); });
