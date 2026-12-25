@@ -701,6 +701,7 @@ function ppAddCart(btn){
     else if(ex){ex.qty=(ex.qty||1)+1;}
     else{cart.push({id:id,name:name,img:img,material:material,price:price,size:size,qty:1,max:max});}
     localStorage.setItem('amb_cart',JSON.stringify(cart));
+    if(!max||have<max)gaNext('add_to_cart',[gaItem(btn.dataset)]);
   }catch(e){}
   // ?added=1 makes app.js openCart() on load, so the buyer sees their item.
   // stay in the page language: /id/products/… → /id/shop (rupiah), EN → /shop
