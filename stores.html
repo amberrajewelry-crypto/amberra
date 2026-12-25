@@ -66,9 +66,9 @@
         "closes": "20:00"
       },
       "priceRange": "$$$",
-      "hasMap": "https://maps.google.com/?q=-8.6513743,115.134288",
+      "hasMap": "https://www.google.com/maps?cid=3519082900236237020",
       "image": "https://www.amberrajewelry.com/images/og-cover.webp",
-      "sameAs": ["https://www.instagram.com/amberrajewelry"]
+      "sameAs": ["https://www.instagram.com/amberra.jewelry"]
     }
   ]
 }
@@ -180,6 +180,8 @@
 .store-card.active::before{display:none}
 #stores-map{filter:grayscale(.9) contrast(1.04)}
 #stores-map{width:100%;height:100%;background:var(--silk);z-index:1;display:block;border:0}
+/* desktop: push the Google place card out of view, our own card shows the same address */
+@media(min-width:901px){.stores-main #stores-map{height:calc(100% + 220px);margin-top:-220px}}
 
 /* Leaflet overrides for luxury feel */
 .leaflet-popup-content-wrapper{border-radius:0;box-shadow:0 8px 32px rgba(0,0,0,.12);border:none;font-family:'Montserrat',Arial,sans-serif}
@@ -318,7 +320,7 @@
   </div>
 
   <!-- Map -->
-  <iframe id="stores-map" title="AMBERRA at Awakened Dreamers — Canggu, Bali" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=-8.6513743,115.134288&z=16&output=embed"></iframe>
+  <iframe id="stores-map" title="AMBERRA at Awakened Dreamers — Canggu, Bali" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?cid=3519082900236237020&z=16&output=embed"></iframe>
 
 </div>
 
@@ -599,7 +601,9 @@ const STORES = [
   {
     id: 1,
     name: "AMBERRA at Awakened Dreamers",
-    address: "Awakened Dreamers Boutique, Canggu, Bali, Indonesia",
+    address: "Jl. Pantai Batu Bolong No.69c, Canggu, Bali 80351",
+    // Google Maps listing of the partner boutique
+    dest: "Awakened Dreamers Boutiques, Jl. Pantai Batu Bolong No.69c, Canggu, Bali 80351",
     phone: "+62 878 5386 7120",
     hours: "Mon–Sun: 10:00 – 20:00",
     lat: -8.6513743,
@@ -625,7 +629,7 @@ function renderList(list){
   }
   el.innerHTML = list.map(function(store, i){
     const realIdx = STORES.indexOf(store);
-    const mapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(store.address);
+    const mapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(store.dest);
     return '<div class="store-card" id="sc-' + realIdx + '" onclick="selectStore(' + realIdx + ')">' +
       '<span class="store-card-type">' + store.type.toUpperCase() + '</span>' +
       '<h3>' + store.name + '</h3>' +
@@ -666,7 +670,7 @@ function filterStores(q){
 
 // ── Use my location ────────────────────────────────────────────────────────
 function useMyLocation(){
-  const dest = STORES.length ? encodeURIComponent(STORES[0].address) : '';
+  const dest = STORES.length ? encodeURIComponent(STORES[0].dest) : '';
   window.open('https://www.google.com/maps/dir/?api=1&destination=' + dest, '_blank');
 }
 
