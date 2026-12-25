@@ -622,40 +622,6 @@
   </div>
 </div>
 
-<!-- Account Modal -->
-<div id="acc-modal" onclick="if(event.target===this)closeAcc()">
-  <div class="acc-box" onclick="event.stopPropagation()">
-    <button class="req-close" onclick="closeAcc()">✕</button>
-    <div style="text-align:center;margin-bottom:28px">
-      <div style="font-family:var(--serif);font-size:11px;letter-spacing:.25em;color:var(--amber-ink)">AMBERRA</div>
-    </div>
-    <div class="acc-tabs">
-      <button class="acc-tab act" onclick="switchTab('login')">Sign In</button>
-      <button class="acc-tab" onclick="switchTab('register')">Create Account</button>
-    </div>
-    <div id="acc-login">
-      <div class="fg"><label>Email Address</label><input type="email" id="acc-email" placeholder="your@email.com"></div>
-      <div class="fg"><label>Password</label><input type="password" id="acc-pass" placeholder="••••••••"></div>
-      <button class="btn-s" style="width:100%;margin-bottom:14px" onclick="submitAcc()">Sign In</button>
-      <p style="text-align:center;font-size:11px;color:var(--black);cursor:pointer;letter-spacing:.08em">Forgot your password?</p>
-    </div>
-    <div id="acc-register" style="display:none">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <div class="fg"><label>First Name</label><input type="text" placeholder="First Name"></div>
-        <div class="fg"><label>Last Name</label><input type="text" placeholder="Last Name"></div>
-      </div>
-      <div class="fg"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
-      <div class="fg"><label>Password</label><input type="password" placeholder="Min. 8 characters"></div>
-      <button class="btn-s" style="width:100%;margin-bottom:14px" onclick="submitAcc()">Create Account</button>
-      <p style="text-align:center;font-size:11px;color:var(--black);line-height:1.7;letter-spacing:.06em">By creating an account you agree to our<br>Terms &amp; Privacy Policy.</p>
-    </div>
-    <div id="acc-thanks" style="display:none;text-align:center;padding:32px 0">
-      <div style="font-family:var(--serif);font-size:22px;font-style:italic;color:var(--amber-ink);margin-bottom:12px">Welcome ✦</div>
-      <p style="font-size:12px;color:var(--black)">Thank you for joining AMBERRA.</p>
-    </div>
-  </div>
-</div>
-
 <!-- Wholesale Modal -->
 <div id="ws-modal-wrap" onclick="if(event.target===this)closeWholesale()">
   <div class="req-box" style="max-width:600px;max-height:90vh;overflow-y:auto" onclick="event.stopPropagation()">

@@ -11,8 +11,8 @@ export function sameOrigin(req) {
   try { return new URL(origin).host === host; } catch { return false; }
 }
 
-export function rateLimited(req, max, windowMs) {
-  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+export function rateLimited(req, max, windowMs, scope = '') {
+  const ip = scope + String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   const now = Date.now();
   const recent = (hits.get(ip) || []).filter(t => now - t < windowMs);
   recent.push(now);
@@ -21,9 +21,9 @@ export function rateLimited(req, max, windowMs) {
 }
 
 // Returns true if the request was rejected (response already sent).
-export function guard(req, res, { max, windowMs }) {
+export function guard(req, res, { max, windowMs }, scope) {
   if (!sameOrigin(req)) { res.status(403).json({ error: 'Forbidden' }); return true; }
-  if (rateLimited(req, max, windowMs)) {
+  if (rateLimited(req, max, windowMs, scope)) {
     res.setHeader('Retry-After', String(Math.ceil(windowMs / 1000)));
     res.status(429).json({ error: 'Too many requests' });
     return true;

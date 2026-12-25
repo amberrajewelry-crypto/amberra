@@ -12,28 +12,18 @@ function wsrc(p){if(typeof p!=='string')return p;var w=/^\/?images\/.*\.(jpe?g|p
 function mss(p,s){if(typeof p!=='string'||!/-m\.webp(\?|$)/.test(p))return '';return ' srcset="'+p.replace(/-m\.webp/,'-m300.webp')+' 300w, '+p.replace(/-m\.webp/,'-m600.webp')+' 600w, '+p+' 1000w" sizes="'+(s||'(max-width:600px) 34vw, 260px')+'"';}
 function wimg(el,src){if(!el)return;el.onerror=function(){this.onerror=null;this.src=src;};el.src=wsrc(src);}
 
-// ── ACCOUNT MODAL ─────────────────────────────────────────────────────────
-function openAcc(){
-  document.getElementById('acc-modal').classList.add('open');
-  const sb=window.innerWidth-document.documentElement.clientWidth;
-  document.body.style.paddingRight=sb+'px';
-  document.body.style.overflow='hidden';
+// ── ACCOUNT ── the page is /account (account.html, account.js, api/account.js).
+function openAcc(){location.href=(document.documentElement.lang==='id'?'/id':'')+'/account';}
+async function accountApi(action,data){
+  const r=await fetch('/api/account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...data})});
+  if(!r.ok)throw new Error('account '+r.status);
+  return r.json();
 }
-function closeAcc(){
-  document.getElementById('acc-modal').classList.remove('open');
-  document.body.style.overflow='';
-  document.body.style.paddingRight='';
-}
-function switchTab(tab){
-  document.getElementById('acc-login').style.display=tab==='login'?'block':'none';
-  document.getElementById('acc-register').style.display=tab==='register'?'block':'none';
-  document.querySelectorAll('.acc-tab').forEach((t,i)=>t.classList.toggle('act',(tab==='login'&&i===0)||(tab==='register'&&i===1)));
-}
-function submitAcc(){
-  document.getElementById('acc-login').style.display='none';
-  document.getElementById('acc-register').style.display='none';
-  document.getElementById('acc-thanks').style.display='block';
-  setTimeout(closeAcc,2500);
+// amb_acc = this browser is signed in (a hint only: the session itself is an HttpOnly cookie).
+function accountFlag(on,clearWish){
+  if(on){localStorage.setItem('amb_acc','1');return;}
+  localStorage.removeItem('amb_acc');localStorage.removeItem('amb_wish_base');
+  if(clearWish)setWish([]);
 }
 
 // ── FLY TO CART ANIMATION ──────────────────────────────────────────────────
@@ -58,22 +48,54 @@ function flyToCart(imgSrc,startEl){
 }
 
 // ── WISHLIST ───────────────────────────────────────────────────────────────
-// Load from URL param ?wish=1,2,3 (cross-device sharing)
-(function(){const p=new URLSearchParams(location.search).get('wish');if(p){const ids=p.split(',').map(Number).filter(Boolean);if(ids.length){localStorage.setItem('amb_wish',JSON.stringify(ids));history.replaceState(null,'',location.pathname)}}})();
+function readWish(){return JSON.parse(localStorage.getItem('amb_wish')||'[]');}
+// Load from URL param ?wish=1,2,3 (shared link): added to the visitor's own wishlist, never replaces it.
+(function(){const p=new URLSearchParams(location.search).get('wish');if(p){const ids=p.split(',').map(Number).filter(Boolean);if(ids.length){localStorage.setItem('amb_wish',JSON.stringify([...new Set([...readWish(),...ids])]));history.replaceState(null,'',location.pathname)}}})();
 // ?added=1 — buyer clicked Add to Cart on a product landing page; open the drawer.
 (function(){if(new URLSearchParams(location.search).get('added')){const clean=()=>{history.replaceState(null,'',location.pathname);};document.addEventListener('DOMContentLoaded',function(){try{openCart();}catch(e){}clean();});clean();}})();
-let wishlist=JSON.parse(localStorage.getItem('amb_wish')||'[]');
+let wishlist=readWish();
 function isWished(id){return wishlist.includes(id)}
-function toggleWish(id,e){
-  e&&e.stopPropagation();
-  if(isWished(id)){wishlist=wishlist.filter(x=>x!==id)}else{wishlist.push(id)}
+function setWish(list){
+  wishlist=list;
   localStorage.setItem('amb_wish',JSON.stringify(wishlist));
   updateWishBadge();
   updateMobBadges();
-  document.querySelectorAll(`.pc-wish[data-id="${id}"]`).forEach(b=>{
-    b.classList.toggle('on',isWished(id));
-  });
+  document.querySelectorAll('.pc-wish[data-id]').forEach(b=>b.classList.toggle('on',isWished(Number(b.dataset.id))));
 }
+function toggleWish(id,e){
+  e&&e.stopPropagation();
+  const was=isWished(id),list=readWish().filter(x=>x!==id); // re-read: another tab may have changed it
+  setWish(was?list:[...list,id]);
+  queueWish();
+}
+// Signed-in wishlist: sends only the changes since the last sync (amb_wish_base), gets the merged list.
+const WISH_SYNC_MS=1000;
+let wishTimer,wishBusy=false;
+function queueWish(){
+  if(!localStorage.getItem('amb_acc'))return;
+  clearTimeout(wishTimer);wishTimer=setTimeout(syncWish,WISH_SYNC_MS);
+}
+async function syncWish(){
+  if(!localStorage.getItem('amb_acc'))return;
+  if(wishBusy){queueWish();return;}
+  wishBusy=true;
+  try{
+    const base=JSON.parse(localStorage.getItem('amb_wish_base')||'[]'),sent=readWish();
+    const d=await accountApi('wish',{add:sent.filter(x=>!base.includes(x)),remove:base.filter(x=>!sent.includes(x))});
+    if(d.signedIn===false){accountFlag(false);return;}
+    if(!Array.isArray(d.wishlist)||!localStorage.getItem('amb_acc'))return;
+    const now=readWish(); // clicks made while waiting are kept and go with the next sync
+    localStorage.setItem('amb_wish_base',JSON.stringify(d.wishlist));
+    setWish([...d.wishlist.filter(x=>now.includes(x)||!sent.includes(x)),...now.filter(x=>!sent.includes(x)&&!d.wishlist.includes(x))]);
+    const panel=document.getElementById('wish-panel');
+    if(panel&&panel.classList.contains('open'))renderWishlist();
+  }catch(e){} // offline: the next change or visit syncs again
+  finally{wishBusy=false;}
+}
+document.addEventListener('DOMContentLoaded',()=>{ // once per tab; /account syncs by itself
+  if(sessionStorage.getItem('amb_synced')||/\/account$/.test(location.pathname))return;
+  sessionStorage.setItem('amb_synced','1');syncWish();
+});
 function updateWishBadge(){
   const b=document.getElementById('wish-badge');
   if(!b)return;
@@ -82,17 +104,30 @@ function updateWishBadge(){
 }
 let showingWishlist=false;
 function toggleWishView(){openWishPanel();}
+// Pages without shop.js have no catalog: the wishlist panel loads it on first open.
+let wishCatalog=[];
+function catalog(){return typeof products!=='undefined'&&products.length?products:wishCatalog;}
+async function loadWishCatalog(){
+  if(!wishlist.length||catalog().length)return;
+  try{const r=await fetch('/api/products');if(r.ok)wishCatalog=await r.json();}catch(e){}
+}
+function openWished(id){
+  closeWishPanel();
+  if(typeof openDrawer==='function'){openDrawer(id);return;}
+  const p=catalog().find(x=>x.id===id);
+  if(p&&p.slug)location.href='/products/'+p.slug;
+}
 function renderWishlist(){
   const body=document.getElementById('wish-body');
   if(!body)return;
-  const list=(typeof products!=='undefined'?products:[]).filter(p=>wishlist.includes(p.id));
+  const list=catalog().filter(p=>wishlist.includes(p.id));
   if(!list.length){
     body.innerHTML='<div class="cart-empty">YOUR WISHLIST IS EMPTY</div>';
     return;
   }
   const shareUrl=location.origin+'/shop?wish='+wishlist.join(',');
   body.innerHTML=`<button class="wish-share-btn" onclick="navigator.clipboard.writeText('${shareUrl}').then(()=>{this.textContent='Link copied ✦';setTimeout(()=>this.textContent='Share Wishlist',2000)})">Share Wishlist</button>`+list.map(p=>`
-    <div class="wish-item" onclick="closeWishPanel();if(typeof openDrawer==='function')openDrawer(${p.id})">
+    <div class="wish-item" onclick="openWished(${p.id})">
       <img src="${wsrc(p.img)}"${mss(wsrc(p.img),'80px')} onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${p.img}'" alt="${p.name}">
       <div class="wish-item-info">
         <div class="wish-item-name">${p.name}</div>
@@ -108,7 +143,7 @@ function renderWishlist(){
     </div>`).join('');
 }
 function openWishPanel(){
-  renderWishlist();
+  loadWishCatalog().then(renderWishlist);
   document.getElementById('wish-drop').classList.add('open');
   document.getElementById('wish-panel').classList.add('open');
   document.getElementById('nav-shell').classList.add('nav-hidden');
@@ -147,7 +182,7 @@ function cartCount(id){return cart.reduce((s,x)=>s+(x.id===id?(x.qty||1):0),0);}
 function cartUsd(){return Math.round(cart.reduce((s,x)=>s+Number(x.price)*(x.qty||1),0)*100)/100;}
 function isInCart(id){return cart.some(x=>x.id===id)}
 function addToCart(id, size){
-  const p=(typeof products!=='undefined'?products:[]).find(x=>x.id===id);
+  const p=catalog().find(x=>x.id===id);
   if(!p||p.soldOut)return;
   const sz=size||'';
   cart.forEach(x=>{if(p.slug&&x.id===p.slug)x.id=p.id;}); // carts saved with a slug id before 23.12
@@ -332,7 +367,7 @@ function showPromo(){
   if((u.searchParams.get('code')||'').toUpperCase()===PROMO.code){ // link from Instagram or a QR card
     setPromo(PROMO.code);u.searchParams.delete('code');history.replaceState(history.state,'',u);
   }
-  if(/\/(thank-you|wholesale|privacy|terms|cookie)/.test(location.pathname))return;
+  if(/\/(account|thank-you|wholesale|privacy|terms|cookie)/.test(location.pathname))return;
   if(promoOn()||Date.now()-Number(localStorage.getItem('amb_promo_seen')||0)<PROMO_REPEAT_MS)return;
   // Wait for a free screen: cookie bar answered, no cart, form or menu open.
   const busy=()=>{
@@ -404,9 +439,22 @@ function renderCheckout(){
   if(s.pct)sum.insertAdjacentHTML('beforeend','<div class="co-promo">'+promoRows(s)+'</div>');
   document.getElementById('co-total').textContent=s.shown;
 }
+// Signed-in buyer: saved details go into the fields that are still empty.
+async function fillCheckout(){
+  if(!localStorage.getItem('amb_acc'))return;
+  try{
+    const d=await accountApi('me');
+    if(!d.signedIn){accountFlag(false);return;}
+    if(d.owner)return;
+    for(const [k,v] of Object.entries({...d.customer,email:d.email})){
+      const el=document.getElementById('co-'+k);
+      if(el&&!el.value)el.value=v||'';
+    }
+  }catch(e){} // the form works without it
+}
 function openCheckout(){
   if(!cart.length)return;
-  if(!document.getElementById('co-modal'))buildCheckout();
+  if(!document.getElementById('co-modal')){buildCheckout();fillCheckout();}
   closeCart();
   coError('');coSend(false);renderCheckout();
   document.getElementById('co-modal').classList.add('open');
@@ -1190,18 +1238,22 @@ const legalContent={
     <ul>
       <li><strong>Contact information</strong> — name, email address, phone number when you submit an inquiry or request form.</li>
       <li><strong>Usage data</strong> — pages visited, time spent, browser type, collected via cookies and analytics tools (Google Analytics, Microsoft Clarity, PostHog) only if you accept cookies, and via Sentry for technical errors.</li>
-      <li><strong>Wishlist &amp; cart data</strong> — stored locally in your browser (localStorage) and never transmitted to our servers.</li>
+      <li><strong>Orders</strong> — name, email address, phone number, delivery address and the pieces you order.</li>
+      <li><strong>Account</strong> — if you sign in: your email address, saved delivery details and wishlist. We send a one-time code by email and do not use passwords.</li>
+      <li><strong>Wishlist &amp; cart data</strong> — stored locally in your browser (localStorage). Your wishlist is saved on our servers only if you sign in to an account.</li>
     </ul>
     <h3>How We Use Your Information</h3>
     <ul>
+      <li>To process and deliver your orders and show them in your account.</li>
       <li>To respond to your jewelry inquiries and wholesale partnership requests.</li>
       <li>To improve our website performance and user experience.</li>
       <li>To monitor and fix technical errors (Sentry error tracking).</li>
     </ul>
     <h3>Data Sharing</h3>
-    <p>We do not sell, trade, or transfer your personal information to third parties. We use the following trusted service providers: Resend (email delivery), Google Analytics, Microsoft Clarity and PostHog (analytics), Sentry (error monitoring), Vercel (hosting), Airtable (product catalog).</p>
+    <p>We do not sell, trade, or transfer your personal information to third parties. We use the following trusted service providers: Resend (email delivery), Google Analytics, Microsoft Clarity and PostHog (analytics), Sentry (error monitoring), Vercel (hosting), Neon (database of orders and accounts), Airtable (product catalog).</p>
     <h3>Data Retention</h3>
     <p>Inquiry data is retained for up to 2 years. You may request deletion at any time by emailing us at amberrajewelry@gmail.com.</p>
+    <p>You can delete your account at any time on the My Account page: your saved details and wishlist are erased and your orders are no longer linked to an account. We keep the order records for delivery and warranty.</p>
     <h3>Your Rights</h3>
     <p>You have the right to access, correct, or delete your personal data. To exercise these rights, contact us at amberrajewelry@gmail.com.</p>
     <h3>Contact</h3>
@@ -1239,7 +1291,7 @@ const legalContent={
       <li><strong>Error monitoring</strong> — Sentry collects technical error data to help us identify and fix bugs. Active on all sessions for site stability.</li>
     </ul>
     <h3>localStorage (Not Cookies)</h3>
-    <p>Your cart and wishlist are stored in your browser's localStorage — this data never leaves your device and is not tracked by us.</p>
+    <p>Your cart and wishlist are stored in your browser's localStorage. If you sign in to an account, your wishlist is also saved in it, and one essential cookie keeps you signed in for 30 days.</p>
     <h3>Managing Cookies</h3>
     <p>You can reject non-essential cookies using the "Decline" button on our cookie banner. You can also clear cookies at any time through your browser settings. Note that rejecting cookies may affect certain site features.</p>
     <h3>Third-Party Services</h3>

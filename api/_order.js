@@ -10,7 +10,7 @@ export const SITE = 'https://www.amberrajewelry.com';
 const MAX_LINES = 30;
 const MAX_QTY = 20;
 const MIN_PHONE_DIGITS = 7;
-const EMAIL_RE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,190}\.[a-z]{2,}$/i;
+export const EMAIL_RE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,190}\.[a-z]{2,}$/i;
 
 const BY_ID = new Map(products.map(p => [p.id, p]));
 // Carts saved before 23.12.2026 from product pages hold the slug instead of the id.
@@ -76,10 +76,10 @@ export function readCustomer(c) {
 export const newOrderId = () =>
   `AMBERRA-${Date.now()}-${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
 
-const row = (k, v) =>
+export const row = (k, v) =>
   `<tr><td style="padding:8px 0;color:#888;width:130px;vertical-align:top">${k}</td><td style="padding:8px 0">${v}</td></tr>`;
 
-function wrap(title, rows) {
+export function wrap(title, rows) {
   return `<div style="font-family:Georgia,serif;max-width:560px;margin:0 auto;color:#3D3530">
   <div style="background:#3D3530;padding:24px 32px;text-align:center;font-size:11px;letter-spacing:.3em;color:#C49C54">AMBERRA</div>
   <div style="padding:32px"><h2 style="font-size:20px;font-weight:400;margin-bottom:24px">${title}</h2>
@@ -105,8 +105,14 @@ export function orderEmail({ orderId, cart, customer, payment }) {
   };
 }
 
-// Sends an email to the shop owner. Never throws: returns true only when Resend accepted it.
-export async function mailOwner({ subject, html, reply_to }, idempotencyKey) {
+// Orders go here; the same address opens the owner's view in /account.
+export const ownerEmail = () => process.env.CONTACT_EMAIL || 'amberrajewelry@gmail.com';
+
+// Sends an email to the shop owner.
+export const mailOwner = (mail, idempotencyKey) => sendMail({ ...mail, to: ownerEmail() }, idempotencyKey);
+
+// Never throws: returns true only when Resend accepted the email.
+export async function sendMail({ to, subject, html, reply_to }, idempotencyKey) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return false;
   try {
@@ -119,7 +125,7 @@ export async function mailOwner({ subject, html, reply_to }, idempotencyKey) {
       },
       body: JSON.stringify({
         from: 'AMBERRA <noreply@amberrajewelry.com>',
-        to: [process.env.CONTACT_EMAIL || 'amberrajewelry@gmail.com'],
+        to: [to],
         subject, html, ...(reply_to ? { reply_to } : {}),
       }),
     });
@@ -138,5 +144,5 @@ export function readOrder(req, res) {
     res.status(409).json({ error: 'price_changed', total: cart.total, prices: cart.lines.map(l => l.price) });
     return null;
   }
-  return { cart, customer, orderId: newOrderId(), base: SITE + (req.body?.lang === 'id' ? '/id' : '') };
+  return { cart, customer, orderId: newOrderId(), lang: req.body?.lang === 'id' ? 'id' : 'en', base: SITE + (req.body?.lang === 'id' ? '/id' : '') };
 }
