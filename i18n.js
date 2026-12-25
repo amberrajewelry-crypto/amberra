@@ -44,7 +44,8 @@
   function translate(root) {
     if (!dict || !root) return;
     if (root.nodeType === 3) root = root.parentElement;
-    if (!root || root.nodeType !== 1 || root.closest('script,style,svg,[translate="no"]')) return;
+    // <html translate="no"> on product pages only stops the browser's own translator
+    if (!root || root.nodeType !== 1 || root.closest('script,style,svg,[translate="no"]:not(html)')) return;
     const textNode = n => {
       const raw = n.nodeValue, v = core.lookup(dict, core.norm(raw).trim());
       if (v) n.nodeValue = (/^\s/.test(raw) ? ' ' : '') + v + (/\s$/.test(raw) ? ' ' : '');

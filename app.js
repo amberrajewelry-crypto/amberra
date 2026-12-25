@@ -312,6 +312,7 @@ function renderCart(){
 }
 // ── PROMO ── same values as data/promo.json (checked by tests/promo.test.mjs); the server recounts.
 const PROMO={code:'SUNWISH',ends:'2027-01-11T00:00:00+08:00',one:15,many:20,gift:true};
+const PROMO_BAR_DELAY_MS=2500,PROMO_BAR_DONE_MS=6000;
 const PROMO_DELAY_MS=9000,PROMO_RETRY_MS=2000,PROMO_REPEAT_MS=7*864e5,PROMO_IDR_STEP=10000;
 function promoLive(){return Date.now()<Date.parse(PROMO.ends);}
 function promoOn(){return promoLive()&&localStorage.getItem('amb_promo')===PROMO.code;}
@@ -389,8 +390,29 @@ function showPromo(){
     use.onclick=()=>{location.href=(document.documentElement.lang==='id'?'/id':'')+'/shop';};
   };
 }
+// Product pages: a thin bar at the bottom, so the offer never covers "Add to cart".
+function showPromoBar(){
+  document.body.insertAdjacentHTML('beforeend',`<div id="promo-bar" role="region" aria-label="New Year’s Gift">
+    <p class="pb-title">New Year’s Gift</p>
+    <div class="pb-text">
+      <p class="pb-offer"><span><b>−15%</b><span>one piece</span></span><span><b>−20%</b><span>two or more pieces</span></span><span class="pb-gift">and a candle as a gift</span></p>
+      <p class="pb-terms">Until January 10. Discounts do not combine. One candle per order, delivery in Bali, while stocks last.</p>
+    </div>
+    <button type="button" class="pb-btn">Use code SUNWISH</button>
+    <button type="button" class="pb-x" aria-label="Close">✕</button></div>`);
+  const bar=document.getElementById('promo-bar');
+  bar.querySelector('.pb-x').onclick=()=>{localStorage.setItem('amb_promo_seen',Date.now());bar.remove();};
+  bar.querySelector('.pb-btn').onclick=e=>{
+    setPromo(PROMO.code);e.target.remove();bar.querySelector('.pb-terms').remove();
+    const msg=bar.querySelector('.pb-offer');
+    msg.setAttribute('role','status');
+    msg.textContent='The code is applied. You will see the discount in your cart.';
+    setTimeout(()=>bar.remove(),PROMO_BAR_DONE_MS);
+  };
+}
 (function initPromo(){
   if(!promoLive())return;
+  const product=/\/products\//.test(location.pathname);
   const u=new URL(location.href);
   if((u.searchParams.get('code')||'').toUpperCase()===PROMO.code){ // link from Instagram or a QR card
     setPromo(PROMO.code);u.searchParams.delete('code');history.replaceState(history.state,'',u);
@@ -406,8 +428,8 @@ function showPromo(){
   setTimeout(function wait(){
     if(promoOn())return;
     if(busy()){setTimeout(wait,PROMO_RETRY_MS);return;}
-    showPromo();
-  },PROMO_DELAY_MS);
+    if(product)showPromoBar();else showPromo();
+  },product?PROMO_BAR_DELAY_MS:PROMO_DELAY_MS);
 })();
 // ── CHECKOUT ───────────────────────────────────────────────────────────────
 // Order request: email to the shop (/api/order). Prices and stock are checked on the server.
