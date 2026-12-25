@@ -660,6 +660,11 @@ function closeSrv(){
   const sg=document.getElementById('size-guide');
   if(sg) sg.classList.remove('open');
 }
+// Esc: service details → back to the list, list → close
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||!document.getElementById('srv-modal')?.classList.contains('open')) return;
+  if(document.getElementById('size-guide')?.classList.contains('open')) closeSizeGuide(); else closeSrv();
+});
 // ── SERVICE DETAIL PANEL ─────────────────────────────────────────────────────
 const SVC={
 consultation:{title:'Book an Appointment',body:`
