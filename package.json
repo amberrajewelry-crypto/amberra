@@ -6,7 +6,11 @@
     "build": "node scripts/generate-products.js"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "beasties": "^0.5.7",
     "linkedom": "^0.18.15"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4"
   }
 }

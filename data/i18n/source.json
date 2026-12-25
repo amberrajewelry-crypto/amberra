@@ -110375,5 +110375,144 @@
  ],
  "Yes. Every piece uses natural Baltic amber, a 40-million-year-old fossil resin prized for its warmth and color variation. Our stones are toned to reach their color, and each one differs slightly in tone and inclusion — no two pieces are identical, which is part of what makes your jewelry yours.": [
   "faq.html"
+ ],
+ "My Account | AMBERRA": [
+  "account.html"
+ ],
+ "Sign in to see your AMBERRA orders and saved details.": [
+  "account.html"
+ ],
+ "Loading…": [
+  "account.html"
+ ],
+ "Enter your email and we will send you a sign-in code. No password needed.": [
+  "account.html"
+ ],
+ "Send Code": [
+  "account.html"
+ ],
+ "<0>We sent a 6-digit code to</0> <1></1>": [
+  "account.html"
+ ],
+ "<0>Code</0><1/>": [
+  "account.html"
+ ],
+ "Send a new code": [
+  "account.html"
+ ],
+ "Use another email": [
+  "account.html"
+ ],
+ "<0>You are signed in as</0> <1></1>": [
+  "account.html"
+ ],
+ "My Orders": [
+  "account.html",
+  "runtime"
+ ],
+ "No orders yet. Orders placed with this email will appear here.": [
+  "account.html"
+ ],
+ "Delivery Details": [
+  "account.html"
+ ],
+ "Save": [
+  "account.html"
+ ],
+ "Your wishlist is saved in your account and opens on all your devices.": [
+  "account.html"
+ ],
+ "Open Wishlist": [
+  "account.html"
+ ],
+ "Sign Out": [
+  "account.html"
+ ],
+ "Delete Account": [
+  "account.html"
+ ],
+ "Your saved details and wishlist will be deleted, and your orders will no longer open from this email. We keep the order records for delivery and warranty.": [
+  "account.html"
+ ],
+ "Yes, delete my account": [
+  "account.html"
+ ],
+ "Cancel": [
+  "account.html"
+ ],
+ "Your cart and wishlist are stored in your browser's localStorage. If you sign in to an account, your wishlist is also saved in it, and one essential cookie keeps you signed in for 30 days.": [
+  "cookies.html",
+  "runtime"
+ ],
+ "<0>Orders</0> — name, email address, phone number, delivery address and the pieces you order.": [
+  "privacy.html",
+  "runtime"
+ ],
+ "<0>Account</0> — if you sign in: your email address, saved delivery details and wishlist. We send a one-time code by email and do not use passwords.": [
+  "privacy.html",
+  "runtime"
+ ],
+ "<0>Wishlist & cart data</0> — stored locally in your browser (localStorage). Your wishlist is saved on our servers only if you sign in to an account.": [
+  "privacy.html",
+  "runtime"
+ ],
+ "To process and deliver your orders and show them in your account.": [
+  "privacy.html",
+  "runtime"
+ ],
+ "You can delete your account at any time on the <0>My Account</0> page: your saved details and wishlist are erased and your orders are no longer linked to an account. We keep the order records for delivery and warranty.": [
+  "privacy.html"
+ ],
+ "See your order in My Account": [
+  "thank-you.html"
+ ],
+ "We do not sell, trade, or transfer your personal information to third parties. We use the following trusted service providers: Resend (email delivery), Google Analytics and Google Tag Manager (analytics), Microsoft Clarity (analytics), PostHog (analytics), Sentry (error monitoring), Vercel (hosting), Neon (database of orders and accounts), Airtable (product catalog).": [
+  "privacy.html",
+  "runtime"
+ ],
+ "A new code has been sent.": [
+  "runtime"
+ ],
+ "All Orders": [
+  "runtime"
+ ],
+ "Cancelled": [
+  "runtime"
+ ],
+ "Order received": [
+  "runtime"
+ ],
+ "Paid": [
+  "runtime"
+ ],
+ "Please check your email address.": [
+  "runtime"
+ ],
+ "Saved": [
+  "runtime"
+ ],
+ "Shipped": [
+  "runtime"
+ ],
+ "Something went wrong. Please try again.": [
+  "runtime"
+ ],
+ "Status": [
+  "runtime"
+ ],
+ "The code is wrong or has expired.": [
+  "runtime"
+ ],
+ "The code was not sent. Please try again or write to us on WhatsApp.": [
+  "runtime"
+ ],
+ "Too many codes requested. Please try again later.": [
+  "runtime"
+ ],
+ "We do not sell, trade, or transfer your personal information to third parties. We use the following trusted service providers: Resend (email delivery), PostHog (analytics), Sentry (error monitoring), Vercel (hosting), Neon (database of orders and accounts), Airtable (product catalog).": [
+  "runtime"
+ ],
+ "You can delete your account at any time on the My Account page: your saved details and wishlist are erased and your orders are no longer linked to an account. We keep the order records for delivery and warranty.": [
+  "runtime"
  ]
 }
