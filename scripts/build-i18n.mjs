@@ -380,8 +380,12 @@ function build() {
     // noindex pages (cookies, privacy, terms, photo-credits) must not be listed in the sitemap.
     const noindex = new Set(files.filter(f => /<meta[^>]+name="robots"[^>]+noindex/i
       .test(fs.readFileSync(path.join(ROOT, f), 'utf8'))).map(urlPath));
-    const urls = [...PAGE_SET].filter(p => !noindex.has(p)).flatMap(p => LANGS.map(l => `<url><loc>${SITE}/${l}${p === '/' ? '' : p}</loc></url>`)).join('\n');
-    fs.writeFileSync(sm, fs.readFileSync(sm, 'utf8').replace('</urlset>', urls + '\n</urlset>'));
+    const xml = fs.readFileSync(sm, 'utf8');
+    // A translated page changes together with its English original, so it carries the same date.
+    const dates = new Map([...xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)</g)].map(m => [m[1].replace(SITE, '') || '/', m[2]]));
+    const urls = [...PAGE_SET].filter(p => !noindex.has(p)).flatMap(p => LANGS.map(l =>
+      `<url><loc>${SITE}/${l}${p === '/' ? '' : p}</loc>${dates.has(p) ? `<lastmod>${dates.get(p)}</lastmod>` : ''}</url>`)).join('\n');
+    fs.writeFileSync(sm, xml.replace('</urlset>', urls + '\n</urlset>'));
   }
   if (onVercel) for (const f of files) {
     const doc = load(f);
