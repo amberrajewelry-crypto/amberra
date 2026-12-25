@@ -18,6 +18,7 @@ const thumbOf = (g) => {
 
 const BASE_ID  = 'apprPtQw98iLfe0rF';
 const TABLE_ID = 'tblg9KjmXRv9u0dzv';
+const { pickRelated } = require('./related.js');
 const PAT      = process.env.AIRTABLE_PAT;
 const SITE     = 'https://www.amberrajewelry.com';
 const WA_URL   = 'https://wa.me/6287853867120';
@@ -73,6 +74,8 @@ function webpSibling(absUrl) {
 // Amber hue for schema `color` (GMC requires it) + product→color-hub interlink.
 // Catalog shade names → hub (keep in sync with COLOR_MATCH in generate-categories.js).
 const SHADE_HUB = [[/\b(milky|white)\b/, 'butterscotch'], [/\b(yellow|lemon)\b/, 'honey'], [/\bred\b/, 'cherry'], [/\bmix\b/, 'mosaic']];
+// Category landing pages, see generate-categories.
+const CAT_PAGES = new Set(['rings', 'earrings', 'pendants', 'bracelets', 'chains']);
 const AMBER_COLORS = ['blue','butterscotch','cherry','cognac','green','honey','mosaic','raw'];
 // Color hub link only when /amber/<color> exists (thin colors are 301 → /amber, see generate-categories).
 function liveAmberColor(prod) { const c = amberColor(prod); return c && fs.existsSync(path.join(__dirname, '..', 'amber', `${c}.html`)) ? c : ''; }
@@ -611,9 +614,9 @@ ${SHARED.navHTML(p.cat)}
     <p class="pp-desc">${esc(desc)}</p>
     ${aboutBlock(p)}
     ${cat === 'rings' && /amber/i.test(material || '') ? `<p class="pp-colorhub"><a href="/amber-rings" style="color:#8A6D0F;text-decoration:none;border-bottom:1px solid currentColor">See all amber rings →</a></p>` : ''}
-    ${liveAmberColor(p) ? `<p class="pp-colorhub"><a href="/amber/${liveAmberColor(p)}" style="color:#8A6D0F;text-decoration:none;border-bottom:1px solid currentColor">Explore all ${liveAmberColor(p)} amber →</a></p>` : ''}
+    ${liveAmberColor(p) ? `<p class="pp-colorhub"><a href="/amber/${liveAmberColor(p)}" style="color:#8A6D0F;text-decoration:none;border-bottom:1px solid currentColor">Explore all ${liveAmberColor(p)} amber →</a></p>` : /amber/i.test(material || '') && cat !== 'rings' ? `<p class="pp-colorhub"><a href="/amber" style="color:#8A6D0F;text-decoration:none;border-bottom:1px solid currentColor">Explore all amber jewelry →</a></p>` : ''}
     ${propsHTML ? `<div class="pp-props">${propsHTML}</div>` : ''}
-    <a class="pp-cta-ghost" href="/shop?cat=${esc(cat)}">View All ${esc(catLabel)}</a>
+    <a class="pp-cta-ghost" href="${CAT_PAGES.has(cat) ? `/${cat}` : '/shop'}">View All ${esc(catLabel)}</a>
     <div class="pp-trust">
       <a class="pp-trust-item" href="/faq">
         <svg class="pp-trust-ic" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M9 9l2 2 4-4"/><path d="M8.5 14L7 21l5-2.4L17 21l-1.5-7"/></svg>
@@ -1006,18 +1009,12 @@ async function main() {
   // Inventory sheet: family (set block + swatches) and stock.
   attachExtras(products);
 
-  // Related products for "You May Also Like": same category first, then pad.
+  // Related products for "You May Also Like": see scripts/related.js.
   // Pieces already shown as swatches or in "Complete the Set" are skipped.
   const withSlug = products.filter(p => p.slug);
+  const linked = new Map();
   for (const p of withSlug) {
-    const shown = new Set([p, ...(p._variants || []), ...(p._set || [])]);
-    const same = withSlug.filter(q => !shown.has(q) && !isSoldOut(q) && q.cat === p.cat).slice(0, 4);
-    if (same.length < 4) {
-      const pad = withSlug.filter(q => !shown.has(q) && !isSoldOut(q) && q.cat !== p.cat && !same.includes(q)).slice(0, 4 - same.length);
-      p._related = same.concat(pad);
-    } else {
-      p._related = same;
-    }
+    p._related = pickRelated(p, withSlug, isSoldOut, linked);
   }
 
   const outDir = path.join(__dirname, '../products');

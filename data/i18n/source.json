@@ -109899,6 +109899,9 @@
   "products/waxing-moon-ring-lemon.html",
   "products/waxing-moon-ring-mix.html"
  ],
+ "Explore all amber jewelry →": [
+  "products/*.html"
+ ],
  "<0>Rings</0><1>Earrings</1><2>Pendants</2><3>Bracelets</3><4>Chains</4><5>Amber Rings</5><6>Sterling Silver Amber</6>": [
   "amber.html"
  ],
