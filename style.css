@@ -2451,7 +2451,29 @@ body:has(#promo-pop) :is(.chat-btn,.sound-btn,.tryon-fab){opacity:0!important;po
   .pp-gift{font-size:22px;margin:12px 0}
   .pp-terms{margin-top:10px}
 }
-@media(prefers-reduced-motion:reduce){#promo-pop{animation:none}}
+@media(prefers-reduced-motion:reduce){#promo-pop,#promo-bar{animation:none!important}}
+/* product pages: a thin bar at the bottom instead of the window, "Add to cart" stays free */
+#promo-bar{--pb-h:64px;position:fixed;inset:auto 0 0;z-index:690;min-height:var(--pb-h);display:flex;align-items:center;justify-content:center;gap:28px;padding:8px 56px 8px 24px;background:#04150F;color:#F8EBDD;animation:ppIn .4s var(--ease-enter)}
+#promo-bar .pb-title{font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#E2B667;white-space:nowrap}
+#promo-bar p{font-family:var(--sans);margin:0}
+.pb-offer{display:flex;align-items:baseline;gap:20px;font-size:13px;line-height:1.35}
+#promo-bar .pb-terms{font-size:11px;line-height:1.4;color:#CFC6B8;margin-top:3px}
+.pb-offer b{font:italic 500 24px/1 var(--serif);margin-right:6px}
+.pb-gift{color:#E2B667}
+.pb-btn{min-height:44px;padding:0 22px;border:0;background:#E2B667;color:#04150F;font:600 12px/1.3 var(--sans);letter-spacing:.08em;cursor:pointer}
+.pb-btn:hover{background:#F0CB86}
+.pb-x{position:absolute;top:50%;right:6px;width:44px;height:44px;margin-top:-22px;border:0;background:none;color:#F8EBDD;font-size:16px;cursor:pointer}
+#promo-bar :is(.pb-btn,.pb-x):focus-visible{outline:2px solid #F8EBDD;outline-offset:-4px}
+body:has(#promo-bar){padding-bottom:64px}
+body:has(#promo-bar) :is(.chat-btn,.sound-btn,.tryon-fab,.chat-pop){translate:0 -64px}
+@media(max-width:1100px){.pb-title,.pb-gift,.pb-terms{display:none}}
+@media(max-width:700px){
+  #promo-bar{gap:12px;justify-content:space-between;padding:8px 48px 8px 16px}
+  .pb-offer{flex-direction:column;gap:2px;font-size:12px}
+  .pb-offer b{font-size:19px}
+  .pb-btn{flex:none;max-width:112px;padding:0 12px}
+  .pb-x{right:2px}
+}
 
 /* ── 23.12 phones: one calm rhythm, less scrolling (desktop untouched) ── */
 @media(max-width:600px){
