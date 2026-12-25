@@ -49,3 +49,21 @@ test('sitemap date: shell and version changes are not a content change, text and
   assert.notEqual(normalize(page({ text: 'Another ring' })), base);
   assert.notEqual(normalize(page({ title: 'New' })), base);
 });
+
+test('/amber-rings is merged into /rings: 301 for EN and ID, nothing links to the old URL', async () => {
+  const { readFileSync, readdirSync, existsSync } = await import('node:fs');
+  const root = new URL('../', import.meta.url);
+  const read = f => readFileSync(new URL(f, root), 'utf8');
+  const { redirects } = JSON.parse(read('vercel.json'));
+  for (const p of ['', '/id']) {
+    const r = redirects.find(x => x.source === `${p}/amber-rings`);
+    assert.equal(r?.destination, `${p}/rings`);
+    assert.equal(r?.permanent, true);
+  }
+  assert.ok(!existsSync(new URL('amber-rings.html', root)));
+  const pages = ['', 'journal/'].flatMap(d =>
+    readdirSync(new URL(`./${d}`, root)).filter(f => f.endsWith('.html')).map(f => d + f));
+  const oldLink = /href="(https:\/\/www\.amberrajewelry\.com)?(\/id)?\/amber-rings"/;
+  assert.deepEqual(pages.filter(f => oldLink.test(read(f))), []);
+  assert.ok(!/\/amber-rings</.test(read('sitemap.xml')));
+});
