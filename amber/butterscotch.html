@@ -944,55 +944,52 @@
 
 <!-- Services Modal -->
 <div id="srv-modal">
-  <div class="srv-head">
-    <span class="srv-head-logo">Amberra Jewelry</span>
-    <span class="srv-head-title">Services</span>
-    <span class="srv-head-rule"></span>
-    <button class="srv-close" onclick="closeSrv()" aria-label="Close">
-      <svg viewBox="0 0 24 24" fill="none"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+  <button class="srv-close" onclick="closeSrv()" aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+  </button>
+  <div class="srv-modal-scroll">
+  <div class="sx-hero">
+    <img class="sx-img" src="/images/hero-ring-close.webp" alt="" width="1920" height="1097" loading="lazy" decoding="async">
+    <div class="sx-text">
+      <h2 class="sx-h">At AMBERRA, service is personal</h2>
+      <p class="sx-p">From choosing your first piece to caring for it years later, our team in Bali is here to help: by message, by video call, or in person at our partner boutique in Canggu.</p>
+      <a class="sx-cta" href="/services">All services</a>
+    </div>
+  </div>
+  <div class="sx-grid">
+    <button type="button" class="sx-tile" onclick="openService('consultation')">
+      <img class="sx-img" src="/images/services/book-1225.webp" alt="" width="1080" height="1080" loading="lazy" decoding="async">
+      <span class="sx-text"><span class="sx-h">Book an Appointment</span><span class="sx-p">A private consultation by WhatsApp or video call, or a visit to our partner boutique in Canggu.</span><span class="sx-cta">Book now</span></span>
+    </button>
+    <button type="button" class="sx-tile" onclick="openService('custom')">
+      <img class="sx-img" src="/images/services/custom-1225.webp" alt="" width="1080" height="1080" loading="lazy" decoding="async">
+      <span class="sx-text"><span class="sx-h">Custom Orders</span><span class="sx-p">Choose your stone, setting and finish. Our artisans make the piece by hand.</span><span class="sx-cta">Discover more</span></span>
+    </button>
+    <button type="button" class="sx-tile" onclick="openService('care')">
+      <img class="sx-img" src="/images/services/care-1225.webp" alt="" width="1080" height="1080" loading="lazy" decoding="async">
+      <span class="sx-text"><span class="sx-h">Care &amp; Warranty</span><span class="sx-p">How to look after amber and silver, and what our 12-month warranty covers.</span><span class="sx-cta">Learn more</span></span>
+    </button>
+    <button type="button" class="sx-tile" onclick="openService('giftwrap')">
+      <img class="sx-img" src="/images/services/gift-1225.webp" alt="" width="1080" height="1080" loading="lazy" decoding="async">
+      <span class="sx-text"><span class="sx-h">The Art of Gifting</span><span class="sx-p">Complimentary gift wrapping and a card with your own words.</span><span class="sx-cta">Discover more</span></span>
+    </button>
+    <button type="button" class="sx-tile" onclick="openService('size')">
+      <img class="sx-img" src="/images/services/size-1225.webp" alt="" width="1080" height="1080" loading="lazy" decoding="async">
+      <span class="sx-text"><span class="sx-h">Find Your Size</span><span class="sx-p">Ring, bracelet and chain guides you can follow at home.</span><span class="sx-cta">Find your size</span></span>
+    </button>
+    <a class="sx-tile" href="/tryon" onclick="closeSrv()">
+      <img class="sx-img" src="/images/services/tryon-1225.webp" alt="" width="1080" height="1080" loading="lazy" decoding="async">
+      <span class="sx-text"><span class="sx-h">Virtual Try On</span><span class="sx-p">See a piece on your own photo before you choose.</span><span class="sx-cta">Try it on</span></span>
+    </a>
+    <button type="button" class="sx-tile" onclick="openService('certificate')">
+      <img class="sx-img" src="/images/services/certificate-1225.webp" alt="" width="1080" height="1080" loading="lazy" decoding="async">
+      <span class="sx-text"><span class="sx-h">Certificate of Authenticity</span><span class="sx-p">Every piece arrives with a record of its silver and its amber.</span><span class="sx-cta">Discover more</span></span>
+    </button>
+    <button type="button" class="sx-tile" onclick="openService('blessing')">
+      <img class="sx-img" src="/images/services/bali-1225.webp" alt="" width="1080" height="1080" loading="lazy" decoding="async">
+      <span class="sx-text"><span class="sx-h">Illuminated in Bali</span><span class="sx-p">Designs born on the island, crafted by our artisans.</span><span class="sx-cta">Discover more</span></span>
     </button>
   </div>
-  <div class="srv-grid">
-    <button type="button" class="srv-card" onclick="openService('consultation')">
-      <span class="srv-card-title">Book an Appointment</span>
-      <img class="srv-card-img" src="/images/services/srv-consultation.svg" alt="Consultation" loading="lazy">
-      <span class="srv-card-link">Discover More</span>
-    </button>
-    <button type="button" class="srv-card" onclick="openService('giftwrap')">
-      <span class="srv-card-title">Gift Wrapping</span>
-      <img class="srv-card-img" src="/images/services/srv-giftwrap.svg" alt="Gift Wrapping" loading="lazy">
-      <span class="srv-card-link">Discover More</span>
-    </button>
-    <button type="button" class="srv-card" onclick="openService('size')">
-      <span class="srv-card-title">Find Your Size</span>
-      <img class="srv-card-img" src="/images/services/srv-size.svg" alt="Ring Size" loading="lazy">
-      <span class="srv-card-link">Discover More</span>
-    </button>
-    <button type="button" class="srv-card" onclick="openService('care')">
-      <span class="srv-card-title">Care &amp; Warranty</span>
-      <img class="srv-card-img" src="/images/services/srv-care.svg" alt="Care" loading="lazy">
-      <span class="srv-card-link">Discover More</span>
-    </button>
-    <button type="button" class="srv-card" onclick="openService('custom')">
-      <span class="srv-card-title">Custom Orders</span>
-      <img class="srv-card-img" src="/images/services/srv-custom.svg" alt="Custom" loading="lazy">
-      <span class="srv-card-link">Discover More</span>
-    </button>
-    <a class="srv-card" href="/tryon" onclick="closeSrv()" style="text-decoration:none;color:inherit">
-      <span class="srv-card-title">Virtual Try On</span>
-      <img class="srv-card-img" src="/images/services/srv-tryon.svg" alt="Try On" loading="lazy">
-      <span class="srv-card-link">Discover More</span>
-    </a>
-    <button type="button" class="srv-card" onclick="openService('blessing')">
-      <span class="srv-card-title">Illuminated in Bali</span>
-      <img class="srv-card-img" src="/images/services/srv-blessing.svg" alt="Illuminated in Bali" loading="lazy">
-      <span class="srv-card-link">Discover More</span>
-    </button>
-    <button type="button" class="srv-card" onclick="openService('certificate')">
-      <span class="srv-card-title">Certificate of Authenticity</span>
-      <img class="srv-card-img" src="/images/services/srv-certificate.svg" alt="Certificate" loading="lazy">
-      <span class="srv-card-link">Discover More</span>
-    </button>
   </div>
 
   <!-- Size Guide Panel -->
