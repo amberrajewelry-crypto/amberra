@@ -613,7 +613,7 @@ ${SHARED.navHTML(p.cat)}
     <hr class="pp-divider">
     <p class="pp-desc">${esc(desc)}</p>
     ${aboutBlock(p)}
-    ${cat === 'rings' && /amber/i.test(material || '') ? `<p class="pp-colorhub"><a href="/amber-rings" style="color:#8A6D0F;text-decoration:none;border-bottom:1px solid currentColor">See all amber rings →</a></p>` : ''}
+    ${cat === 'rings' && /amber/i.test(material || '') ? `<p class="pp-colorhub"><a href="/rings" style="color:#8A6D0F;text-decoration:none;border-bottom:1px solid currentColor">See all amber rings →</a></p>` : ''}
     ${liveAmberColor(p) ? `<p class="pp-colorhub"><a href="/amber/${liveAmberColor(p)}" style="color:#8A6D0F;text-decoration:none;border-bottom:1px solid currentColor">Explore all ${liveAmberColor(p)} amber →</a></p>` : /amber/i.test(material || '') && cat !== 'rings' ? `<p class="pp-colorhub"><a href="/amber" style="color:#8A6D0F;text-decoration:none;border-bottom:1px solid currentColor">Explore all amber jewelry →</a></p>` : ''}
     ${propsHTML ? `<div class="pp-props">${propsHTML}</div>` : ''}
     <a class="pp-cta-ghost" href="${CAT_PAGES.has(cat) ? `/${cat}` : '/shop'}">View All ${esc(catLabel)}</a>
