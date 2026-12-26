@@ -994,7 +994,7 @@ function giftsPage(products) {
 <div id="catalog">${sections}</div>
 <section class="gift-help">
  <h2 class="gift-h2">Need help choosing?</h2>
- <p class="gift-lead">Tell us who it is for and your budget. We will suggest pieces and add a handwritten note.</p>
+ <p class="gift-lead">Tell us who it is for and your budget. We will suggest pieces to choose from.</p>
  <a class="btn-s" href="${wa}" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
 </section>`;
  return shell({ metaTitle, metaDesc, canonical:url, schema, activeSlug:'gifts', ogImage: ogFor('gifts') }, main);
