@@ -136,7 +136,7 @@ const RETURNS_COPY = 'We accept returns within 14 days of delivery for items in 
 const RETURNS_EARRINGS = 'Earrings cannot be returned for hygiene reasons unless they arrive defective. If yours do, contact us within 48 hours of delivery for a replacement or full refund.';
 function infoBlock({ isSilver, hasAmber, isEarring }) {
   const cert = hasAmber
-    ? 'Each piece ships with a signed certificate verifying genuine natural Baltic amber' + (isSilver ? ', hand-set in 925 sterling silver.' : '.')
+    ? 'Each piece ships with a certificate verifying genuine natural Baltic amber' + (isSilver ? ', hand-set in 925 sterling silver.' : '.')
     : 'This piece is made of 925 sterling silver and has no stones.';
   return `<details class="pp-care"><summary class="pp-about-h">Care, shipping &amp; authenticity</summary><ul class="pp-info-l">`
     + `<li><strong>Care.</strong> ${hasAmber ? AMBER_CARE : SILVER_CARE}</li>`
