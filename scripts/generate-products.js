@@ -365,7 +365,7 @@ function productHTML(p, slug) {
 
   // Secondary actions under Add to Cart: gift, consultation (WhatsApp, prefilled), share.
   const waText = (msg) => `${WA_URL}?text=${encodeURIComponent(msg)}`;
-  const giftMsg = `Hello AMBERRA, I would like to send the ${dispName} as a gift, with a gift box and a handwritten note: ${canonical}`;
+  const giftMsg = `Hello AMBERRA, I would like to send the ${dispName} as a gift, with a gift box: ${canonical}`;
   const consultMsg = `Hello AMBERRA, I would like a consultation about the ${dispName}: ${canonical}`;
   const actsHTML = `<div class="pp-acts">
       <a class="pp-act" href="${esc(waText(giftMsg))}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zm0 0c2-4 6-4 6-1.5S14 8 12 8z"/></svg><span>Send as a Gift</span></a>
