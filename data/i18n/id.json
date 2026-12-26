@@ -1014,7 +1014,7 @@
  "<0>Vague sourcing.</0> A seller who cannot say where the amber comes from, or who avoids the words \"natural\" and \"Baltic,\" should give you pause.": "<0>Asal-usul yang tidak jelas.</0> Penjual yang tidak dapat menyebutkan dari mana amber berasal, atau menghindari kata \"alami\" dan \"Baltik\", patut membuat Anda berhati-hati.",
  "<0>Virtual Try On</0> <1/> <2>Discover More</2>": "<0>Coba Virtual</0> <1/> <2>Selengkapnya</2>",
  "<0>Visible natural inclusions</0> — genuine amber often contains air bubbles, plant matter, or flow lines visible under magnification": "<0>Inklusi alami yang terlihat</0>: amber asli sering mengandung gelembung udara, sisa tumbuhan, atau garis aliran yang tampak di bawah kaca pembesar",
- "<0>Vivaldi · Calm</0> <1/> <2><3></3><4></4><5></5><6></6></2>": "<0>Vivaldi · Tenang</0> <1/> <2><3></3><4></4><5></5><6></6></2>",
+ "<0>Desert City · Calm</0> <1/> <2><3></3><4></4><5></5><6></6></2>": "<0>Desert City · Tenang</0> <1/> <2><3></3><4></4><5></5><6></6></2>",
  "<0>Warmth:</0> real amber warms quickly against the skin and never feels cold and heavy like glass.": "<0>Kehangatan:</0> amber asli cepat menghangat di kulit dan tidak pernah terasa dingin dan berat seperti kaca.",
  "<0>WhatsApp (optional)</0><1/>": "<0>WhatsApp (opsional)</0><1/>",
  "<0>WhatsApp / Phone</0><1/>": "<0>WhatsApp / Telepon</0><1/>",
@@ -3836,7 +3836,7 @@
  "Piney resin scent": "Aroma resin pinus",
  "Place Order": "Lakukan Pemesanan",
  "Plastic & glass sink": "Plastik & kaca tenggelam",
- "Play calming Vivaldi": "Putar musik Vivaldi yang menenangkan",
+ "Play calming Eastern music": "Putar musik Timur yang menenangkan",
  "Polished, genuine and placed in our signature box — ready to become someone's own.": "Dipoles, asli, dan ditempatkan dalam kotak khas kami, siap menjadi milik seseorang.",
  "PostHog (analytics) and Sentry (error monitoring) may set their own cookies. Please refer to their respective privacy policies for details.": "PostHog (analitik) dan Sentry (pemantauan kesalahan) dapat memasang cookie mereka sendiri. Silakan merujuk pada kebijakan privasi masing-masing untuk informasi lebih lanjut.",
  "Prefer to start by message? Tell us what you are looking for and our team will curate a selection for you.": "Lebih suka memulai lewat pesan? Sampaikan apa yang Anda cari, dan tim kami akan mengkurasi pilihan khusus untuk Anda.",
@@ -6145,5 +6145,8 @@
  "<0>Tax ID (NPWP):</0> 1000 0000 0826 8982": "<0>Nomor Pokok Wajib Pajak (NPWP):</0> 1000 0000 0826 8982",
  "<0>Ministry of Law approval:</0> AHU-0012021.AH.01.01.TAHUN 2026": "<0>Pengesahan Kementerian Hukum:</0> AHU-0012021.AH.01.01.TAHUN 2026",
  "<0>Registered office:</0> Jl. Sunset Road No. 900B, Basangkasa, Seminyak, Kuta, Badung, Bali 80361, Indonesia": "<0>Alamat terdaftar:</0> Jl. Sunset Road No. 900B, Basangkasa, Seminyak, Kuta, Badung, Bali 80361, Indonesia",
- "The registered office is not a showroom. To see our pieces in person, visit our <0>partner boutique in Canggu</0>.": "Alamat terdaftar ini bukan ruang pamer. Untuk melihat perhiasan kami secara langsung, kunjungi <0>butik mitra kami di Canggu</0>."
+ "The registered office is not a showroom. To see our pieces in person, visit our <0>partner boutique in Canggu</0>.": "Alamat terdaftar ini bukan ruang pamer. Untuk melihat perhiasan kami secara langsung, kunjungi <0>butik mitra kami di Canggu</0>.",
+ "<0>Privacy Policy</0> <1>Terms of Use</1> <2>Cookie Policy</2> <3>Music credit</3>": "<0>Kebijakan Privasi</0> <1>Ketentuan Penggunaan</1> <2>Kebijakan Cookie</2> <3>Kredit musik</3>",
+ "Music": "Musik",
+ "“Desert City” by <0>Kevin MacLeod (incompetech.com)</0>, licensed under <1>Creative Commons: By Attribution 4.0</1>. Volume lowered.": "“Desert City” oleh <0>Kevin MacLeod (incompetech.com)</0>, dilisensikan berdasarkan <1>Creative Commons: By Attribution 4.0</1>. Volume diturunkan."
 }
