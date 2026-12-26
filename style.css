@@ -2604,3 +2604,7 @@ body:has(#promo-bar) :is(.chat-btn,.sound-btn,.tryon-fab,.chat-pop){translate:0 
   .sx-cta{padding:12px 0 8px}
 }
 @media(prefers-reduced-motion:reduce){.sx-tile .sx-img{transition:none}.sx-tile:hover .sx-img{transform:none}}
+
+/* service sheet: odd last card spans the row; mobile title sits below the back link */
+@media(min-width:901px){.sg-method-step:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:900px){#size-guide .sg-head{padding-top:68px}}
