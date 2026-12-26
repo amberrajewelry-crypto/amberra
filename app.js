@@ -160,7 +160,8 @@ function closeWishPanel(){
 }
 
 // ── ANALYTICS EVENTS ───────────────────────────────────────────────────────
-// Google Analytics: view_item, add_to_cart, generate_lead (order sent), whatsapp_click.
+// Google Analytics: view_item, add_to_cart, begin_checkout (order form opened),
+// generate_lead (order sent), whatsapp_click.
 // Only the piece, its price and quantity are sent, never the buyer's details. gtag() just queues
 // the event: nothing leaves the browser until the visitor accepts cookies (loader in <head>).
 function gaItem(p,qty){return {item_id:String(p.id),item_name:p.name,price:Number(p.price)||0,quantity:qty||1};}
@@ -510,6 +511,7 @@ function openCheckout(){
   document.getElementById('co-modal').classList.add('open');
   document.getElementById('nav-shell').classList.add('nav-hidden');
   document.body.style.overflow='hidden';
+  gaEvent('begin_checkout',cart.map(p=>gaItem(p,p.qty)));
 }
 function closeCheckout(){
   document.getElementById('co-modal').classList.remove('open');
