@@ -96,6 +96,11 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   .nav-main::-webkit-scrollbar{display:none}
   .nl{padding:0 10px;font-size:12px}
 }
+/* iPad portrait: same grid as desktop, otherwise the menu pushes cart and languages off-screen */
+@media(min-width:769px) and (max-width:900px){
+  .nav-logo-bar{height:auto;padding:18px 24px 0;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .nl{padding:0 8px;letter-spacing:.08em}
+}
 
 /* ═══ BUTTONS ═══════════════════════════════════════════════════════════ */
 .btn-s{padding:13px 36px;background:var(--charcoal);color:var(--white);font-size:12px;letter-spacing:.18em;text-transform:uppercase;border:none;font-family:var(--sans);transition:opacity .4s;cursor:pointer}

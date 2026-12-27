@@ -108,6 +108,9 @@ export function orderEmail({ orderId, cart, customer, payment }) {
 // Orders go here; the same address opens the owner's view in /account.
 export const ownerEmail = () => process.env.CONTACT_EMAIL || 'amberrajewelry@gmail.com';
 
+// Languages of the site and of the emails to the buyer.
+export const mailLang = lang => (['id', 'ka'].includes(lang) ? lang : 'en');
+
 // The buyer's email when the owner marks an order as paid or shipped.
 const STATUS_MAIL = {
   en: { order: 'Order', pieces: 'Pieces', help: 'Questions? Reply to this email.',
@@ -116,9 +119,12 @@ const STATUS_MAIL = {
   id: { order: 'Pesanan', pieces: 'Perhiasan', help: 'Ada pertanyaan? Balas email ini.',
     paid: ['Pembayaran diterima', 'Terima kasih. Kami telah menerima pembayaran Anda dan sedang menyiapkan pesanan Anda.'],
     shipped: ['Pesanan Anda sedang dikirim', 'Kami telah mengirim pesanan Anda. Jika dikirim melalui pos atau kurir, kami akan mengirimkan nomor pelacakannya kepada Anda.'] },
+  ka: { order: 'შეკვეთა', pieces: 'სამკაულები', help: 'გაქვთ შეკითხვა? უპასუხეთ ამ წერილს.',
+    paid: ['გადახდა მიღებულია', 'გმადლობთ. თქვენი გადახდა მივიღეთ და შეკვეთას ვამზადებთ.'],
+    shipped: ['თქვენი შეკვეთა გზაშია', 'თქვენი შეკვეთა გამოვგზავნეთ. თუ ის ფოსტით ან კურიერით იგზავნება, თვალთვალის ნომერს მოგაწვდით.'] },
 };
 export function statusEmail({ id, status, data }) {
-  const t = STATUS_MAIL[data?.lang === 'id' ? 'id' : 'en'];
+  const t = STATUS_MAIL[mailLang(data?.lang)];
   if (!Object.hasOwn(t, status) || !Array.isArray(t[status])) return null;
   const [title, text] = t[status];
   const items = (data?.lines || [])
@@ -164,5 +170,6 @@ export function readOrder(req, res) {
     res.status(409).json({ error: 'price_changed', total: cart.total, prices: cart.lines.map(l => l.price) });
     return null;
   }
-  return { cart, customer, orderId: newOrderId(), lang: req.body?.lang === 'id' ? 'id' : 'en', base: SITE + (req.body?.lang === 'id' ? '/id' : '') };
+  const lang = mailLang(req.body?.lang);
+  return { cart, customer, orderId: newOrderId(), lang, base: SITE + (lang === 'en' ? '' : `/${lang}`) };
 }

@@ -15,6 +15,11 @@
       "permanent": true
     },
     {
+      "source": "/ka/amber-rings",
+      "destination": "/ka/rings",
+      "permanent": true
+    },
+    {
       "source": "/amber-jewellery-australia",
       "destination": "/shop",
       "permanent": true
@@ -22,6 +27,11 @@
     {
       "source": "/id/amber-jewellery-australia",
       "destination": "/id/shop",
+      "permanent": true
+    },
+    {
+      "source": "/ka/amber-jewellery-australia",
+      "destination": "/ka/shop",
       "permanent": true
     },
     {
@@ -35,12 +45,17 @@
       "permanent": true
     },
     {
-      "source": "/:lang(ru|de|fr|es|it|pt|tr|ar|zh|ja|ko|hi|ka)",
+      "source": "/ka/amber/raw",
+      "destination": "/ka/amber",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ru|de|fr|es|it|pt|tr|ar|zh|ja|ko|hi)",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/:lang(ru|de|fr|es|it|pt|tr|ar|zh|ja|ko|hi|ka)/:path*",
+      "source": "/:lang(ru|de|fr|es|it|pt|tr|ar|zh|ja|ko|hi)/:path*",
       "destination": "/:path*",
       "permanent": true
     },
@@ -70,7 +85,7 @@
       "permanent": true
     },
     {
-      "source": "/:lang(id)/shop/:cat(rings|earrings|pendants|bracelets)",
+      "source": "/:lang(id|ka)/shop/:cat(rings|earrings|pendants|bracelets)",
       "destination": "/:lang/:cat",
       "permanent": true
     },
@@ -555,8 +570,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/all-seeing-eye-earrings",
+      "destination": "/ka/products/all-seeing-eye-earrings-milky",
+      "permanent": true
+    },
+    {
       "source": "/id/products/all-seeing-eye-ring",
       "destination": "/id/products/all-seeing-eye-ring-milky",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/all-seeing-eye-ring",
+      "destination": "/ka/products/all-seeing-eye-ring-milky",
       "permanent": true
     },
     {
@@ -565,8 +590,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/amber-clover-ring",
+      "destination": "/ka/rings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/amber-cuff",
       "destination": "/id/bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/amber-cuff",
+      "destination": "/ka/bracelets",
       "permanent": true
     },
     {
@@ -575,8 +610,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/amber-drop-cluster-earrings",
+      "destination": "/ka/earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/amber-fringe-bracelet",
       "destination": "/id/bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/amber-fringe-bracelet",
+      "destination": "/ka/bracelets",
       "permanent": true
     },
     {
@@ -585,8 +630,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/amber-leaf-earrings",
+      "destination": "/ka/earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/amber-path",
       "destination": "/id/bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/amber-path",
+      "destination": "/ka/bracelets",
       "permanent": true
     },
     {
@@ -595,8 +650,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/amber-strand-bracelet",
+      "destination": "/ka/bracelets",
+      "permanent": true
+    },
+    {
       "source": "/id/products/aurora-sphere",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/aurora-sphere",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -605,8 +670,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/basket-weave-butter-earrings",
+      "destination": "/ka/earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/basket-weave-cognac-earrings",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/basket-weave-cognac-earrings",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -615,8 +690,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/basket-weave-green-earrings",
+      "destination": "/ka/earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/blue-shell-ring",
       "destination": "/id/rings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/blue-shell-ring",
+      "destination": "/ka/rings",
       "permanent": true
     },
     {
@@ -625,8 +710,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/butterfly-filigree-earrings",
+      "destination": "/ka/earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/cherry-amber-bracelet",
       "destination": "/id/bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/cherry-amber-bracelet",
+      "destination": "/ka/bracelets",
       "permanent": true
     },
     {
@@ -635,8 +730,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/cognac-link-bracelet",
+      "destination": "/ka/bracelets",
+      "permanent": true
+    },
+    {
       "source": "/id/products/cognac-teardrop-drop-earrings",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/cognac-teardrop-drop-earrings",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -645,8 +750,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/cosmic-swirl-ring",
+      "destination": "/ka/rings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/crab-drop-earrings",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/crab-drop-earrings",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -655,8 +770,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/divine-lotus",
+      "destination": "/ka/rings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/earth-of-stars",
       "destination": "/id/pendants",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/earth-of-stars",
+      "destination": "/ka/pendants",
       "permanent": true
     },
     {
@@ -665,8 +790,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/empire-of-the-sun-bracelet",
+      "destination": "/ka/bracelets",
+      "permanent": true
+    },
+    {
       "source": "/id/products/empire-of-the-sun-ring",
       "destination": "/id/rings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/empire-of-the-sun-ring",
+      "destination": "/ka/rings",
       "permanent": true
     },
     {
@@ -675,8 +810,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/eternal-circle-bracelet",
+      "destination": "/ka/bracelets",
+      "permanent": true
+    },
+    {
       "source": "/id/products/eternal-circle-earrings",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/eternal-circle-earrings",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -685,8 +830,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/eternal-circle-pendant",
+      "destination": "/ka/pendants",
+      "permanent": true
+    },
+    {
       "source": "/id/products/eternal-circle-ring",
       "destination": "/id/rings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/eternal-circle-ring",
+      "destination": "/ka/rings",
       "permanent": true
     },
     {
@@ -695,8 +850,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/filigree-medallion-drop-earrings",
+      "destination": "/ka/earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/forest-walk-bracelet",
       "destination": "/id/bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/forest-walk-bracelet",
+      "destination": "/ka/bracelets",
       "permanent": true
     },
     {
@@ -705,8 +870,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/four-blessing-bracelet",
+      "destination": "/ka/bracelets",
+      "permanent": true
+    },
+    {
       "source": "/id/products/four-blessing-earrings",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/four-blessing-earrings",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -715,8 +890,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/fruit-of-the-sun",
+      "destination": "/ka/products/fruit-of-the-sun-pendant",
+      "permanent": true
+    },
+    {
       "source": "/id/products/full-moon",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/full-moon",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -725,8 +910,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/gold-plated-cable-chain",
+      "destination": "/ka/chains",
+      "permanent": true
+    },
+    {
       "source": "/id/products/golden-chain-bracelet",
       "destination": "/id/bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/golden-chain-bracelet",
+      "destination": "/ka/bracelets",
       "permanent": true
     },
     {
@@ -735,8 +930,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/golden-teardrop-earrings",
+      "destination": "/ka/earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/halo-blue-drop-earrings",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/halo-blue-drop-earrings",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -745,8 +950,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/halo-butter-drop-earrings",
+      "destination": "/ka/earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/halo-cherry-drop-earrings",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/halo-cherry-drop-earrings",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -755,8 +970,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/halo-green-drop-earrings",
+      "destination": "/ka/earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/harvest-bracelet",
       "destination": "/id/bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/harvest-bracelet",
+      "destination": "/ka/bracelets",
       "permanent": true
     },
     {
@@ -765,8 +990,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/honey-bead-bracelet",
+      "destination": "/ka/bracelets",
+      "permanent": true
+    },
+    {
       "source": "/id/products/iris-blue-gold-drop-earrings",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/iris-blue-gold-drop-earrings",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -775,8 +1010,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/iris-flower-ring",
+      "destination": "/ka/rings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/iris-green-gold-drop-earrings",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/iris-green-gold-drop-earrings",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -785,8 +1030,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/leaf-eye-drop-earrings",
+      "destination": "/ka/earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/long-cascade-earrings",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/long-cascade-earrings",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -795,8 +1050,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/lotus-butterfly-ring",
+      "destination": "/ka/rings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/marquise-eye-drop-earrings",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/marquise-eye-drop-earrings",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -805,8 +1070,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/mosaic-flame",
+      "destination": "/ka/pendants",
+      "permanent": true
+    },
+    {
       "source": "/id/products/mosaic-teardrop-earrings",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/mosaic-teardrop-earrings",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -815,8 +1090,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/multi-stone-bar-hoop-earrings",
+      "destination": "/ka/earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/multi-stone-link-bracelet",
       "destination": "/id/bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/multi-stone-link-bracelet",
+      "destination": "/ka/bracelets",
       "permanent": true
     },
     {
@@ -825,8 +1110,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/multicolor-code-bracelet",
+      "destination": "/ka/bracelets",
+      "permanent": true
+    },
+    {
       "source": "/id/products/multicolor-code-earrings",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/multicolor-code-earrings",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -835,8 +1130,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/oceans-soul",
+      "destination": "/ka/products/oceans-soul-ring",
+      "permanent": true
+    },
+    {
       "source": "/id/products/orbit-hoop-earrings",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/orbit-hoop-earrings",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -845,8 +1150,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/oval-station-bracelet",
+      "destination": "/ka/bracelets",
+      "permanent": true
+    },
+    {
       "source": "/id/products/petal-drop-earrings",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/petal-drop-earrings",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -855,8 +1170,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/rainbow-code",
+      "destination": "/ka/rings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/raw-amber-cuff-bracelet",
       "destination": "/id/bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/raw-amber-cuff-bracelet",
+      "destination": "/ka/bracelets",
       "permanent": true
     },
     {
@@ -865,8 +1190,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/raw-amber-oval-ring",
+      "destination": "/ka/rings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/raw-triangle-ring",
       "destination": "/id/rings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/raw-triangle-ring",
+      "destination": "/ka/rings",
       "permanent": true
     },
     {
@@ -875,8 +1210,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/round-stud-blue-earrings",
+      "destination": "/ka/earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/round-stud-butter-earrings",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/round-stud-butter-earrings",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -885,8 +1230,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/sacred-yoni-earrings",
+      "destination": "/ka/products/sacred-yoni-earrings-emerald",
+      "permanent": true
+    },
+    {
       "source": "/id/products/sacred-yoni-ring",
       "destination": "/id/products/sacred-yoni-ring-emerald",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/sacred-yoni-ring",
+      "destination": "/ka/products/sacred-yoni-ring-emerald",
       "permanent": true
     },
     {
@@ -895,8 +1250,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/sculptural-drop-earrings",
+      "destination": "/ka/earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/silver-medallion-drop-earrings",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/silver-medallion-drop-earrings",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -905,8 +1270,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/solar-eclipse",
+      "destination": "/ka/products/solar-eclipse-ring",
+      "permanent": true
+    },
+    {
       "source": "/id/products/solar-serpent-earrings",
       "destination": "/id/products/solar-serpent-earrings-milky",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/solar-serpent-earrings",
+      "destination": "/ka/products/solar-serpent-earrings-milky",
       "permanent": true
     },
     {
@@ -915,8 +1290,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/solar-serpent-pendant",
+      "destination": "/ka/products/solar-serpent-pendant-milky",
+      "permanent": true
+    },
+    {
       "source": "/id/products/solar-serpent-ring",
       "destination": "/id/products/solar-serpent-ring-milky",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/solar-serpent-ring",
+      "destination": "/ka/products/solar-serpent-ring-milky",
       "permanent": true
     },
     {
@@ -925,8 +1310,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/spiral-orbit-earrings",
+      "destination": "/ka/earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/sterling-silver-cable-chain",
       "destination": "/id/chains",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/sterling-silver-cable-chain",
+      "destination": "/ka/chains",
       "permanent": true
     },
     {
@@ -935,8 +1330,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/sunburst-tassel-earrings",
+      "destination": "/ka/earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/sunrise-bracelet",
       "destination": "/id/bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/sunrise-bracelet",
+      "destination": "/ka/bracelets",
       "permanent": true
     },
     {
@@ -945,8 +1350,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/teardrop-leaf-ring",
+      "destination": "/ka/rings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/temple-of-light",
       "destination": "/id/pendants",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/temple-of-light",
+      "destination": "/ka/pendants",
       "permanent": true
     },
     {
@@ -955,8 +1370,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/the-guardian",
+      "destination": "/ka/pendants",
+      "permanent": true
+    },
+    {
       "source": "/id/products/three-petal-amber-earrings",
       "destination": "/id/earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/three-petal-amber-earrings",
+      "destination": "/ka/earrings",
       "permanent": true
     },
     {
@@ -965,13 +1390,28 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/triple-stone-drop-earrings",
+      "destination": "/ka/earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/wave-filigree-drop-earrings",
       "destination": "/id/earrings",
       "permanent": true
     },
     {
+      "source": "/ka/products/wave-filigree-drop-earrings",
+      "destination": "/ka/earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/woven-amber-bracelet",
       "destination": "/id/bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/woven-amber-bracelet",
+      "destination": "/ka/bracelets",
       "permanent": true
     },
     {
@@ -1035,8 +1475,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/all-seeing-eye",
+      "destination": "/ka/products/all-seeing-eye-ring-milky",
+      "permanent": true
+    },
+    {
       "source": "/id/products/all-seeing-eye-1",
       "destination": "/id/products/all-seeing-eye-earrings-milky",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/all-seeing-eye-1",
+      "destination": "/ka/products/all-seeing-eye-earrings-milky",
       "permanent": true
     },
     {
@@ -1045,8 +1495,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/empire-of-the-sun",
+      "destination": "/ka/products/empire-of-the-sun-earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/empire-of-the-sun-28",
       "destination": "/id/products/empire-of-the-sun-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/empire-of-the-sun-28",
+      "destination": "/ka/products/empire-of-the-sun-earrings",
       "permanent": true
     },
     {
@@ -1055,8 +1515,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/four-blessing",
+      "destination": "/ka/products/four-blessings-earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/four-blessing-36",
       "destination": "/id/products/four-blessings-bracelet",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/four-blessing-36",
+      "destination": "/ka/products/four-blessings-bracelet",
       "permanent": true
     },
     {
@@ -1065,8 +1535,18 @@
       "permanent": true
     },
     {
+      "source": "/ka/products/amber-blossom",
+      "destination": "/ka/products/amber-blossom-earrings",
+      "permanent": true
+    },
+    {
       "source": "/id/products/amber-blossom-3",
       "destination": "/id/products/amber-blossom-ring",
+      "permanent": true
+    },
+    {
+      "source": "/ka/products/amber-blossom-3",
+      "destination": "/ka/products/amber-blossom-ring",
       "permanent": true
     },
     {
@@ -1075,13 +1555,28 @@
       "permanent": true
     },
     {
+      "source": "/ka/care-and-warranty",
+      "destination": "/ka/services",
+      "permanent": true
+    },
+    {
       "source": "/id/journal/balinese-amber-healing-properties",
       "destination": "/id/journal/baltic-amber-meaning",
       "permanent": true
     },
     {
+      "source": "/ka/journal/balinese-amber-healing-properties",
+      "destination": "/ka/journal/baltic-amber-meaning",
+      "permanent": true
+    },
+    {
       "source": "/id/journal/journey-of-every-amberra-stone",
       "destination": "/id/our-story",
+      "permanent": true
+    },
+    {
+      "source": "/ka/journal/journey-of-every-amberra-stone",
+      "destination": "/ka/our-story",
       "permanent": true
     }
   ],

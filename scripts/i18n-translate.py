@@ -29,6 +29,19 @@ LANG_NAMES = {"ru": "Russian", "de": "German", "fr": "French", "es": "Spanish (n
               "tr": "Turkish", "ar": "Arabic (Modern Standard)", "zh": "Simplified Chinese", "ja": "Japanese",
               "ko": "Korean", "id": "Indonesian", "hi": "Hindi", "ka": "Georgian"}
 GLOSSARY = {
+    "ka": "Georgia (always the country)=საქართველო; 13 Kinkladze St., Apt. 7=ქინქლაძის ქ. 13, ბინა 7 (spelling from the register, never კინკლაძის); trading as Sakhva Travel=სავაჭრო სახელწოდება: Sakhva Travel; Wishlist=რჩეულები; Close-fitting (bracelet fit)=მიმდებარე; Europe / Russia=ევროპა; Made in Georgia=დამზადებულია საქართველოში; Baltic amber=ბალტიური ქარვა; "
+          "toned amber=ტონირებული ქარვა; 925 sterling silver=925 სინჯის ვერცხლი; gold-plated=მოოქროვილი; Ring(s)=ბეჭედი/ბეჭდები; "
+          "Earrings=საყურეები; Pendant(s)=კულონი/კულონები; Bracelet(s)=სამაჯური/სამაჯურები; Chain(s)=ძეწკვი/ძეწკვები; "
+          "jewelry=სამკაული; Shop=მაღაზია; Collections=კოლექციები; Journal=ჟურნალი; Wholesale=საბითუმო; Our Story=ჩვენი ისტორია; "
+          "handmade=ხელნაკეთი; artisans=ოსტატები; Cart=კალათა; Add to Cart=კალათაში დამატება; order=შეკვეთა; "
+          "delivery/shipping=მიწოდება; returns=დაბრუნება; refund=თანხის დაბრუნება; customs duties=საბაჟო გადასახდელები; "
+          "Terms & Conditions=წესები და პირობები; Privacy Policy=კონფიდენციალურობის პოლიტიკა; personal data=პერსონალური მონაცემები; "
+          "individual entrepreneur=ინდივიდუალური მეწარმე; identification number=საიდენტიფიკაციო ნომერი; seller=გამყიდველი; "
+          "illuminated in Bali=ბალიზე გასხივოსნებული; crafted by our artisans=ჩვენი ოსტატების ნახელავი; Bali=ბალი; Indonesia=ინდონეზია. "
+          "Address the customer with polite «თქვენ». Correct literary Georgian, natural for a native reader, no calques from "
+          "English or Russian; quotation marks „…“; ordinary Mkhedruli letters only (never Mtavruli capitals), also where English "
+          "is in ALL CAPS. Decline foreign names with a hyphen: AMBERRA-ს, AMBERRA-ში. Keep $ amounts exactly as written ($39). "
+          "Legal texts: precise legal Georgian, keep every condition.",
     "ru": "Baltic amber=балтийский янтарь; 925 sterling silver=серебро 925 пробы; Rings=Кольца; "
           "Earrings=Серьги; Pendants=Подвески; Bracelets=Браслеты; Chains=Цепочки; Collections=Коллекции; "
           "Journal=Журнал; Wholesale=Оптовикам; Our Story=О нас; handmade=ручной работы; "

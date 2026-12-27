@@ -13,7 +13,9 @@ function mss(p,s){if(typeof p!=='string'||!/-m\.webp(\?|$)/.test(p))return '';re
 function wimg(el,src){if(!el)return;el.onerror=function(){this.onerror=null;this.src=src;};el.src=wsrc(src);}
 
 // ── ACCOUNT ── the page is /account (account.html, account.js, api/account.js).
-function openAcc(){location.href=(document.documentElement.lang==='id'?'/id':'')+'/account';}
+// Page language: '' on EN, 'id' / 'ka' on the translated copies (same folder names).
+const PAGE_LANG=(location.pathname.match(/^\/(id|ka)(?=\/|$)/)||['',''])[1],LANG_BASE=PAGE_LANG&&'/'+PAGE_LANG;
+function openAcc(){location.href=LANG_BASE+'/account';}
 async function accountApi(action,data){
   const r=await fetch('/api/account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...data})});
   if(!r.ok)throw new Error('account '+r.status);
@@ -297,7 +299,7 @@ function renderCart(){
         <div class="cart-item-name">${p.name}</div>
         <div class="cart-item-mat">${p.material}${p.size?(' · Size '+p.size):''}</div>
         <div class="cart-item-bot">
-          <span class="cart-item-price">${window.formatPrice?window.formatPrice(p.price*(p.qty||1)):'$'+(p.price*(p.qty||1))}</span>
+          <span class="cart-item-price">${window.formatMoney?window.formatMoney(window.priceValue(p.price)*(p.qty||1)):'$'+(p.price*(p.qty||1))}</span>
           <div class="cart-qty">
             <button class="cart-qty-btn" onclick="changeQty(${i},-1)">−</button>
             <span class="cart-qty-num">${p.qty||1}</span>
@@ -314,7 +316,7 @@ function renderCart(){
 // ── PROMO ── same values as data/promo.json (checked by tests/promo.test.mjs); the server recounts.
 const PROMO={code:'SUNWISH',ends:'2027-01-11T00:00:00+08:00',one:15,many:20,gift:true};
 const PROMO_BAR_DELAY_MS=2500,PROMO_BAR_DONE_MS=6000;
-const PROMO_DELAY_MS=9000,PROMO_RETRY_MS=2000,PROMO_REPEAT_MS=7*864e5,PROMO_IDR_STEP=10000;
+const PROMO_DELAY_MS=9000,PROMO_RETRY_MS=2000,PROMO_REPEAT_MS=7*864e5;
 function promoLive(){return Date.now()<Date.parse(PROMO.ends);}
 function promoOn(){return promoLive()&&localStorage.getItem('amb_promo')===PROMO.code;}
 let promoOpen=false;
@@ -322,10 +324,11 @@ let promoOpen=false;
 function promoSums(){
   const sub=cartUsd(),n=cart.reduce((s,x)=>s+(x.qty||1),0);
   const val=window.priceValue||Number,fmt=window.formatMoney||(v=>'$'+v);
-  if(!n||!promoOn())return {n,pct:0,usd:sub,shown:fmt(val(sub))};
+  const v=cart.reduce((s,x)=>s+val(Number(x.price))*(x.qty||1),0); // sum of the price tags the buyer saw
+  if(!n||!promoOn())return {n,pct:0,usd:sub,shown:fmt(v)};
   const pct=n>1?PROMO.many:PROMO.one;
   const cut=(v,step)=>Math.floor(Math.round(v*(100-pct))/100/step)*step;
-  const v=val(sub),t=cut(v,val(1)>1?PROMO_IDR_STEP:1);
+  const t=cut(v,window.promoStep?window.promoStep():1);
   return {n,pct,usd:cut(sub,1),shown:fmt(t),sub:fmt(v),off:'−'+fmt(v-t),zero:fmt(0)};
 }
 function promoRows(s){
@@ -388,7 +391,7 @@ function showPromo(){
     if(cart.length){closePromo();openCart();return;}
     pop.querySelector('.pp-gift').textContent='The code is applied. You will see the discount in your cart.';
     use.textContent='Choose a Piece';
-    use.onclick=()=>{location.href=(document.documentElement.lang==='id'?'/id':'')+'/shop';};
+    use.onclick=()=>{location.href=LANG_BASE+'/shop';};
   };
 }
 // Product pages: a thin bar at the bottom, so the offer never covers "Add to cart".
@@ -450,7 +453,7 @@ const CO_ERR={
 function checkoutCart(){openCheckout();}
 function buildCheckout(){
   const f=(id,label,type,ac)=>`<div class="fg"><label for="co-${id}">${label}</label><input type="${type}" id="co-${id}" autocomplete="${ac}" required></div>`;
-  const base=/^\/id(\/|$)/.test(location.pathname)?'/id/':'/';
+  const base=LANG_BASE+'/';
   const a=(page,label)=>`<a href="${base}${page}" target="_blank" rel="noopener">${label}</a>`;
   document.body.insertAdjacentHTML('beforeend',`<div id="co-modal" role="dialog" aria-modal="true" aria-labelledby="co-title">
     <form class="co-box" id="co-form" novalidate>
@@ -532,16 +535,15 @@ async function submitCheckout(){
   const agree=document.getElementById('co-agree');
   if(!agree.checked){coError('terms');agree.focus();return;}
   coError('');coSend(true);
-  const id=/^\/id(\/|$)/.test(location.pathname);
   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),CO_TIMEOUT_MS);
   try{
     const r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
-      body:JSON.stringify({items:cart.map(p=>({id:p.id,qty:p.qty||1,size:p.size||''})),total:promoSums().usd,promo:promoOn()?PROMO.code:'',customer,lang:id?'id':'en'})});
+      body:JSON.stringify({items:cart.map(p=>({id:p.id,qty:p.qty||1,size:p.size||''})),total:promoSums().usd,promo:promoOn()?PROMO.code:'',customer,lang:PAGE_LANG||'en'})});
     const d=await r.json().catch(()=>({}));
     if(r.ok&&d.orderId){
       localStorage.setItem('amb_order',d.orderId);
       gaNext('generate_lead',cart.map(p=>gaItem(p,p.qty)));
-      location.href=(id?'/id':'')+'/thank-you?order='+encodeURIComponent(d.orderId);
+      location.href=LANG_BASE+'/thank-you?order='+encodeURIComponent(d.orderId);
       return;
     }
     if(d.error==='price_changed'&&Array.isArray(d.prices)){

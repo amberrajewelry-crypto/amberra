@@ -12,7 +12,7 @@
   const ATOM = new Set(['BR', 'WBR', 'IMG', 'SVG', 'INPUT', 'PICTURE']);
   const ATTRS = ['title', 'alt', 'placeholder', 'aria-label'];
   const LETTERS = /\p{L}{2,}/u;
-  const NO_TRANSLATE = /^(AMBERRA|AMBERRA\s*JEWELRY|JEWELRY|WhatsApp|Instagram|Pinterest|Facebook|TikTok|PayPal|Visa|Mastercard|Stripe|Google|USD|EUR|GBP|IDR)$/i;
+  const NO_TRANSLATE = /^(AMBERRA|AMBERRA\s*JEWELRY|JEWELRY|WhatsApp|Instagram|Pinterest|Facebook|TikTok|PayPal|Visa|Mastercard|Stripe|Google|USD|EUR|GBP|IDR|GEL)$/i;
 
   // adapter: browser DOM nodes and node-html-parser nodes share these shapes
   const isEl = n => n && n.nodeType === 1;

@@ -23,7 +23,7 @@ const PAT      = process.env.AIRTABLE_PAT;
 const SITE     = 'https://www.amberrajewelry.com';
 const WA_URL   = 'https://wa.me/6287853867120';
 const TODAY    = new Date().toISOString().slice(0, 10);
-const LANGS    = ['en','id'];
+const LANGS    = ['en','id','ka'];
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 
@@ -654,8 +654,8 @@ document.querySelectorAll('.pp-thumb').forEach(function(b){b.addEventListener('c
 // Click the photo: it zooms 2.5x in its own frame at that point (Bulgari-style, no overlay);
 // the zoomed spot follows the mouse or a finger; click again, Esc or leaving the photo zooms out.
 (function(){var w=document.querySelector('.pp-img-wrap'),m=document.getElementById('pp-main');if(!w||!m)return;
-var id=(document.documentElement.lang||'').toLowerCase()==='id';
-w.setAttribute('role','button');w.tabIndex=0;w.setAttribute('aria-label',id?'Perbesar foto':'Zoom photo');w.setAttribute('aria-pressed','false');
+var lbl={id:'Perbesar foto',ka:'ფოტოს გადიდება'}[(document.documentElement.lang||'').toLowerCase()]||'Zoom photo';
+w.setAttribute('role','button');w.tabIndex=0;w.setAttribute('aria-label',lbl);w.setAttribute('aria-pressed','false');
 function at(x,y){var r=w.getBoundingClientRect();m.style.transformOrigin=Math.max(0,Math.min(100,(x-r.left)/r.width*100))+'% '+Math.max(0,Math.min(100,(y-r.top)/r.height*100))+'%';}
 function set(on){w.classList.toggle('z',on);w.setAttribute('aria-pressed',on?'true':'false');if(!on)m.style.transformOrigin='';}
 var touched=0;
@@ -704,8 +704,8 @@ function ppAddCart(btn){
     if(!max||have<max)gaNext('add_to_cart',[gaItem(btn.dataset)]);
   }catch(e){}
   // ?added=1 makes app.js openCart() on load, so the buyer sees their item.
-  // stay in the page language: /id/products/… → /id/shop (rupiah), EN → /shop
-  location.href=(location.pathname.indexOf('/id/')===0?'/id':'')+'/shop?added=1';
+  // stay in the page language: /id/products/… → /id/shop, /ka/… → /ka/shop, EN → /shop
+  location.href=((location.pathname.match(/^\\/(id|ka)(?=\\/)/)||[''])[0])+'/shop?added=1';
 }
 </script>
 

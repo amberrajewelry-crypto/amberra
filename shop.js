@@ -41,8 +41,8 @@ let lastListKey='';
 const COLOR_KEYS=[['blue','Blue'],['butter','Butterscotch'],['cherry','Cherry'],['cognac','Cognac'],
   ['green','Green'],['honey','Honey'],['multi','Multi-color'],['mosaic','Multi-color'],['raw','Raw']];
 const PRICE_BANDS=[['u100','Under $100',0,99.99],['100-200','$100 – $200',100,200],['o200','Over $200',200.01,Infinity]];
-// Band labels follow the page currency (rupiah on /id/): amounts via formatPrice, words in the page language.
-function bandLabel(k,l){var fp=window.formatPrice,idr=window.getCurrency&&window.getCurrency()==='IDR';if(!fp||!(idr||window.getCurrency&&window.getCurrency()!=='USD'))return l;var w=idr?['Di bawah ','Di atas ']:['Under ','Over '];return k==='u100'?w[0]+fp(100):k==='o200'?w[1]+fp(200):fp(100)+' – '+fp(200)}
+// Band labels follow the page currency (rupiah on /id/, lari on /ka/): amounts via formatPrice, words in the page language.
+function bandLabel(k,l){var fp=window.formatPrice,cur=window.getCurrency?window.getCurrency():'USD';if(!fp||cur==='USD')return l;if(cur==='GEL'&&k!=='100-200')return fp(k==='u100'?100:200)+(k==='u100'?'-მდე':'-ზე მეტი');return k==='u100'?'Di bawah '+fp(100):k==='o200'?'Di atas '+fp(200):fp(100)+' – '+fp(200)}
 function colorOf(p){
   const h=(p.name+' '+((p.props&&p.props.Stone)||'')+' '+(p.material||'')).toLowerCase();
   const hit=COLOR_KEYS.find(([k])=>h.includes(k));
