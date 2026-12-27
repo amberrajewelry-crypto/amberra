@@ -463,7 +463,8 @@ function buildCheckout(){
       ${f('email','Email','email','email')}
       <div class="fg"><label for="co-address">Delivery Address</label><textarea id="co-address" autocomplete="street-address" required></textarea></div>
       <div class="fg"><label for="co-note">Note (optional)</label><input type="text" id="co-note"></div>
-      <p class="co-hint">No payment now. We will contact you on WhatsApp to arrange payment and delivery.</p>
+      <p class="co-hint">No payment now. We will contact you on WhatsApp to arrange payment and delivery. You pay in US dollars (USD).</p>
+      <p class="co-hint">Seller: Individual Entrepreneur Tamazi Sakhuadze (trading as Sakhva Travel), Tbilisi, Georgia</p>
       <label class="co-agree" for="co-agree"><input type="checkbox" id="co-agree" required><span>I have read and agree to the ${a('terms','Terms of Use')}, ${a('shipping','Shipping &amp; Returns')} and ${a('privacy','Privacy Policy')}.</span></label>
       <p class="co-err" id="co-err" role="alert" hidden><span id="co-err-t"></span> <b id="co-err-i"></b></p>
       <button class="cart-checkout" type="submit" id="co-send"></button>

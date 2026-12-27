@@ -116,7 +116,7 @@
       sel.disabled = true;
       const d = await api('status', { id: o.id, status: sel.value });
       sel.disabled = false;
-      if (d.status) { o.status = d.status; say(note, 'Saved'); } else { sel.value = o.status; fail(note, d.error); }
+      if (d.status) { o.status = d.status; say(note, d.mailed === true ? 'Saved. The buyer got an email.' : d.mailed === false ? 'Saved, but the email to the buyer was not sent.' : 'Saved'); } else { sel.value = o.status; fail(note, d.error); }
     };
     lab.append(el('span', 'Status'), sel, note);
     box.append(lab);
