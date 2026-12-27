@@ -296,7 +296,7 @@ function productHTML(p, slug) {
     || titleName.slice(0, 57).trim() + '…';
   // Meta description target 120–160: richer tail lifts short descs into range, cap trims long.
   let metaDesc = `${dispName}: ${desc}${stone ? ' ' + stone + '.' : ''} 925 sterling silver.`;
-  if (metaDesc.length < 120) metaDesc += ' Worldwide tracked shipping from Bali.';
+  if (metaDesc.length < 120) metaDesc += ' Worldwide tracked shipping from Georgia.';
   if (metaDesc.length > 160) metaDesc = metaDesc.slice(0, 157).replace(/\s+\S*$/, '') + '…';
 
   // Only EN pages exist — advertise en + x-default, not 14 languages that 404.
