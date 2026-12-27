@@ -358,7 +358,7 @@ function productHTML(p, slug) {
 
   // Bulgari-style passport rows first: our own catalogue ref + where it is designed.
   const refNo = sku;
-  const passport = [...(refNo ? [['Ref.', refNo]] : []), ['Designed in', 'Bali']];
+  const passport = [...(refNo ? [['Ref.', refNo]] : []), ['Designed in', 'Bali'], ['Made in', 'Georgia']];
   const propsHTML = [...passport, ...Object.entries(props || {})].map(([k, v]) =>
     `<div class="pp-prop"><span class="pp-pk">${esc(k)}</span><span class="pp-pv">${esc(k === 'Stone' && isToned(p) ? `${v} (toned)` : v)}</span></div>`
   ).join('');
