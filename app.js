@@ -350,7 +350,7 @@ function renderPromo(foot){
     return;
   }
   el.innerHTML=`<button type="button" class="pr-toggle" aria-expanded="${promoOpen}" aria-controls="pr-form"><span>Promo code</span><span aria-hidden="true">${promoOpen?'−':'+'}</span></button>
-    <form id="pr-form" class="pr-form"${promoOpen?'':' hidden'}><input id="pr-input" aria-label="Promo code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"><button type="submit">Apply</button></form>
+    <form id="pr-form" class="pr-form"${promoOpen?'':' hidden'}><input id="pr-input" aria-label="Promo code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20"><button type="submit">Apply Code</button></form>
     <p class="pr-err" role="alert" hidden>This code is not valid</p>`;
   el.querySelector('.pr-toggle').onclick=()=>{promoOpen=!promoOpen;renderPromo(foot);if(promoOpen)document.getElementById('pr-input').focus();};
   el.querySelector('form').onsubmit=e=>{e.preventDefault();if(!setPromo(document.getElementById('pr-input').value||'-'))el.querySelector('.pr-err').hidden=false;};
