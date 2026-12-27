@@ -2,9 +2,9 @@
 // The owner's address opens the list of all orders with a status selector.
 (function () {
   const $ = id => document.getElementById('ac-' + id);
-  const LANG = document.documentElement.lang === 'id' ? 'id' : 'en';
+  const LANG = ['id', 'ka'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
+  const LOCALE = { en: 'en-GB', id: 'id-ID', ka: 'ka-GE' }[LANG];
   const PAUSE_S = 60;
-  const IDR_STEP = 10000; // promo rounding in rupiah, same as the cart
   const STATUS = { received: 'Order received', paid: 'Paid', shipped: 'Shipped', cancelled: 'Cancelled' };
   const ERR = {
     invalid_email: 'Please check your email address.',
@@ -85,17 +85,20 @@
   });
 
   // ── Orders ──
-  // Same rules as in the cart: rupiah on /id, the promo rounded the same way (app.js promoSums).
+  // Same rules as in the cart: rupiah on /id, lari on /ka, the promo rounded the same way (app.js promoSums).
   function money(o) {
     const v = window.priceValue;
-    if (!o.promo || v(1) === 1) return window.formatMoney(o.promo ? o.total : v(o.total));
-    return window.formatMoney(Math.floor(v(o.subtotal) * (100 - o.promo.pct) / 100 / IDR_STEP) * IDR_STEP);
+    if (window.getCurrency() === 'USD') return window.formatMoney(o.total);
+    const sum = (o.lines || []).reduce((n, l) => n + v(l.price) * (l.qty || 1), 0) || v(o.subtotal || o.total);
+    if (!o.promo) return window.formatMoney(sum);
+    const step = window.promoStep();
+    return window.formatMoney(Math.floor(sum * (100 - o.promo.pct) / 100 / step) * step);
   }
   function orderCard(o, owner) {
     const box = el('div', null, 'ac-order'), top = el('div', null, 'ac-top');
     const num = el('strong', o.id);
     num.translate = false;
-    top.append(num, el('span', new Date(o.date).toLocaleDateString(LANG === 'id' ? 'id-ID' : 'en-GB',
+    top.append(num, el('span', new Date(o.date).toLocaleDateString(LOCALE,
       { day: 'numeric', month: 'long', year: 'numeric' })));
     box.append(top);
     for (const l of o.lines) {

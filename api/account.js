@@ -3,7 +3,7 @@
 import { randomBytes, randomInt, createHash, timingSafeEqual } from 'node:crypto';
 import { guard } from './_guard.js';
 import { q, normEmail } from './_db.js';
-import { EMAIL_RE, ownerEmail, sendMail, statusEmail, wrap, row } from './_order.js';
+import { EMAIL_RE, ownerEmail, mailLang, sendMail, statusEmail, wrap, row } from './_order.js';
 
 const RATE = { max: 120, windowMs: 10 * 60 * 1000 };
 const CODE_RATE = { max: 10, windowMs: 10 * 60 * 1000 };
@@ -37,9 +37,11 @@ const MAIL = {
     note: `The code works for ${CODE_MIN} minutes. If you did not ask for it, ignore this email.` },
   id: { subject: 'Kode masuk AMBERRA Anda', title: 'Kode masuk Anda', code: 'Kode',
     note: `Kode berlaku selama ${CODE_MIN} menit. Jika Anda tidak memintanya, abaikan email ini.` },
+  ka: { subject: 'თქვენი AMBERRA-ს შესვლის კოდი', title: 'თქვენი შესვლის კოდი', code: 'კოდი',
+    note: `კოდი მოქმედებს ${CODE_MIN} წუთის განმავლობაში. თუ ის არ მოგითხოვიათ, ამ წერილს ყურადღება ნუ მიაქცევთ.` },
 };
 export function codeEmail(code, lang) {
-  const t = MAIL[lang === 'id' ? 'id' : 'en'];
+  const t = MAIL[mailLang(lang)];
   return { subject: t.subject, html: wrap(t.title,
     row(t.code, `<strong style="font-size:26px;letter-spacing:.2em">${code}</strong>`)
     + `<tr><td colspan="2" style="padding:16px 0;line-height:1.6">${t.note}</td></tr>`) };

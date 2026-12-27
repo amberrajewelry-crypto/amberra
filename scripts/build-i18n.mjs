@@ -16,8 +16,9 @@ const core = require('../i18n-core.js');
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://www.amberrajewelry.com';
-// EN + Indonesian only (Vladimir 09.12: market is Bali). The other 13 were removed; 301s in vercel.json.
-export const LANGS = ['id'];
+// EN + Indonesian (Vladimir 09.12: market is Bali) + Georgian (27.12: the seller is a Georgian entrepreneur).
+// The other 12 were removed; 301s in vercel.json.
+export const LANGS = ['id', 'ka'];
 const NAMES = { en: 'English', ru: 'Русский', de: 'Deutsch', fr: 'Français', es: 'Español', it: 'Italiano', pt: 'Português', tr: 'Türkçe', ar: 'العربية', zh: '中文', ja: '日本語', ko: '한국어', id: 'Bahasa Indonesia', hi: 'हिन्दी', ka: 'ქართული' };
 const DIRS = ['products', 'journal', 'collections', 'amber', 'shop'];
 const EXCLUDE = new Set(['about.html', 'catalog.html', 'demo-fluid.html', 'scroll-scrub.html',
@@ -70,7 +71,7 @@ function visit(doc, { seg, text, attr }) {
 // --live: also read the English pages as Vercel built them (Airtable products can be
 // newer than the repo copies) and the live product feed.
 async function extractLive(add) {
-  const LIVE_CONCURRENCY = 8;
+  const LIVE_CONCURRENCY = 2;
   const sm = await (await fetch(`${SITE}/sitemap.xml`)).text();
   const langRe = new RegExp(`^${SITE}/(${LANGS.join('|')})(/|$)`);
   const urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).filter(u => !langRe.test(u));
@@ -188,13 +189,27 @@ function switcher(p, cur) {
   const a = ['en', ...LANGS].map(l => l === cur
     ? `<span aria-current="true" title="${NAMES[l]}">${l.toUpperCase()}</span>`
     : `<a href="${u(l)}" hreflang="${l}" lang="${l}" title="${NAMES[l]}" aria-label="${l.toUpperCase()} — ${NAMES[l]}" onclick="document.cookie='amb_lang=${l};path=/;max-age=31536000;samesite=lax'">${l.toUpperCase()}</a>`).join('');
-  return `<nav class="amb-langs" translate="no">${a}</nav>`;
+  // phone header: one button with the current language, the list opens under it
+  return `<nav class="amb-langs" translate="no"><button type="button" class="al-btn" aria-expanded="false" aria-label="${cur.toUpperCase()} — ${NAMES[cur]}" onclick="var b=this,n=b.parentNode,o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);if(o)setTimeout(function(){document.addEventListener('click',function(e){if(!n.contains(e.target)){n.classList.remove('open');b.setAttribute('aria-expanded',false)}},{once:true})})">${cur.toUpperCase()}</button><div class="al-list">${a}</div></nav>`;
 }
-const SWITCH_CSS = '<style>.amb-langs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:18px 16px 26px;font-family:var(--serif,"Cormorant Garamond",serif);font-size:13px;line-height:1.6}.amb-langs a,.amb-langs span{color:inherit;text-decoration:none;opacity:.75}.amb-langs a:hover{opacity:1}.amb-langs span{opacity:1}'
+const SWITCH_CSS = '<style>.al-btn{display:none}.al-list{display:contents}.amb-langs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:18px 16px 26px;font-family:var(--serif,"Cormorant Garamond",serif);font-size:13px;line-height:1.6}.amb-langs a,.amb-langs span{color:inherit;text-decoration:none;opacity:.75}.amb-langs a:hover{opacity:1}.amb-langs span{opacity:1}'
   // header variant: sits last in .nav-lb-r (mobile CSS hides children 1-3), inherits the icon colour (white on dark, black on .page-light)
   + '#nav-shell .amb-langs{transition:none!important;height:46px;align-self:center;padding:0 0 0 6px;gap:0 10px;flex-wrap:nowrap;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.14em;color:#fff}'
   + '#nav-shell .amb-langs a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;min-width:32px;opacity:.6}#nav-shell .amb-langs span{display:inline-flex;align-items:center;min-height:46px}'
-  + 'body.page-light #nav-shell .amb-langs{color:#000}@media(max-width:768px){#nav-shell .nav-lb-r{gap:0}#nav-shell .nav-lb-r>.nav-ico-btn:first-child{display:flex!important}#nav-shell .amb-langs span{display:none}#nav-shell .amb-langs{padding:0}#nav-shell .amb-langs a{opacity:1}}@media(max-width:380px){#nav-shell .nav-lb-r>.nav-ico-btn{min-width:40px}}</style>';
+  + 'body.page-light #nav-shell .amb-langs{color:#000}@media(max-width:768px){#nav-shell .nav-lb-r{gap:0}#nav-shell .nav-lb-r>.nav-ico-btn:first-child{display:flex!important}#nav-shell .amb-langs{padding:0;position:relative;content-visibility:visible;contain-intrinsic-size:none}#nav-shell .al-btn{display:flex;align-items:center;justify-content:center;min-width:36px;min-height:46px;padding:0;background:none;border:0;color:inherit;font:inherit;letter-spacing:.08em;cursor:pointer}#nav-shell .al-list{display:none;position:absolute;top:100%;right:0;min-width:64px;flex-direction:column;background:#1A130B;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}body.page-light #nav-shell .al-list{background:#fff;color:#000}#nav-shell .open .al-list{display:flex}#nav-shell .al-list span{display:none}#nav-shell .al-list a{opacity:1}}@media(max-width:380px){#nav-shell .nav-lb-r>.nav-ico-btn{min-width:40px}}</style>';
+
+// Georgian letters and the lari sign are missing in Cormorant and Montserrat: Noto Serif/Sans under the same
+// family names. Capitals (mtavruli) are not used in Georgian headings, wide tracking and slanted letters read badly.
+const kaFace = (families, file, range) => families.map(f =>
+  `@font-face{font-family:'${f}';font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/${file}) format('woff2');unicode-range:${range}}`).join('');
+const KA_SERIF = ['Cormorant Garamond', 'Cormorant SC'], KA_SANS = ['Montserrat'];
+const KA_RANGE = 'U+0589,U+10D0-10FF,U+2E31', LARI = 'U+20BE';
+const LANG_CSS = { ka: '<style>'
+  + kaFace(KA_SERIF, 'notoserifgeorgian-ka1.woff2', KA_RANGE) + kaFace(KA_SANS, 'notosansgeorgian-ka1.woff2', KA_RANGE)
+  + kaFace(KA_SERIF, 'notoserif-lari1.woff2', LARI) + kaFace(KA_SANS, 'notosans-lari1.woff2', LARI)
+  + 'html[lang=ka] body,html[lang=ka] body *{text-transform:none!important;font-style:normal!important;font-variant-caps:normal!important}'
+  + 'html[lang=ka] body *:not(.amb-langs):not(.amb-langs *):not(.nav-logo):not(.nav-logo *){letter-spacing:.01em!important}'
+  + 'html[lang=ka] :is(h1,h2,h3){line-height:1.3;overflow-wrap:break-word}</style>' };
 
 function decorate(doc, p, lang) {
   const head = doc.head;
@@ -213,24 +228,24 @@ function decorate(doc, p, lang) {
   // app.js always runs in English; translation comes only from data/i18n (one source, no flicker)
   const pin = `<script>try{localStorage.setItem('amb_lang','en')}catch(e){}</script>`;
   head.insertAdjacentHTML('afterbegin', pin);
-  head.insertAdjacentHTML('beforeend', hreflangBlock(p) + SWITCH_CSS);
+  head.insertAdjacentHTML('beforeend', hreflangBlock(p) + SWITCH_CSS + (LANG_CSS[lang] || ''));
   const bar = doc.querySelector('#nav-shell .nav-lb-r');
   if (bar) bar.insertAdjacentHTML('beforeend', switcher(p, lang));
   else (doc.querySelector('footer') || doc.body).insertAdjacentHTML('beforeend', switcher(p, lang));
 }
 
-// Rupiah on /id/ pages (Vladimir 09.12: ID version in rupiah, EN in dollars). Same rule as
-// currency.js: USD × market rate (frankfurter 10.12.2026), rounded up to the next Rp 50.000
-// (prices end in 50.000 / 100.000). Rate is fixed: review monthly.
-const IDR_RATE = 18382, IDR_STEP = 50000;
-const toIdr = usd => (Number(usd) > 0 ? Math.ceil(Number(usd) * IDR_RATE / IDR_STEP) * IDR_STEP : 0);
-// Amounts in copy (thresholds, "under $100", journal ranges) are not price tags: plain rupiah,
-// rounded to Rp 100.000, so "di atas Rp 18.400.000" reads clean instead of a charm figure.
-const copyIdr = usd => Math.round(Number(usd) * IDR_RATE / 100000) * 100000;
-const idrFmt = v => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(v);
-const fmtIdr = usd => idrFmt(toIdr(usd));
-const fmtCopy = usd => idrFmt(copyIdr(usd));
-const PRICE_CURRENCY = { id: 'IDR' };
+// Rupiah on /id/ (Vladimir 09.12), lari on /ka/ (27.12), dollars on EN. Same rules as currency.js.
+// step: price tags are rounded up to it; copyStep: amounts in copy (thresholds, "under $100",
+// journal ranges) are plain figures rounded to it. Rates are fixed, review monthly:
+// IDR frankfurter 10.12.2026; GEL National Bank of Georgia 26.12.2026.
+const CURRENCY = {
+  id: { code: 'IDR', rate: 18382, step: 50000, copyStep: 100000,
+    fmt: v => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(v) },
+  ka: { code: 'GEL', rate: 2.5863, step: 5, copyStep: 10,
+    fmt: v => `${String(v).replace(/\B(?=(\d{3})+$)/g, '\u00a0')}\u00a0₾` },
+};
+const toLocal = (usd, c) => (Number(usd) > 0 ? Math.ceil(Number(usd) * c.rate / c.step) * c.step : 0);
+const copyLocal = (usd, c) => Math.round(Number(usd) * c.rate / c.copyStep) * c.copyStep;
 // Dollar amounts inside translated copy ("di atas $1.000", "Hadiah di Bawah $100", "$39–$215").
 // Thousands separators may be "," (EN) or "." (ID); "AUD $…" is a different currency — kept.
 const DOLLAR = /(AUD\s?)?(?:US)?\$\s?(\d{1,3}(?:[.,]\d{3})+|\d+)(?![\d.,]*\d)/g;
@@ -238,40 +253,41 @@ const DOLLAR = /(AUD\s?)?(?:US)?\$\s?(\d{1,3}(?:[.,]\d{3})+|\d+)(?![\d.,]*\d)/g;
 const NUM = '(\\d{1,3}(?:[.,]\\d{3})+|\\d+)';
 const RANGE = new RegExp('(AUD\\s?)?(?:US)?\\$\\s?' + NUM + '(\\s?[–-]\\s?)' + NUM + '(?![\\d.,]*\\d)', 'g');
 const usdNum = n => Number(n.replace(/[.,]/g, ''));
-const swap = s => s
-  .replace(RANGE, (m, aud, a, dash, b) => (aud ? m : fmtCopy(usdNum(a)) + dash + fmtCopy(usdNum(b))))
-  .replace(DOLLAR, (m, aud, num) => (aud ? m : fmtCopy(usdNum(num))));
+const swap = (s, c) => s
+  .replace(RANGE, (m, aud, a, dash, b) => (aud ? m : c.fmt(copyLocal(usdNum(a), c)) + dash + c.fmt(copyLocal(usdNum(b), c))))
+  .replace(DOLLAR, (m, aud, num) => (aud ? m : c.fmt(copyLocal(usdNum(num), c))));
 function localizePrices(doc, lang) {
-  if (PRICE_CURRENCY[lang] !== 'IDR') return;
+  const c = CURRENCY[lang];
+  if (!c) return;
   for (const el of doc.querySelectorAll('[data-usd]')) {
     const usd = Number(el.getAttribute('data-usd'));
-    if (Number.isFinite(usd) && usd > 0) el.textContent = fmtIdr(usd);
+    if (Number.isFinite(usd) && usd > 0) el.textContent = c.fmt(toLocal(usd, c));
   }
   const walker = doc.createTreeWalker(doc.documentElement, 4 /* NodeFilter.SHOW_TEXT */);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     const par = n.parentNode && n.parentNode.nodeName;
     if (par === 'SCRIPT' || par === 'STYLE') continue;
-    if (n.nodeValue.includes('$')) n.nodeValue = swap(n.nodeValue);
+    if (n.nodeValue.includes('$')) n.nodeValue = swap(n.nodeValue, c);
   }
   for (const el of doc.querySelectorAll('meta[content*="$"],[title*="$"],[alt*="$"],[aria-label*="$"],[placeholder*="$"]')) {
     for (const a of ['content', 'title', 'alt', 'aria-label', 'placeholder']) {
       const v = el.getAttribute(a);
-      if (v && v.includes('$')) el.setAttribute(a, swap(v));
+      if (v && v.includes('$')) el.setAttribute(a, swap(v, c));
     }
   }
   const amt = doc.querySelector('meta[property="product:price:amount"]');
   const cur = doc.querySelector('meta[property="product:price:currency"]');
   if (amt && cur && cur.getAttribute('content') === 'USD') {
-    amt.setAttribute('content', String(toIdr(amt.getAttribute('content'))));
-    cur.setAttribute('content', 'IDR');
+    amt.setAttribute('content', String(toLocal(amt.getAttribute('content'), c)));
+    cur.setAttribute('content', c.code);
   }
   const conv = v => {
     if (Array.isArray(v)) return v.map(conv);
-    if (typeof v === 'string') return v.includes('$') ? swap(v) : v;   // FAQ answers etc.
+    if (typeof v === 'string') return v.includes('$') ? swap(v, c) : v;   // FAQ answers etc.
     if (!v || typeof v !== 'object') return v;
     const o = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, conv(x)]));
-    if (o.priceCurrency === 'USD' && o.price != null && o.price !== '') { o.price = String(toIdr(o.price)); o.priceCurrency = 'IDR'; }
-    if (o['@type'] === 'MonetaryAmount' && o.currency === 'USD') { o.value = String(copyIdr(o.value)); o.currency = 'IDR'; }
+    if (o.priceCurrency === 'USD' && o.price != null && o.price !== '') { o.price = String(toLocal(o.price, c)); o.priceCurrency = c.code; }
+    if (o['@type'] === 'MonetaryAmount' && o.currency === 'USD') { o.value = String(copyLocal(o.value, c)); o.currency = c.code; }
     return o;
   };
   for (const sc of doc.querySelectorAll('script[type="application/ld+json"]')) {
@@ -374,7 +390,7 @@ function build() {
       for (const [e, t] of map) rt[e] = t;
     }
     fs.mkdirSync(path.join(ROOT, 'i18n'), { recursive: true });
-    if (PRICE_CURRENCY[lang] === 'IDR') for (const k of Object.keys(rt)) if (rt[k].includes('$')) rt[k] = swap(rt[k]);
+    if (CURRENCY[lang]) for (const k of Object.keys(rt)) if (rt[k].includes('$')) rt[k] = swap(rt[k], CURRENCY[lang]);
     fs.writeFileSync(path.join(ROOT, 'i18n', `${lang}.json`), JSON.stringify(rt));
   }
   const routes = fs.readFileSync(path.join(ROOT, 'middleware.js'), 'utf8');
