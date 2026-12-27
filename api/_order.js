@@ -108,6 +108,26 @@ export function orderEmail({ orderId, cart, customer, payment }) {
 // Orders go here; the same address opens the owner's view in /account.
 export const ownerEmail = () => process.env.CONTACT_EMAIL || 'amberrajewelry@gmail.com';
 
+// The buyer's email when the owner marks an order as paid or shipped.
+const STATUS_MAIL = {
+  en: { order: 'Order', pieces: 'Pieces', help: 'Questions? Reply to this email.',
+    paid: ['Payment received', 'Thank you. We have received your payment and are preparing your order.'],
+    shipped: ['Your order is on its way', 'We have sent your order. If it travels by post or courier, we will send you the tracking number.'] },
+  id: { order: 'Pesanan', pieces: 'Perhiasan', help: 'Ada pertanyaan? Balas email ini.',
+    paid: ['Pembayaran diterima', 'Terima kasih. Kami telah menerima pembayaran Anda dan sedang menyiapkan pesanan Anda.'],
+    shipped: ['Pesanan Anda sedang dikirim', 'Kami telah mengirim pesanan Anda. Jika dikirim melalui pos atau kurir, kami akan mengirimkan nomor pelacakannya kepada Anda.'] },
+};
+export function statusEmail({ id, status, data }) {
+  const t = STATUS_MAIL[data?.lang === 'id' ? 'id' : 'en'];
+  if (!Object.hasOwn(t, status) || !Array.isArray(t[status])) return null;
+  const [title, text] = t[status];
+  const items = (data?.lines || [])
+    .map(l => `${esc(l.name)}${l.size ? ` · ${esc(l.size)}` : ''} × ${Number(l.qty) || 1}`).join('<br>');
+  const line = s => `<tr><td colspan="2" style="padding:8px 0 16px;line-height:1.6">${s}</td></tr>`;
+  return { subject: `${title} · ${id}`, reply_to: ownerEmail(),
+    html: wrap(title, line(text) + row(t.order, esc(id)) + row(t.pieces, items) + line(t.help)) };
+}
+
 // Sends an email to the shop owner.
 export const mailOwner = (mail, idempotencyKey) => sendMail({ ...mail, to: ownerEmail() }, idempotencyKey);
 

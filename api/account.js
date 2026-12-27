@@ -3,7 +3,7 @@
 import { randomBytes, randomInt, createHash, timingSafeEqual } from 'node:crypto';
 import { guard } from './_guard.js';
 import { q, normEmail } from './_db.js';
-import { EMAIL_RE, ownerEmail, sendMail, wrap, row } from './_order.js';
+import { EMAIL_RE, ownerEmail, sendMail, statusEmail, wrap, row } from './_order.js';
 
 const RATE = { max: 120, windowMs: 10 * 60 * 1000 };
 const CODE_RATE = { max: 10, windowMs: 10 * 60 * 1000 };
@@ -114,8 +114,14 @@ const ACTIONS = {
   async status(email, body) {
     if (!isOwner(email)) return { code: 403, error: 'forbidden' };
     if (!STATUSES.includes(body.status)) return { code: 400, error: 'invalid_status' };
-    const [o] = await q('UPDATE @orders SET status = $2 WHERE id = $1 RETURNING status', [field(body.id, 60), body.status]);
-    return o || { code: 404, error: 'not_found' };
+    const [o] = await q(`UPDATE @orders AS o SET status = $2
+      FROM (SELECT id, status AS was FROM @orders WHERE id = $1 FOR UPDATE) AS p
+      WHERE o.id = p.id RETURNING o.id, o.status, o.email, o.data, p.was`, [field(body.id, 60), body.status]);
+    if (!o) return { code: 404, error: 'not_found' };
+    // A new status only, and never after the buyer has deleted the account (email is NULL).
+    const mail = o.email && o.was !== o.status && statusEmail(o);
+    if (!mail) return { status: o.status };
+    return { status: o.status, mailed: await sendMail({ to: o.email, ...mail }, `${o.id}-${o.status}`) };
   },
   // The order itself stays with the shop (delivery, warranty), but no longer opens from this email.
   async delete(email) {
