@@ -350,6 +350,11 @@ function build() {
         if (t) rt[k] = t;
       }
     }
+    // strings only app.js renders (order form etc.), even before source.json is refreshed
+    for (const k of JSON.parse(fs.readFileSync(path.join(I18N_DIR, 'runtime-strings.json'), 'utf8'))) {
+      const t = core.lookup(d, k);
+      if (t) rt[k] = t;
+    }
     // inline parts of translated segments ('<0>Home</0> <1>Shop</1>' → Home, Shop):
     // app.js rewrites single [data-i18n] links with its own partial tables, so the
     // runtime layer must know each part on its own.

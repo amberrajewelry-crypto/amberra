@@ -438,6 +438,7 @@ const CO_TIMEOUT_MS=20000;
 const CO_ERR={
   invalid_cart:'Something is wrong with your cart. Please remove the piece and add it again.',
   invalid_customer:'Please check your name, email, WhatsApp number and address.',
+  terms:'Please tick the box to agree to the terms before sending your order.',
   sold_out:'This piece has just been sold. Please remove it from your cart:',
   not_enough:'We do not have that many of this piece. Please reduce the quantity:',
   price_changed:'The price has been updated. Please check the new total and confirm again.',
@@ -449,6 +450,8 @@ const CO_ERR={
 function checkoutCart(){openCheckout();}
 function buildCheckout(){
   const f=(id,label,type,ac)=>`<div class="fg"><label for="co-${id}">${label}</label><input type="${type}" id="co-${id}" autocomplete="${ac}" required></div>`;
+  const base=/^\/id(\/|$)/.test(location.pathname)?'/id/':'/';
+  const a=(page,label)=>`<a href="${base}${page}" target="_blank" rel="noopener">${label}</a>`;
   document.body.insertAdjacentHTML('beforeend',`<div id="co-modal" role="dialog" aria-modal="true" aria-labelledby="co-title">
     <form class="co-box" id="co-form" novalidate>
       <button class="req-close" type="button" aria-label="Close" onclick="closeCheckout()">✕</button>
@@ -461,6 +464,7 @@ function buildCheckout(){
       <div class="fg"><label for="co-address">Delivery Address</label><textarea id="co-address" autocomplete="street-address" required></textarea></div>
       <div class="fg"><label for="co-note">Note (optional)</label><input type="text" id="co-note"></div>
       <p class="co-hint">No payment now. We will contact you on WhatsApp to arrange payment and delivery.</p>
+      <label class="co-agree" for="co-agree"><input type="checkbox" id="co-agree" required><span>I have read and agree to the ${a('terms','Terms of Use')}, ${a('shipping','Shipping &amp; Returns')} and ${a('privacy','Privacy Policy')}.</span></label>
       <p class="co-err" id="co-err" role="alert" hidden><span id="co-err-t"></span> <b id="co-err-i"></b></p>
       <button class="cart-checkout" type="submit" id="co-send"></button>
     </form></div>`);
@@ -524,6 +528,8 @@ async function submitCheckout(){
   const bad=['name','phone','email','address'].find(k=>!customer[k]||!document.getElementById('co-'+k).checkValidity())
     ||(customer.phone.replace(/\D/g,'').length<7?'phone':'');
   if(bad){coError('invalid_customer');document.getElementById('co-'+bad).focus();return;}
+  const agree=document.getElementById('co-agree');
+  if(!agree.checked){coError('terms');agree.focus();return;}
   coError('');coSend(true);
   const id=/^\/id(\/|$)/.test(location.pathname);
   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),CO_TIMEOUT_MS);
