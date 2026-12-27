@@ -758,6 +758,9 @@ footer{background:linear-gradient(180deg,#33250f 0%,#56401a 50%,#7a5c22 100%);co
 .co-box .fg input,.co-box .fg textarea{font-size:16px}
 .co-box .fg input:focus-visible,.co-box .fg textarea:focus-visible{outline:2px solid var(--amber-ink);outline-offset:1px}
 .co-hint{font-family:var(--sans);font-size:13px;line-height:1.6;color:var(--black);margin:0 0 18px}
+.co-agree{display:flex;gap:10px;align-items:flex-start;font-family:var(--sans);font-size:13px;line-height:1.6;color:var(--black);margin:0 0 16px;cursor:pointer}
+.co-agree input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--amber-ink)}
+.co-agree a{color:var(--amber-ink);text-decoration:underline}
 .co-err{font-family:var(--sans);font-size:13px;line-height:1.6;color:#a4262c;margin:0 0 16px}
 .co-box .cart-checkout{min-height:48px;margin:0}
 .co-box .cart-checkout:disabled{opacity:.6;cursor:wait}
