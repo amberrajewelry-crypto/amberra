@@ -115,6 +115,25 @@ test('the owner sees all orders and sets the status', async () => {
   assert.equal((await call('delete', {}, c)).code, 403);
   assert.equal((await call('me', { orders: true }, await signIn(ANNA))).body.orders[0].status, 'shipped');
 });
+test('the buyer gets one email when the order is paid and one when it is shipped', async () => {
+  await order('AMBERRA-AAAAA', ANNA);
+  const c = await signIn(OWNER);
+  mails.length = 0;
+  const set = status => call('status', { id: 'AMBERRA-AAAAA', status }, c);
+  assert.deepEqual((await set('paid')).body, { status: 'paid', mailed: true });
+  assert.deepEqual((await set('paid')).body, { status: 'paid' });
+  await set('shipped');
+  assert.deepEqual(mails.map(m => [m.to[0], m.subject]), [
+    [ANNA, 'Payment received · AMBERRA-AAAAA'], [ANNA, 'Your order is on its way · AMBERRA-AAAAA']]);
+  assert.match(mails[0].html, /Ring · 7 × 1/);
+  assert.deepEqual((await set('cancelled')).body, { status: 'cancelled' });
+  mailOk = false;
+  assert.deepEqual((await set('paid')).body, { status: 'paid', mailed: false });
+  mailOk = true; mails.length = 0;
+  await q('UPDATE @orders SET email = NULL');
+  assert.deepEqual((await set('shipped')).body, { status: 'shipped' });
+  assert.equal(mails.length, 0);
+});
 test('details are saved; wishlist merges changes from two devices in order', async () => {
   const c = await signIn(ANNA);
   await call('save', { name: 'Anna', phone: '+62', address: 'Ubud' }, c);
