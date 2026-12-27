@@ -132,8 +132,8 @@ function aboutBlock(p) {
 // ponytail: duplicated text — if those pages change, update here.
 const AMBER_CARE = 'Amber is soft and organic. Keep it away from perfumes, cosmetics, household chemicals, and prolonged direct sunlight. Clean with a soft, slightly damp cloth — never ultrasonic or steam cleaners. Store pieces separately in a pouch to avoid scratching.';
 const SILVER_CARE = 'Keep silver away from perfumes, cosmetics, chlorine and household chemicals. Clean it with a soft, dry cloth and store it separately in a pouch to slow tarnishing and avoid scratches.';
-const RETURNS_COPY = 'We accept returns within 14 days of delivery for items in original, unworn condition with all packaging. Custom-made and personalized pieces are not eligible for return.';
-const RETURNS_EARRINGS = 'Earrings cannot be returned for hygiene reasons unless they arrive defective. If yours do, contact us within 48 hours of delivery for a replacement or full refund.';
+const RETURNS_COPY = 'You can return a piece within 14 calendar days of receiving it, without giving a reason. Pieces made to your individual order or personalized are excluded.';
+const RETURNS_EARRINGS = 'You can return a piece within 14 calendar days of receiving it, without giving a reason. Earrings delivered in a hygiene seal can be returned only while the seal is intact.';
 function infoBlock({ isSilver, hasAmber, isEarring }) {
   const cert = hasAmber
     ? 'Each piece ships with a certificate verifying genuine natural Baltic amber' + (isSilver ? ', hand-set in 925 sterling silver.' : '.')
@@ -238,7 +238,7 @@ function sizeHTML(cat, props, have) {
   if (cat === 'earrings') return one('One size · fits all');
   return '';
 }
-const trustHTML = (cat) => `<ul class="pp-assure"><li>Bali delivery included</li><li>Worldwide shipping</li><li>${cat === 'earrings' ? 'Defects replaced or refunded' : '14-day returns'}</li></ul>`;
+const trustHTML = (cat) => `<ul class="pp-assure"><li>Bali delivery included</li><li>Worldwide shipping</li><li>14-day returns</li></ul>`;
 
 // imgs comes as an array or as a Python-style list string "['/a.webp', '/b.webp']".
 function imgList(raw) {
@@ -325,12 +325,8 @@ function productHTML(p, slug) {
       url:            canonical,
       priceValidUntil: String(new Date().getFullYear() + 1) + '-12-31',
       // No shippingDetails: delivery in Bali is included in the price, abroad the cost is agreed per order (Vladimir 23.12).
-      // Earrings: no returns for hygiene unless defective; everything else 14 days, buyer pays return shipping (shipping.html).
-      hasMerchantReturnPolicy: cat === 'earrings' ? {
-        '@type': 'MerchantReturnPolicy',
-        applicableCountry: 'US',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted'
-      } : {
+      // 14 days without a reason for every ready-made piece (Georgian consumer law), buyer pays return shipping (shipping.html).
+      hasMerchantReturnPolicy: {
         '@type': 'MerchantReturnPolicy',
         applicableCountry: 'US',
         returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
@@ -399,7 +395,9 @@ function productHTML(p, slug) {
       }).join('')}</div>
     </div>` : '';
   // ── Stock from the inventory sheet: handmade pieces are mostly single ──
-  const stockHTML = p.stock === 1 ? `<p class="pp-stock">Only one piece available</p>` : '';
+  // A choice of several sizes contradicts "one piece": pendant chains are cut to order.
+  const sizeChoice = (sizeHTML(p.cat, p.props, p.sizes).match(/onclick="ppSz/g) || []).length > 1;
+  const stockHTML = p.stock === 1 && !sizeChoice ? `<p class="pp-stock">Only one piece available</p>` : '';
   // ── "Complete the Set": the other piece types of the same design ──
   const setItems = Array.isArray(p._set) ? p._set : [];
   const fam = p._family;
@@ -504,7 +502,7 @@ ${breadcrumbSchema}
 }
 .pp-wrap{max-width:1360px;margin:0 auto;padding:24px 40px 56px;display:grid;grid-template-columns:1.45fr 1fr;gap:64px;align-items:start}
 .pp-img-wrap{position:relative;background:#fff;overflow:hidden;aspect-ratio:1/1;max-height:calc(100vh - 160px)}
-.pp-img-wrap img{width:100%;height:100%;object-fit:contain;padding:22.5%;transition:transform .7s cubic-bezier(.25,.1,.25,1)}
+.pp-img-wrap img{width:100%;height:100%;object-fit:contain;padding:12%;transition:transform .7s cubic-bezier(.25,.1,.25,1)}
 .pp-gallery{min-width:0}
 .pp-thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
 .pp-thumb{flex:0 0 72px;width:72px;height:72px;padding:0;border:1px solid var(--mist);background:#fff;cursor:pointer;transition:border-color .2s}
@@ -536,10 +534,10 @@ ${breadcrumbSchema}
 .pp-prop{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:7px 0;border-bottom:1px solid var(--silk)}
 .pp-prop .pp-pk{flex:0 0 auto}
 .pp-prop .pp-pv{flex:1 1 auto;text-align:right;line-height:1.45}
-.pp-pk{font:400 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--black)}
+.pp-pk{font:400 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--black)}
 .pp-pv{font:400 14.5px/1 var(--sans);color:var(--black)}
 .pp-badge-wrap{margin-bottom:10px}
-.pp-size{margin:4px 0 18px}.pp-size-need .pp-size-lbl{color:#A3271F}.pp-size-need .pp-size-head::after{content:'Please choose a size';order:2;font:400 12px/1 var(--sans);color:#A3271F}.pp-size-need .pp-size-guide{order:3}.pp-size-head{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}.pp-size-lbl{font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--black)}.pp-size-one{font:400 13px/1.4 var(--sans);color:var(--charcoal)}.pp-size-guide{margin-left:auto;font:400 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--charcoal);text-decoration:underline;text-underline-offset:3px}.pp-sz-btns{display:flex;flex-wrap:wrap;gap:8px}@media(max-width:600px){.pp-sz-btns{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}.pp-sz-btns .pp-sz{min-width:0;padding:0}}.pp-sz{min-width:48px;min-height:44px;padding:0 12px;border:1px solid var(--stone);background:#fff;color:var(--black);font:400 13px/1 var(--sans);cursor:pointer;transition:border-color .2s var(--ease-standard),background .2s var(--ease-standard),color .2s var(--ease-standard)}.pp-sz:hover{border-color:var(--black)}.pp-sz.sel{background:var(--black);border-color:var(--black);color:#fff}.pp-sz:disabled{color:var(--stone);border-color:var(--mist);background:#fff;text-decoration:line-through;cursor:not-allowed}.pp-sz:disabled:hover{border-color:var(--mist)}.pp-assure-a{display:block;text-decoration:none;color:inherit}.pp-assure{list-style:none;margin:12px 0 4px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font:400 12px/1.5 var(--sans);letter-spacing:.04em;color:var(--charcoal)}.pp-assure li{position:relative}.pp-assure li+li::before{content:'·';position:absolute;left:-11px}
+.pp-size{margin:4px 0 18px}.pp-size-need .pp-size-lbl{color:#A3271F}.pp-size-need .pp-size-head::after{content:'Please choose a size';order:2;font:400 12px/1 var(--sans);color:#A3271F}.pp-size-need .pp-size-guide{order:3}.pp-size-head{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}.pp-size-lbl{font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--black)}.pp-size-one{font:400 13px/1.4 var(--sans);color:var(--charcoal)}.pp-size-guide{margin-left:auto;font:400 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--charcoal);text-decoration:underline;text-underline-offset:3px}.pp-sz-btns{display:flex;flex-wrap:wrap;gap:8px}@media(max-width:600px){.pp-sz-btns{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}.pp-sz-btns .pp-sz{min-width:0;padding:0}}.pp-sz{min-width:48px;min-height:44px;padding:0 12px;border:1px solid var(--stone);background:#fff;color:var(--black);font:400 13px/1 var(--sans);cursor:pointer;transition:border-color .2s var(--ease-standard),background .2s var(--ease-standard),color .2s var(--ease-standard)}.pp-sz:hover{border-color:var(--black)}.pp-sz.sel{background:var(--black);border-color:var(--black);color:#fff}.pp-sz:disabled{color:var(--stone);border-color:var(--mist);background:#fff;text-decoration:line-through;cursor:not-allowed}.pp-sz:disabled:hover{border-color:var(--mist)}.pp-assure-a{display:block;text-decoration:none;color:inherit}.pp-assure{list-style:none;margin:12px 0 4px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font:400 12px/1.5 var(--sans);letter-spacing:.04em;color:var(--charcoal)}.pp-assure li{position:relative}.pp-assure li+li::before{content:'·';position:absolute;left:-11px}
 .pp-cta{display:block;width:100%;padding:15px;background:var(--charcoal);color:var(--white);font:400 12.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-align:center;border:none;cursor:pointer;transition:background .2s}
 .pp-cta:hover{background:var(--amber)}
 .pp-cta:disabled,.pp-cta:disabled:hover{background:var(--mist);color:var(--charcoal);cursor:not-allowed}
@@ -548,10 +546,10 @@ ${breadcrumbSchema}
 .pp-footer{text-align:center;padding:40px 32px 48px;margin-top:32px;background:linear-gradient(180deg,#33250f 0%,#56401a 50%,#7a5c22 100%);border-top:1px solid rgba(232,208,128,.35)}
 .pp-footer p{font:400 15px/1.7 var(--sans);color:rgba(255,255,255,.9);max-width:480px;margin:0 auto 16px}
 .pp-footer a{color:#F2E3A8;text-decoration:none}
-.pp-rating{display:inline-flex;align-items:center;gap:8px;margin:-2px 0 14px;text-decoration:none;color:var(--charcoal)}.pp-rating:hover .pp-rating-c{border-bottom-color:currentColor}.pp-stars{display:inline-flex;gap:2px;line-height:0}.pp-rating .pp-stars{margin-top:-2px}.pp-stars i{display:block;width:12px;height:12px}.pp-stars svg{width:100%;height:100%;fill:var(--mist)}.pp-stars i.on svg{fill:#B8941E}.pp-rating-n{font:500 12px/1 var(--sans);letter-spacing:.06em;color:var(--black)}.pp-rating-c{font:400 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .2s var(--ease-standard,ease)}.pp-reviews{max-width:1180px;margin:0 auto;padding:56px 32px 64px;display:grid;grid-template-columns:300px 1fr;gap:64px;border-top:1px solid var(--mist);scroll-margin-top:130px}.pp-rv-sum .pp-related-head{text-align:left;margin-bottom:28px}.pp-rv-score{font:300 64px/1 var(--serif);color:var(--black);margin-bottom:10px}.pp-stars-l i{width:16px;height:16px}.pp-rv-n{font:400 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--charcoal);margin:12px 0 26px}.pp-rv-bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}.pp-rv-bars li{display:grid;grid-template-columns:14px 1fr 24px;align-items:center;gap:12px;font:400 11px/1 var(--sans);color:var(--charcoal)}.pp-rv-bar{height:2px;background:var(--mist);position:relative;overflow:hidden}.pp-rv-bar span{position:absolute;inset:0 auto 0 0;background:var(--black)}.pp-rv-bc{text-align:right}.pp-rv-list{display:flex;flex-direction:column}.pp-rv{padding:0 0 30px;margin:0 0 30px;border-bottom:1px solid var(--mist)}.pp-rv:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}.pp-rv-t{font:italic 400 23px/1.25 var(--serif);color:var(--black);margin:14px 0 10px}.pp-rv-x{font:400 19px/1.6 var(--serif);color:var(--charcoal);margin:0 0 14px;max-width:62ch;text-wrap:pretty}.pp-rv-t{text-wrap:balance}.pp-rv-by{font:400 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--charcoal);margin:0}.pp-rv-by span{margin:0 6px;color:var(--stone)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:760px){.pp-reviews{grid-template-columns:1fr;gap:36px;padding:44px 20px 48px}.pp-rv-sum{text-align:center}.pp-rv-sum .pp-related-head{text-align:center}.pp-rv-bars{max-width:320px;margin:0 auto}.pp-rv-t{font-size:21px}.pp-rv-x{font-size:18px}}
+.pp-rating{display:inline-flex;align-items:center;gap:8px;margin:-2px 0 14px;text-decoration:none;color:var(--charcoal)}.pp-rating:hover .pp-rating-c{border-bottom-color:currentColor}.pp-stars{display:inline-flex;gap:2px;line-height:0}.pp-rating .pp-stars{margin-top:-2px}.pp-stars i{display:block;width:12px;height:12px}.pp-stars svg{width:100%;height:100%;fill:var(--mist)}.pp-stars i.on svg{fill:#B8941E}.pp-rating-n{font:500 12px/1 var(--sans);letter-spacing:.06em;color:var(--black)}.pp-rating-c{font:400 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .2s var(--ease-standard,ease)}.pp-reviews{max-width:1180px;margin:0 auto;padding:56px 32px 64px;display:grid;grid-template-columns:300px 1fr;gap:64px;border-top:1px solid var(--mist);scroll-margin-top:130px}.pp-rv-sum .pp-related-head{text-align:left;margin-bottom:28px}.pp-rv-score{font:300 64px/1 var(--serif);color:var(--black);margin-bottom:10px}.pp-stars-l i{width:16px;height:16px}.pp-rv-n{font:400 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--charcoal);margin:12px 0 26px}.pp-rv-bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}.pp-rv-bars li{display:grid;grid-template-columns:14px 1fr 24px;align-items:center;gap:12px;font:400 11px/1 var(--sans);color:var(--charcoal)}.pp-rv-bar{height:2px;background:var(--mist);position:relative;overflow:hidden}.pp-rv-bar span{position:absolute;inset:0 auto 0 0;background:var(--black)}.pp-rv-bc{text-align:right}.pp-rv-list{display:flex;flex-direction:column}.pp-rv{padding:0 0 30px;margin:0 0 30px;border-bottom:1px solid var(--mist)}.pp-rv:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}.pp-rv-t{font:italic 400 23px/1.25 var(--serif);color:var(--black);margin:14px 0 10px}.pp-rv-x{font:400 19px/1.6 var(--serif);color:var(--charcoal);margin:0 0 14px;max-width:62ch;text-wrap:pretty}.pp-rv-t{text-wrap:balance}.pp-rv-by{font:400 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--charcoal);margin:0}.pp-rv-by span{margin:0 6px;color:var(--stone)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:760px){.pp-reviews{grid-template-columns:1fr;gap:36px;padding:44px 20px 48px}.pp-rv-sum{text-align:center}.pp-rv-sum .pp-related-head{text-align:center}.pp-rv-bars{max-width:320px;margin:0 auto}.pp-rv-t{font-size:21px}.pp-rv-x{font-size:18px}}
 .pp-related{max-width:1180px;margin:0 auto;padding:0 32px 48px}
 .pp-set{padding-top:48px}.pp-set-more{text-align:center;margin:28px 0 0}.pp-set-more a{font:400 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--black);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px;display:inline-flex;align-items:center;min-height:44px}.pp-set-more a:hover{color:var(--amber-ink)}
-.pp-var{margin:0 0 16px}.pp-var-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}.pp-var-lbl{font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--black)}.pp-var-cur{font:400 13px/1 var(--sans);color:var(--charcoal)}.pp-var-list{display:flex;flex-wrap:wrap;gap:8px}.pp-var-sw{display:block;width:56px;height:56px;border:1px solid var(--mist);background:#fff;transition:border-color .2s}.pp-var-sw img{width:100%;height:100%;object-fit:contain;display:block}.pp-var-sw:hover,.pp-var-sw.on{border-color:var(--black)}
+.pp-var{margin:0 0 16px}.pp-var-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}.pp-var-lbl{font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--black)}.pp-var-cur{font:400 13px/1 var(--sans);color:var(--charcoal)}.pp-var-list{display:flex;flex-wrap:wrap;gap:8px}.pp-var-sw{display:block;width:56px;height:56px;border:1px solid var(--mist);background:#fff;transition:border-color .2s}.pp-var-sw img{width:100%;height:100%;object-fit:contain;display:block}.pp-var-sw:hover,.pp-var-sw.on{border-color:var(--black)}
 .pp-stock{font:400 13px/1.4 var(--sans);letter-spacing:.04em;color:var(--charcoal);margin:-6px 0 12px}
 .pp-related-head{font:400 14px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--black);text-align:center;margin:0 0 24px}
 .pp-related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
@@ -635,7 +633,7 @@ ${SHARED.navHTML(p.cat)}
       </a>
       <a class="pp-trust-item" href="/shipping">
         <svg class="pp-trust-ic" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 5"/><path d="M1 7l3 3 3-3"/></svg>
-        <span class="pp-trust-t">${cat === 'earrings' ? 'Defects Replaced or Refunded' : '14-Day Returns'}</span>
+        <span class="pp-trust-t">14-Day Returns</span>
         <span class="pp-trust-s">Bali delivery included in the price</span>
       </a>
     </div>

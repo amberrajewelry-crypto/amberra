@@ -703,7 +703,7 @@ function breadcrumb(trail) {
 function mobNavHTML() {
  return `<div class="mob-nav-overlay" id="mob-nav-overlay" onclick="closeMobNav()"></div>
 <div class="mob-nav-drawer" id="mob-nav-drawer">
- <div class="mob-nav-head"><span class="mob-nav-logo">AMBERRA</span><button class="mob-nav-close" onclick="closeMobNav()">✕</button></div>
+ <div class="mob-nav-head"><span class="mob-nav-logo">AMBERRA</span><button class="mob-nav-close" aria-label="Close" onclick="closeMobNav()">✕</button></div>
  <div class="mob-nav-links">
  <a class="mob-nav-link" href="/" data-i18n="nav_home">Home</a>
  <a class="mob-nav-link" href="/shop" data-i18n="nav_collections">Collections</a>
@@ -714,7 +714,7 @@ function mobNavHTML() {
  <a class="mob-nav-link" href="/journal" data-i18n="nav_journal">Journal</a>
  </div>
  <div class="mob-nav-foot"><div class="mob-nav-utils">
- <a class="mob-nav-util" href="/shop">My Account</a>
+ <a class="mob-nav-util" href="/account">My Account</a>
  <a class="mob-nav-util" href="/services">Services</a>
  <a class="mob-nav-util" href="/contact">Contact</a>
  </div></div>
@@ -729,13 +729,14 @@ function navHTML(activeSlug) {
  <button class="mob-menu-btn" aria-label="Open menu" onclick="openMobNav()"><svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
  <a class="nav-util-link keep" href="/services"><span>Services</span></a>
  <a class="nav-util-link" href="/contact"><span>Contact Us</span></a>
+  <div class="nav-search-wrap"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input class="nav-search-inp" type="text" placeholder="Search" aria-label="Search" data-i18n-ph="search_ph"></div>
  </div>
  <a class="nav-logo" href="/"><span class="nav-logo-main">AMBERRA</span><span class="nav-logo-sub">Jewelry</span></a>
  <div class="nav-lb-r">
- <a class="nav-ico-btn" aria-label="Wishlist" href="/shop"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg><span class="nav-badge" id="wish-badge">0</span></a>
- <a class="nav-ico-btn" aria-label="Account" href="/shop"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+ <button class="nav-ico-btn" aria-label="Wishlist" onclick="toggleWishView()"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg><span class="nav-badge" id="wish-badge">0</span></button>
+ <a class="nav-ico-btn" aria-label="Account" href="/account"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
  <a class="nav-ico-btn" aria-label="Store locations" href="/stores"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
- <a class="nav-ico-btn" aria-label="Cart" href="/shop"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="nav-badge" id="cart-badge">0</span></a>
+ <button class="nav-ico-btn" aria-label="Cart" onclick="openCart()"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="nav-badge" id="cart-badge">0</span></button>
  </div>
  </div>
  <div class="nav-main">

@@ -117,7 +117,7 @@ function openWished(id){
   closeWishPanel();
   if(typeof openDrawer==='function'){openDrawer(id);return;}
   const p=catalog().find(x=>x.id===id);
-  if(p&&p.slug)location.href='/products/'+p.slug;
+  if(p&&p.slug)location.href=LANG_BASE+'/products/'+p.slug;
 }
 function renderWishlist(){
   const body=document.getElementById('wish-body');
@@ -127,7 +127,7 @@ function renderWishlist(){
     body.innerHTML='<div class="cart-empty">YOUR WISHLIST IS EMPTY</div>';
     return;
   }
-  const shareUrl=location.origin+'/shop?wish='+wishlist.join(',');
+  const shareUrl=location.origin+LANG_BASE+'/shop?wish='+wishlist.join(',');
   body.innerHTML=`<button class="wish-share-btn" onclick="navigator.clipboard.writeText('${shareUrl}').then(()=>{this.textContent='Link copied ✦';setTimeout(()=>this.textContent='Share Wishlist',2000)})">Share Wishlist</button>`+list.map(p=>`
     <div class="wish-item" onclick="openWished(${p.id})">
       <img src="${wsrc(p.img)}"${mss(wsrc(p.img),'80px')} onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${p.img}'" alt="${p.name}">
@@ -297,14 +297,14 @@ function renderCart(){
       <img src="${wsrc(p.img)}"${mss(wsrc(p.img),'80px')} onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${p.img}'" alt="${p.name}">
       <div class="cart-item-info">
         <div class="cart-item-name">${p.name}</div>
-        <div class="cart-item-mat">${p.material}${p.size?(' · Size '+p.size):''}</div>
+        <div class="cart-item-mat"><span>${p.material}</span>${p.size?` · <span>Size</span> <span>${p.size}</span>`:''}</div>
         <div class="cart-item-bot">
           <span class="cart-item-price">${window.formatMoney?window.formatMoney(window.priceValue(p.price)*(p.qty||1)):'$'+(p.price*(p.qty||1))}</span>
           <div class="cart-qty">
-            <button class="cart-qty-btn" onclick="changeQty(${i},-1)">−</button>
+            <button class="cart-qty-btn" aria-label="Decrease quantity" onclick="changeQty(${i},-1)">−</button>
             <span class="cart-qty-num">${p.qty||1}</span>
-            <button class="cart-qty-btn" onclick="changeQty(${i},1)"${cartCount(p.id)>=cartMax(p)?' disabled':''}>+</button>
-            <button class="cart-item-rm" onclick="removeFromCart(${i})">✕</button>
+            <button class="cart-qty-btn" aria-label="Increase quantity" onclick="changeQty(${i},1)"${cartCount(p.id)>=cartMax(p)?' disabled':''}>+</button>
+            <button class="cart-item-rm" aria-label="Remove" onclick="removeFromCart(${i})">✕</button>
           </div>
         </div>
       </div>
@@ -315,7 +315,7 @@ function renderCart(){
 }
 // ── PROMO ── same values as data/promo.json (checked by tests/promo.test.mjs); the server recounts.
 const PROMO={code:'SUNWISH',ends:'2027-01-11T00:00:00+08:00',one:15,many:20,gift:true};
-const PROMO_BAR_DELAY_MS=2500,PROMO_BAR_DONE_MS=6000;
+const PROMO_BAR_DELAY_MS=12000,PROMO_BAR_DONE_MS=6000;
 const PROMO_DELAY_MS=9000,PROMO_RETRY_MS=2000,PROMO_REPEAT_MS=7*864e5;
 function promoLive(){return Date.now()<Date.parse(PROMO.ends);}
 function promoOn(){return promoLive()&&localStorage.getItem('amb_promo')===PROMO.code;}
@@ -491,7 +491,10 @@ function renderCheckout(){
   const sum=document.getElementById('co-sum');
   sum.replaceChildren(...cart.map(p=>{
     const d=document.createElement('div');
-    d.textContent=p.name+(p.size?' · '+p.size:'')+((p.qty||1)>1?' × '+p.qty:'');
+    // separate nodes: i18n.js translates the name and the size on /id and /ka one by one
+    [p.name,p.size&&' · ',p.size,(p.qty||1)>1&&' × '+p.qty].filter(Boolean).forEach(t=>{
+      const s=document.createElement('span');s.textContent=t;d.append(s);
+    });
     return d;
   }));
   const s=promoSums();
@@ -1240,7 +1243,7 @@ const chatAnswers={
   'care guide':'Keep amber away from perfume and chemicals. Clean with a soft dry cloth. Store separately to avoid scratches. Amber loves to be worn.',
   'gift ideas':'Popular gifts: Sacred Drop Pendant ($165), Solar Thread Ring ($99), Bali Dusk Drops earrings ($145). Free gift wrapping with every order.',
   'размеры колец':'Предлагаем размеры от XS (14мм) до XL (19мм). Измерьте палец ниткой для точного размера.',
-  'доставка':'Отправляем по всему миру с Бали. Стандарт 7–14 дней. Экспресс 3–5 дней. Стоимость согласуем с вами.',
+  'доставка':'Отправляем по всему миру из Грузии.Стандарт 7–14 дней. Экспресс 3–5 дней. Стоимость согласуем с вами.',
   'уход':'Избегайте парфюма и химикатов. Протирайте мягкой тканью. Храните отдельно. Янтарь любит, когда его носят.',
   'подарочные идеи':'Популярные подарки: подвеска Sacred Drop ($165), кольцо Solar Thread ($99), серьги Bali Dusk Drops ($145).',
 };
@@ -1292,56 +1295,18 @@ function addMsg(text,type){
   msgs.scrollTop=msgs.scrollHeight;
 }
 
+// ── FLOATING BUTTONS ── reading down hides them on phones (style.css), scrolling up brings them back.
+const FAB_SCROLL_STEP=12;
+let fabLastY=window.scrollY;
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  if(Math.abs(y-fabLastY)<FAB_SCROLL_STEP)return;
+  document.body.classList.toggle('fab-hide',y>fabLastY&&y>200);
+  fabLastY=y;
+},{passive:true});
+
 // ── LEGAL MODAL ───────────────────────────────────────────────────────────
 const legalContent={
-  privacy:`
-    <h3>Privacy Policy</h3>
-    <p>Last updated: December 2026</p>
-    <p>AMBERRA ("we", "our", or "us") is committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you visit amberrajewelry.com.</p>
-    <h3>Information We Collect</h3>
-    <ul>
-      <li><strong>Contact information</strong> — name, email address, phone number when you submit an inquiry or request form.</li>
-      <li><strong>Usage data</strong> — pages visited, time spent, browser type, collected via cookies and analytics tools (Google Analytics, Microsoft Clarity, PostHog) only if you accept cookies, and via Sentry for technical errors.</li>
-      <li><strong>Orders</strong> — name, email address, phone number, delivery address and the pieces you order.</li>
-      <li><strong>Account</strong> — if you sign in: your email address, saved delivery details and wishlist. We send a one-time code by email and do not use passwords.</li>
-      <li><strong>Wishlist &amp; cart data</strong> — stored locally in your browser (localStorage). Your wishlist is saved on our servers only if you sign in to an account.</li>
-    </ul>
-    <h3>How We Use Your Information</h3>
-    <ul>
-      <li>To process and deliver your orders and show them in your account.</li>
-      <li>To respond to your jewelry inquiries and wholesale partnership requests.</li>
-      <li>To improve our website performance and user experience.</li>
-      <li>To monitor and fix technical errors (Sentry error tracking).</li>
-    </ul>
-    <h3>Data Sharing</h3>
-    <p>We do not sell, trade, or transfer your personal information to third parties. We use the following trusted service providers: Resend (email delivery), Google Analytics, Microsoft Clarity and PostHog (analytics), Sentry (error monitoring), Vercel (hosting), Neon (database of orders and accounts), Airtable (product catalog).</p>
-    <h3>Data Retention</h3>
-    <p>Inquiry data is retained for up to 2 years. You may request deletion at any time by emailing us at amberrajewelry@gmail.com.</p>
-    <p>You can delete your account at any time on the My Account page: your saved details and wishlist are erased and your orders are no longer linked to an account. We keep the order records for delivery and warranty.</p>
-    <h3>Your Rights</h3>
-    <p>You have the right to access, correct, or delete your personal data. To exercise these rights, contact us at amberrajewelry@gmail.com.</p>
-    <h3>Contact</h3>
-    <p>AMBERRA · Bali, Indonesia · amberrajewelry@gmail.com</p>`,
-
-  terms:`
-    <h3>Terms of Use</h3>
-    <p>Last updated: March 2026</p>
-    <p>By accessing and using amberrajewelry.com, you agree to the following terms and conditions.</p>
-    <h3>Use of Website</h3>
-    <p>This website is for informational and commercial inquiry purposes only. You may browse our jewelry catalog, submit inquiries, and explore our services. Any unauthorized use, reproduction, or redistribution of site content is prohibited.</p>
-    <h3>Products &amp; Pricing</h3>
-    <p>All prices displayed are in USD and subject to change without notice. Product photographs aim to accurately represent items; however, colors may vary slightly due to screen calibration. Each piece of Baltic amber is unique — natural variations in color, inclusions, and texture are inherent to the stone.</p>
-    <h3>Inquiries &amp; Orders</h3>
-    <p>Submitting a request form does not constitute a binding order. Our team will contact you within 24–48 hours to confirm availability, pricing, and shipping details. Orders are confirmed only upon written agreement and receipt of payment.</p>
-    <h3>Intellectual Property</h3>
-    <p>All content on this website — including photographs, text, logos, and design — is the property of AMBERRA and protected by copyright. You may not use our content without prior written permission.</p>
-    <h3>Limitation of Liability</h3>
-    <p>AMBERRA shall not be liable for any indirect, incidental, or consequential damages arising from the use of this website or our products.</p>
-    <h3>Governing Law</h3>
-    <p>These terms are governed by the laws of Indonesia. Any disputes shall be resolved in the courts of Bali, Indonesia.</p>
-    <h3>Contact</h3>
-    <p>AMBERRA · Bali, Indonesia · amberrajewelry@gmail.com</p>`,
-
   cookies:`
     <h3>Cookie Policy</h3>
     <p>Last updated: December 2026</p>
@@ -1365,8 +1330,11 @@ const legalContent={
 };
 
 let currentLegalTab='privacy';
+// Privacy and Terms have one text only: the pages /privacy and /terms. The window keeps the Cookie Policy.
+const LEGAL_PAGES={privacy:'/privacy',terms:'/terms'};
 function openLegal(tab){
   currentLegalTab=tab||'privacy';
+  if(LEGAL_PAGES[currentLegalTab]){location.href=LANG_BASE+LEGAL_PAGES[currentLegalTab];return;}
   document.getElementById('legal-modal').classList.add('open');
   document.getElementById('nav-shell').classList.add('nav-hidden');
   document.body.style.overflow='hidden';
@@ -1378,6 +1346,7 @@ function closeLegal(){
   document.body.style.overflow='';
 }
 function legalTab(tab){
+  if(LEGAL_PAGES[tab]){location.href=LANG_BASE+LEGAL_PAGES[tab];return;}
   currentLegalTab=tab;
   document.getElementById('legal-body').innerHTML=legalContent[tab]||'';
   document.querySelectorAll('.legal-tab').forEach((t,i)=>{
@@ -1432,6 +1401,25 @@ function closeMobNav(){
   document.getElementById('mob-nav-drawer').classList.remove('open');
   document.body.style.overflow='';
 }
+document.addEventListener('keydown',e=>{
+  const d=document.getElementById('mob-nav-drawer');
+  if(e.key!=='Escape'||!d||!d.classList.contains('open'))return;
+  closeMobNav();
+  const b=document.querySelector('.mob-menu-btn');if(b)b.focus();
+});
+// Search in the phone menu: every page, same address as the header field (/shop?q=…).
+document.addEventListener('DOMContentLoaded',()=>{
+  const links=document.querySelector('.mob-nav-links');
+  if(!links)return;
+  const f=document.createElement('form');
+  f.className='mob-search';f.action=LANG_BASE+'/shop';f.method='get';f.setAttribute('role','search');
+  f.innerHTML='<input name="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off" enterkeyhint="search" required>'
+    +'<button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button>';
+  links.prepend(f);
+  const x=document.querySelector('.mob-nav-close');
+  if(x&&!x.hasAttribute('aria-label'))x.setAttribute('aria-label','Close');
+  document.querySelectorAll('.nav-search-inp').forEach(i=>i.setAttribute('aria-label','Search'));
+});
 
 // ── MOB BAR BADGES ────────────────────────────────────────────────────────
 function updateMobBadges(){
@@ -1518,6 +1506,7 @@ window.addEventListener('load',()=>{
   document.getElementById('js-next').onclick=()=>goTo(cur+1);
 
   document.addEventListener('keydown',e=>{
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return; // arrows move the text cursor there
     if(e.key==='ArrowLeft')goTo(cur-1);
     else if(e.key==='ArrowRight')goTo(cur+1);
   });
@@ -1552,7 +1541,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(si&&typeof renderProducts==='undefined'){
     si.addEventListener('keydown',e=>{
       if(e.key==='Enter'&&si.value.trim()){
-        navTo('/shop?q='+encodeURIComponent(si.value.trim()));
+        location.href=LANG_BASE+'/shop?q='+encodeURIComponent(si.value.trim());
       }
     });
   }

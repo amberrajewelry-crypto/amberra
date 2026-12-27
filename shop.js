@@ -37,16 +37,49 @@ let shownCount=PAGE_SIZE;
 let lastListKey='';
 
 // ── FACETS (Bulgari-style filters, 29.11) ─────────────────────────────────
-// Amber colour from name + Stone (same keywords as /amber/<colour> hubs).
-const COLOR_KEYS=[['blue','Blue'],['butter','Butterscotch'],['cherry','Cherry'],['cognac','Cognac'],
-  ['green','Green'],['honey','Honey'],['multi','Multi-color'],['mosaic','Multi-color'],['raw','Raw']];
+// Amber colour: the word after "Baltic Amber ·" in Stone, else a colour word in the name.
+const STONE_COLORS={mix:'Multi-color','dark blue marble':'Blue'};
+const NAME_COLORS={blue:'Blue',butterscotch:'Butterscotch',cherry:'Cherry',cognac:'Cognac',green:'Green',honey:'Honey',
+  multicolor:'Multi-color',mosaic:'Multi-color',milky:'Milky',red:'Red',white:'White',yellow:'Yellow',emerald:'Emerald',
+  turquoise:'Turquoise',beige:'Beige',lemon:'Lemon'};
 const PRICE_BANDS=[['u100','Under $100',0,99.99],['100-200','$100 – $200',100,200],['o200','Over $200',200.01,Infinity]];
 // Band labels follow the page currency (rupiah on /id/, lari on /ka/): amounts via formatPrice, words in the page language.
 function bandLabel(k,l){var fp=window.formatPrice,cur=window.getCurrency?window.getCurrency():'USD';if(!fp||cur==='USD')return l;if(cur==='GEL'&&k!=='100-200')return fp(k==='u100'?100:200)+(k==='u100'?'-მდე':'-ზე მეტი');return k==='u100'?'Di bawah '+fp(100):k==='o200'?'Di atas '+fp(200):fp(100)+' – '+fp(200)}
 function colorOf(p){
-  const h=(p.name+' '+((p.props&&p.props.Stone)||'')+' '+(p.material||'')).toLowerCase();
-  const hit=COLOR_KEYS.find(([k])=>h.includes(k));
-  return hit?hit[1]:'';
+  const stone=(((p.props&&p.props.Stone)||'').split('·')[1]||'').trim();
+  if(stone)return STONE_COLORS[stone.toLowerCase()]||stone;
+  const w=searchWords(p.name).find(w=>Object.hasOwn(NAME_COLORS,w));
+  return w?NAME_COLORS[w]:'';
+}
+// ── SEARCH ── the catalog data is English; buyers also type Indonesian and Georgian.
+// Word stem → category or colour. Stems, because Georgian and English words change their endings.
+const SEARCH_CATS={rings:'ring cincin ბეჭედ ბეჭდ',earrings:'earring anting საყურ',pendants:'pendant necklace liontin kalung კულონ ყელსაბამ',
+  bracelets:'bracelet gelang სამაჯურ',chains:'chain necklace rantai kalung ძეწკვ ყელსაბამ'};
+const SEARCH_COLORS={Green:'green hijau მწვანე',Blue:'blue biru ლურჯ',Milky:'milky susu რძისფერ',Red:'red merah წითელ წითლ',
+  Yellow:'yellow kuning ყვითელ ყვითლ',White:'white putih თეთრ',Turquoise:'turquoise pirus ფირუზ',Emerald:'emerald zamrud ზურმუხტ',
+  Lemon:'lemon ლიმონ',Beige:'beige krem ბეჟ',Cognac:'cognac კონიაკ',Cherry:'cherry ceri ალუბ',Honey:'honey madu თაფლ',
+  'Multi-color':'mix multicolor mosaic campuran ნაზავ'};
+const SEARCH_WORDS={silver:'perak ვერცხლ',gold:'emas ოქრო',rose:'mawar ვარდისფერ',rhodium:'rodium როდიუმ',amber:'ქარვ'};
+const SEARCH_STEMS=[['cat',SEARCH_CATS],['color',SEARCH_COLORS],['word',SEARCH_WORDS]]
+  .flatMap(([type,map])=>Object.entries(map).flatMap(([v,stems])=>stems.split(' ').map(stem=>({type,v,stem}))));
+const SEARCH_PREFIX_MIN=3;
+function searchWords(t){return String(t||'').toLowerCase().replace(/multi-colou?r/g,'multicolor').replace(/putih susu/g,'susu').split(/[^\p{L}\p{N}]+/u).filter(Boolean);}
+// One typed word → a test for a product. A whole known word is strict; a part of it also looks at the text.
+function searchTest(w){
+  const whole=SEARCH_STEMS.filter(s=>w.startsWith(s.stem));
+  const hits=whole.length?whole:(w.length>=SEARCH_PREFIX_MIN?SEARCH_STEMS.filter(s=>s.stem.startsWith(w)):[]);
+  return (p,words)=>hits.some(h=>h.type==='cat'?p.cat===h.v:h.type==='color'?colorOf(p)===h.v:words.includes(h.v))
+    ||((!whole.length||whole.some(h=>h.type==='cat'&&h.stem==='necklace'))&&words.some(x=>x.startsWith(w)));
+}
+function searchProducts(list,q){
+  const tests=searchWords(q).map(searchTest);
+  if(!tests.length)return list;
+  const run=withDesc=>list.filter(p=>{
+    const words=searchWords([p.name,p.cat,p.material,...Object.values(p.props||{}),withDesc?p.desc:''].join(' '));
+    return tests.every(t=>t(p,words));
+  });
+  const strict=run(false);
+  return strict.length?strict:run(true); // descriptions only when nothing else matched
 }
 function metalOf(p){
   const m=((p.props&&p.props.Metal)||p.material||'').toLowerCase();
@@ -130,12 +163,7 @@ function renderProducts(){
       ? collectionIds.map(id=>products.find(p=>p.id===id)).filter(Boolean)
       : (activeFilter==='all'?products:products.filter(p=>p.cat===activeFilter));
   if(searchQuery){
-    list=list.filter(p=>
-      p.name.toLowerCase().includes(searchQuery)||
-      p.cat.toLowerCase().includes(searchQuery)||
-      (p.material||'').toLowerCase().includes(searchQuery)||
-      (p.desc||'').toLowerCase().includes(searchQuery)
-    );
+    list=searchProducts(list,searchQuery);
   }
   if(activeCollection!=='all'){
     list=list.filter(p=>(p.props&&p.props.Collection)===activeCollection);
@@ -468,12 +496,17 @@ document.addEventListener('DOMContentLoaded',()=>{
   const inp=document.querySelector('.nav-search-inp');
   if(inp){
     if(qParam)inp.value=qParam;
-    inp.addEventListener('input',e=>{
+    // Category and collection pages show one part of the catalog: search there opens the full catalog.
+    const inCatalog=/\/shop(\.html)?$/.test(location.pathname);
+    if(!inCatalog)inp.addEventListener('keydown',e=>{
+      if(e.key==='Enter'&&inp.value.trim())location.href=LANG_BASE+'/shop?q='+encodeURIComponent(inp.value.trim());
+    });
+    else inp.addEventListener('input',e=>{
       searchQuery=e.target.value.trim().toLowerCase();
       renderProducts();
     });
     inp.addEventListener('keydown',e=>{
-      if(e.key==='Escape'){inp.value='';searchQuery='';renderProducts();}
+      if(e.key==='Escape'){inp.value='';if(inCatalog){searchQuery='';renderProducts();}}
     });
   }
 
