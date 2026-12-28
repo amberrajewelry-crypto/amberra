@@ -355,7 +355,7 @@ function productHTML(p, slug) {
 
   // Bulgari-style passport rows first: our own catalogue ref + where it is designed.
   const refNo = sku;
-  const passport = [...(refNo ? [['Ref.', refNo]] : []), ['Designed in', 'Bali'], ['Made in', 'Georgia']];
+  const passport = [...(refNo ? [['Ref.', refNo]] : []), ['Designed in', 'Bali']];
   const propsHTML = [...passport, ...Object.entries(props || {})].map(([k, v]) =>
     `<div class="pp-prop"><span class="pp-pk">${esc(k)}</span><span class="pp-pv">${esc(k === 'Stone' && isToned(p) ? `${v} (toned)` : v)}</span></div>`
   ).join('');
@@ -626,7 +626,7 @@ ${SHARED.navHTML(p.cat)}
       <a class="pp-trust-item" href="/our-story">
         <svg class="pp-trust-ic" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.5-6.5-10.5A6.5 6.5 0 0 1 18.5 10.5C18.5 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>
         <span class="pp-trust-t">Handcrafted</span>
-        <span class="pp-trust-s">Made by hand by our artisans</span>
+        <span class="pp-trust-s">Made by hand by our partner artisans</span>
       </a>
       <a class="pp-trust-item" href="/faq">
         <svg class="pp-trust-ic" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l-3 6 6 12 6-12-3-6"/></svg>

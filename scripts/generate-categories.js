@@ -40,7 +40,7 @@ const TYPES = {
  // /amber-rings was merged into this page on 25.12.2026 (same 36 rings), 301 in vercel.json.
  rings: { label: 'Rings', heading: 'Amber Rings', h1: 'Handmade Sterling Silver Rings with Baltic Amber',
  metaTitle: 'Amber Rings: Baltic Amber in Handmade 925 Silver | AMBERRA',
- metaDesc: 'Handmade Baltic amber rings in 925 sterling silver, shaped by hand by our artisans. Cherry, cognac, green & honey amber.',
+ metaDesc: 'Handmade Baltic amber rings in 925 sterling silver, shaped by hand by our partner artisans. Cherry, cognac, green & honey amber.',
  intro: [
  'Amber rings from AMBERRA are cut from genuine Baltic amber and set by hand in 925 sterling silver. No two stones are alike, from deep cherry, cognac and honey to green and blue amber, all toned to reach their color.',
  'Choose a bold cocktail silhouette or a fine everyday band. Each ring ships with a certificate of authenticity and is available in US ring sizes 5–9.',
@@ -48,9 +48,9 @@ const TYPES = {
  'Shop amber rings by color: cherry and cognac for depth, honey and butterscotch for everyday warmth, green and blue for something unusual. All our amber is toned to reach its color. Unsure of a size? Measure a ring the wearer already owns and match it to the size guide on each product page, or contact us for guidance and custom sizing. Every ring is nickel-free 925 sterling silver, hypoallergenic and gentle on the skin.'
  ],
  faq: [
- ['Are AMBERRA amber rings real Baltic amber?', 'Yes, every AMBERRA amber ring is set with genuine natural Baltic amber, the fossilised conifer resin known to gemologists as succinite, formed around 40 million years ago in the Baltic region. Each ring is hand-set in solid 925 sterling silver by our silversmiths, and ships with a certificate of authenticity. Because the stone is genuine amber and never pressed, every ring is one of a kind, with its own color and inclusions. To verify amber yourself, note that real amber is warm to the touch, floats in salt water, and is far lighter than glass.'],
+ ['Are AMBERRA amber rings real Baltic amber?', 'Yes, every AMBERRA amber ring is set with genuine natural Baltic amber, the fossilised conifer resin known to gemologists as succinite, formed around 40 million years ago in the Baltic region. Each ring is hand-set in solid 925 sterling silver by partner silversmiths, and ships with a certificate of authenticity. Because the stone is genuine amber and never pressed, every ring is one of a kind, with its own color and inclusions. To verify amber yourself, note that real amber is warm to the touch, floats in salt water, and is far lighter than glass.'],
  ['What amber colors do the rings come in?', 'AMBERRA amber rings are made in a wide range of Baltic amber colors, from deep cherry and cognac through golden honey to green and blue, depending on the individual stone. Our amber stones are toned to reach their color. Inclusions and small variations make each ring one of a kind. Cherry and cognac read rich and formal, honey is the timeless classic, and green and blue are the most unusual. Each ring is hand-set in 925 sterling silver.'],
- ['What ring sizes do you offer?', 'AMBERRA amber rings are available in US ring sizes 5 to 9, covering most adult finger sizes. Each product page includes a size guide to help you choose, and you can contact us if you need guidance or custom sizing. Because natural Baltic amber is remarkably light, even bold cocktail styles wear comfortably all day. Every ring is hand-set in 925 sterling silver by our artisans, and arrives with a certificate of authenticity. If you are unsure of your size, measure a ring you already own and compare it to the guide.'],
+ ['What ring sizes do you offer?', 'AMBERRA amber rings are available in US ring sizes 5 to 9, covering most adult finger sizes. Each product page includes a size guide to help you choose, and you can contact us if you need guidance or custom sizing. Because natural Baltic amber is remarkably light, even bold cocktail styles wear comfortably all day. Every ring is hand-set in 925 sterling silver by our partner artisans, and arrives with a certificate of authenticity. If you are unsure of your size, measure a ring you already own and compare it to the guide.'],
  ['How do I care for an amber ring?', 'To care for an amber ring, avoid perfume, heat and ultrasonic cleaners, since amber is a soft, organic stone that can be damaged by chemicals and vibration. Wipe it gently with a soft cloth and store it separately from harder gemstones and metals that could scratch its surface. Put your ring on last, after applying lotion and hairspray, and take it off before showering, swimming or sleeping. The 925 sterling silver setting can darken slowly with air; a soft cloth restores its shine. Cared for simply, an amber ring keeps its warm glow for decades.']
  ] },
  earrings: { label: 'Earrings', h1: 'Handmade Sterling Silver Earrings with Baltic Amber',
@@ -58,12 +58,12 @@ const TYPES = {
  metaDesc: 'Natural Baltic amber earrings handcrafted — drops, studs, hoops & filigree in 925 silver. Cherry, cognac & honey amber.',
  intro: [
  'Our amber earrings pair natural Baltic amber with hand-forged 925 sterling silver — from light everyday studs to statement drops. Colors range across cherry, cognac, honey, green and blue amber.',
- 'Lightweight and comfortable, each pair is made one at a time by our artisans and arrives with a certificate of authenticity.',
+ 'Lightweight and comfortable, each pair is made one at a time by our partner artisans and arrives with a certificate of authenticity.',
  'Shop by style: amber stud earrings for a quiet everyday glow, drop and dangle earrings for evening, and hoops and filigree for something between the two. Because natural Baltic amber is remarkably light, even long drops stay comfortable through a full day or night.',
  'Amber earrings are a safe gift for sensitive ears — every post and hook is hypoallergenic nickel-free 925 sterling silver. A pair of handmade amber earrings makes a thoughtful birthday or anniversary present, and each pair is unique in its color and inclusions, so the gift is genuinely one of a kind.'
  ],
  faq: [
- ['Are the earrings sterling silver?', 'Yes, AMBERRA earrings are made from solid 925 sterling silver, with some pieces finished in 18k gold plating over sterling. The hooks and posts are hypoallergenic sterling silver, which makes them a gentle choice for sensitive ears that react to base-metal jewelry. Sterling silver is one of the traditional metals for Baltic amber, cool and neutral in tone so it frames the warm stone rather than competing with it. Every pair is hand-forged one at a time by our artisans and arrives with a certificate of authenticity covering both the amber and the metal.'],
+ ['Are the earrings sterling silver?', 'Yes, AMBERRA earrings are made from solid 925 sterling silver, with some pieces finished in 18k gold plating over sterling. The hooks and posts are hypoallergenic sterling silver, which makes them a gentle choice for sensitive ears that react to base-metal jewelry. Sterling silver is one of the traditional metals for Baltic amber, cool and neutral in tone so it frames the warm stone rather than competing with it. Every pair is hand-forged one at a time by our partner artisans and arrives with a certificate of authenticity covering both the amber and the metal.'],
  ['Is the amber natural?', 'Yes, every AMBERRA earring uses natural Baltic amber, the fossilised conifer resin known as succinite that formed around 40 million years ago in the Baltic region. Color and inclusions vary from pair to pair because the stone is genuine, never pressed or reconstituted. That natural variation means no two pairs are exactly alike, from deep cherry and cognac to golden honey, green and blue amber, all toned to reach their color. To recognize real amber, note that it is warm to the touch, light in weight, and often carries tiny natural bubbles or inclusions. Each pair ships with a certificate of authenticity.']
  ] },
  pendants: { label: 'Pendants', h1: 'Handmade Sterling Silver Pendants with Baltic Amber',
@@ -89,7 +89,7 @@ const TYPES = {
  'An amber bracelet layers well with a watch or other bangles, and stays comfortable all day because natural Baltic amber is so light. Set in nickel-free, hypoallergenic 925 sterling silver, a handmade amber bracelet makes a lasting gift — and mosaic (multi-color) amber means no two are ever the same.'
  ],
  faq: [
- ['What bracelet sizes are available?', 'Most AMBERRA bracelets fit wrists of about 15 to 19 cm, and beaded styles are adjustable for extra give. To find your size, wrap a soft tape measure snugly around your wrist and add a little room for comfort, then check the sizing note on each product page. Because natural Baltic amber is remarkably light, even bold cuff and link bracelets wear comfortably all day. Every bracelet is hand-set in 925 sterling silver by our artisans and ships with a certificate of authenticity. Contact us if you need guidance or a custom length for a wrist outside this range.'],
+ ['What bracelet sizes are available?', 'Most AMBERRA bracelets fit wrists of about 15 to 19 cm, and beaded styles are adjustable for extra give. To find your size, wrap a soft tape measure snugly around your wrist and add a little room for comfort, then check the sizing note on each product page. Because natural Baltic amber is remarkably light, even bold cuff and link bracelets wear comfortably all day. Every bracelet is hand-set in 925 sterling silver by our partner artisans and ships with a certificate of authenticity. Contact us if you need guidance or a custom length for a wrist outside this range.'],
  ['Is multi-color amber natural?', 'Yes, multi-color or mosaic amber combines pieces of genuine Baltic amber in different tones, arranged by hand. Our amber stones are toned to reach their color. Each fragment is genuine succinite, the fossilised conifer resin that formed around 40 million years ago. Because a mosaic is assembled by hand from individually chosen fragments, no two pieces are ever exactly alike, which makes every mosaic bracelet genuinely one of a kind. Each piece is set in 925 sterling silver and arrives with a certificate of authenticity.']
  ] },
  chains: { label: 'Chains', h1: 'Sterling Silver Chains',
@@ -176,7 +176,7 @@ const COLORS = {
  metaDesc: 'Butterscotch, milky and white Baltic amber rings, earrings, pendants and bracelets, set by hand in 925 sterling silver. Delivery in Bali included.',
  intro: [
  'Butterscotch amber is creamy, opaque Baltic amber — soft, buttery and warm. AMBERRA sets it by hand in 925 sterling silver.',
- 'In our catalog these pieces are listed as Milky or White. The amber is genuine, and our stones are toned to reach their color. Each one is unique, from ivory to warm cream, and made by our artisans.'
+ 'In our catalog these pieces are listed as Milky or White. The amber is genuine, and our stones are toned to reach their color. Each one is unique, from ivory to warm cream, and made by our partner artisans.'
  ],
  faq: [
  ['What is butterscotch amber?', 'Butterscotch amber, sometimes called butter amber, is Baltic amber that is creamy and opaque rather than clear and translucent. It is the same fossilised conifer resin known as succinite that formed around 40 million years ago in the Baltic region, and its soft, milky warmth comes from countless microscopic air bubbles trapped in the resin. Where clear honey amber transmits light, these bubbles scatter it, producing a gentle, buttery glow, and the denser the bubbles the deeper the butterscotch tone. The look is soft, antique and quietly luxurious, which is why AMBERRA sets it by hand in 925 sterling silver for elegant everyday pieces. Our milky and white stones are toned to reach their color.']
@@ -208,14 +208,14 @@ const HUB = {
  metaTitle: 'Baltic Amber Jewelry in Sterling Silver | AMBERRA',
  metaDesc: 'Handmade Baltic amber jewelry in 925 sterling silver — rings, earrings, pendants & bracelets in cherry, cognac, honey, green & blue amber. Handcrafted.',
  intro: [
- 'AMBERRA is a handcrafted jewelry house, illuminated in Bali. Every piece pairs genuine Baltic amber — a 40-million-year-old fossil resin — with 925 sterling silver, shaped one at a time by our artisans.',
+ 'AMBERRA is a handcrafted jewelry house, illuminated in Bali. Every piece pairs genuine Baltic amber — a 40-million-year-old fossil resin — with 925 sterling silver, shaped one at a time by our partner artisans.',
  'Explore amber by type — rings, earrings, pendants, bracelets and chains — or by color, from deep cherry and cognac to golden honey, green and blue amber, all toned to reach their color. Each piece is one of a kind and arrives with a certificate of authenticity.'
  ],
  faq: [
  ['What is Baltic amber?', 'Baltic amber, known to gemologists as succinite, is fossilised tree resin roughly 40 million years old, formed from ancient conifer forests that grew around the Baltic Sea and the wider Baltic region including Poland, Lithuania and Latvia. Over millions of years the resin hardened and mineralised into the warm, glowing stone used in jewelry today. It is prized for its rich color, its light weight, and the tiny natural inclusions of air, plant matter or occasionally insects that prove its origin. AMBERRA works only with authentic natural Baltic amber, never pressed or reconstituted substitutes, setting each stone by hand in 925 sterling silver.'],
  ['How do I know AMBERRA amber is real?', 'Every AMBERRA piece uses genuine natural Baltic amber and ships with a certificate of authenticity, so authenticity is guaranteed with each order. You can also confirm real amber yourself using the simple tests jewelers rely on: genuine amber floats in salt water, feels warm to the touch rather than cold like glass, becomes electrostatic and attracts light objects when rubbed, and smells faintly of pine or resin when warmed. Real amber is also noticeably lighter than glass or plastic and usually contains natural bubbles or inclusions. Our journal explains these at-home tests in more detail if you would like to verify amber yourself.'],
- ['What metal do you use?', 'AMBERRA sets its Baltic amber primarily in solid 925 sterling silver, the international standard for fine jewelry at 92.5 percent pure silver, with selected pieces finished in 18k gold plating over sterling. We never use plated base metal. Sterling silver is durable, hypoallergenic and neutral in tone, so it protects the soft amber stone and lets its warm color lead. All settings, including the hooks and posts on earrings, are hand-forged by our artisans, which is why no two pieces are identical. Each order includes a certificate of authenticity covering both the amber and the metal.'],
- ['Do you ship to the US?', 'Yes, AMBERRA ships worldwide, including to the United States; the cost is agreed with our team. Delivery within Bali is included in the price. Every order is tracked from our studio, so you can follow your piece on its way. Because each item is handcrafted with natural Baltic amber and 925 sterling silver, orders are prepared individually and boxed with a certificate of authenticity, ready to wear or to give. Whether you are ordering a ring, earrings, a pendant or a bracelet, delivery is available internationally with tracking. If you have questions about your destination or delivery, our team is happy to help before you order.']
+ ['What metal do you use?', 'AMBERRA sets its Baltic amber primarily in solid 925 sterling silver, the international standard for fine jewelry at 92.5 percent pure silver, with selected pieces finished in 18k gold plating over sterling. We never use plated base metal. Sterling silver is durable, hypoallergenic and neutral in tone, so it protects the soft amber stone and lets its warm color lead. All settings, including the hooks and posts on earrings, are hand-forged by our partner artisans, which is why no two pieces are identical. Each order includes a certificate of authenticity covering both the amber and the metal.'],
+ ['Do you ship to the US?', 'Yes, AMBERRA ships worldwide, including to the United States; the cost is agreed with our team. Delivery within Bali is included in the price. Every order is tracked from dispatch, so you can follow your piece on its way. Because each item is handcrafted with natural Baltic amber and 925 sterling silver, orders are prepared individually and boxed with a certificate of authenticity, ready to wear or to give. Whether you are ordering a ring, earrings, a pendant or a bracelet, delivery is available internationally with tracking. If you have questions about your destination or delivery, our team is happy to help before you order.']
  ]
 };
 
@@ -229,13 +229,13 @@ const SILVER = {
  metaDesc: 'Baltic amber in solid 925 sterling silver — rings, earrings, pendants & bracelets, handcrafted. Hypoallergenic silver.',
  intro: [
  'Every AMBERRA piece pairs natural Baltic amber with solid 925 sterling silver — never plated base metal. The warm glow of the stone and the cool shine of hand-worked metal are a classic combination, durable enough to wear every day.',
- 'Our silver is 92.5% pure (the “925” hallmark), the international standard for fine jewelry. It is nickel-free and hypoallergenic, hand-forged by our artisans, and finished to hold each amber cabochon securely.'
+ 'Our silver is 92.5% pure (the “925” hallmark), the international standard for fine jewelry. It is nickel-free and hypoallergenic, hand-forged by our partner artisans, and finished to hold each amber cabochon securely.'
  ],
  faq: [
- ['Is AMBERRA jewelry solid sterling silver?', 'Yes, all AMBERRA settings are solid 925 sterling silver, meaning 92.5 percent pure silver, the international standard for fine jewelry. Some pieces add 18k gold plating over sterling for a warmer look, but none use plated base metal beneath. Sterling silver alloys pure silver with a small amount of other metal for strength, since pure silver alone is too soft to hold a stone securely. Because our sterling is nickel-free, it is hypoallergenic and safe for sensitive skin. Every setting is hand-forged by our artisans, and each order includes a certificate of authenticity covering both the amber and the metal.'],
+ ['Is AMBERRA jewelry solid sterling silver?', 'Yes, all AMBERRA settings are solid 925 sterling silver, meaning 92.5 percent pure silver, the international standard for fine jewelry. Some pieces add 18k gold plating over sterling for a warmer look, but none use plated base metal beneath. Sterling silver alloys pure silver with a small amount of other metal for strength, since pure silver alone is too soft to hold a stone securely. Because our sterling is nickel-free, it is hypoallergenic and safe for sensitive skin. Every setting is hand-forged by our partner artisans, and each order includes a certificate of authenticity covering both the amber and the metal.'],
  ['Is sterling silver good for amber?', 'Yes, sterling silver is one of the best and most traditional metals for Baltic amber. It is strong, hypoallergenic and neutral in cool tone, so it protects the soft, organic amber stone while letting its warm color lead rather than competing with it. Jewelers have paired 925 sterling silver with Baltic amber for centuries, because its bright, white luster frames the cherry, cognac and honey tones beautifully. It is also durable enough for daily wear and gentle on sensitive skin. AMBERRA hand-forges every setting to cradle each amber cabochon securely by hand.'],
  ['Will sterling silver tarnish?', 'Sterling silver can darken slowly over time as it naturally reacts with air and moisture, forming a patina. This is normal and easily reversed: simply wipe the metal with a soft cloth and store your jewelry dry, ideally in a soft pouch with an anti-tarnish strip. Worn regularly, sterling silver actually tarnishes less, because the oils of your skin and the friction of wear help keep it bright. Because amber is a soft, organic stone, avoid dipping AMBERRA pieces in silver-cleaning solutions or using ultrasonic machines, which can dull or crack the amber. Polish the silver separately with a proper silver cloth.'],
- ['Is the silver hallmarked?', 'AMBERRA silver meets the 925 sterling standard, which means it is 92.5 percent pure silver, the internationally recognized benchmark for fine jewelry. This is the same 925 mark used to identify genuine sterling silver worldwide. Rather than relying on a stamp alone, each order includes a certificate of authenticity covering both the natural Baltic amber and the sterling silver metal, so you have written assurance of what you are buying. Our silver is nickel-free and hypoallergenic, hand-forged by our artisans and finished to hold each amber cabochon securely.']
+ ['Is the silver hallmarked?', 'AMBERRA silver meets the 925 sterling standard, which means it is 92.5 percent pure silver, the internationally recognized benchmark for fine jewelry. This is the same 925 mark used to identify genuine sterling silver worldwide. Rather than relying on a stamp alone, each order includes a certificate of authenticity covering both the natural Baltic amber and the sterling silver metal, so you have written assurance of what you are buying. Our silver is nickel-free and hypoallergenic, hand-forged by our partner artisans and finished to hold each amber cabochon securely.']
  ]
 };
 
@@ -246,16 +246,16 @@ const HANDMADE = {
  label: 'Handmade Sterling Silver',
  h1: 'Handmade Sterling Silver Jewelry',
  metaTitle: 'Handmade Sterling Silver Jewelry — Artisan-Made | AMBERRA',
- metaDesc: 'Handmade sterling silver jewelry shaped one at a time by our artisans — rings, earrings, pendants & bracelets in 925 silver with natural Baltic amber.',
+ metaDesc: 'Handmade sterling silver jewelry shaped one at a time by our partner artisans — rings, earrings, pendants & bracelets in 925 silver with natural Baltic amber.',
  intro: [
- 'Every AMBERRA piece is handmade — forged, set and finished one at a time by our artisans rather than stamped out by machine. That is why no two are quite alike, and why each carries the small, human marks of the hand that made it.',
+ 'Every AMBERRA piece is handmade — forged, set and finished one at a time by our partner artisans rather than stamped out by machine. That is why no two are quite alike, and why each carries the small, human marks of the hand that made it.',
  'Our craft is solid 925 sterling silver paired with natural Baltic amber, across rings, earrings, pendants, bracelets and chains. Every piece ships with a certificate of authenticity.'
  ],
  faq: [
- ['What does “handmade” mean at AMBERRA?', 'At AMBERRA, handmade means each piece is shaped by hand by our artisans from start to finish — the silver is forged, the setting is built, the amber is set and the whole piece is polished individually, never cast in bulk or assembled from machine-stamped parts. Because a person makes every decision along the way, small natural variations are part of each piece rather than flaws, and no two are ever exactly identical. This is slower than factory production, but it is what gives handmade jewelry its character and why each item can carry a certificate of authenticity for both the amber and the 925 sterling silver.'],
- ['Is handmade jewelry worth it over mass-produced?', 'Handmade jewelry is made and checked by a person at every step, so the finish, the setting and the fit of the stone are judged by eye rather than by a machine tolerance. That usually means better-set stones, more careful polishing and a piece that is genuinely one of a kind, since natural Baltic amber and hand-forging both introduce variation no production line reproduces. Handmade pieces also tend to be more repairable and to age into heirlooms rather than being replaced. Every AMBERRA piece is worked by hand by our artisans in 925 sterling silver and arrives with a certificate of authenticity.'],
- ['Can I request a custom or bespoke piece?', 'Yes, because we work by hand rather than from a fixed production line, we can often adjust a design, a size or an amber color, or make a bespoke piece to order. Ring sizes run US 5 to 9 as standard and chains from 40 to 60 cm, but if you need something outside those ranges or want to commission a one-off, contact us and our artisans will advise on what is possible and how long it will take. Custom work is quoted individually and, like every AMBERRA piece, is made in solid 925 sterling silver with natural Baltic amber and ships with a certificate of authenticity.'],
- ['Is the silver real sterling?', 'Yes, every AMBERRA piece is made in solid 925 sterling silver — 92.5 percent pure silver, the international standard for fine jewelry — never plated base metal, with some pieces finished in 18k gold over sterling. Because our sterling is nickel-free it is hypoallergenic and gentle on sensitive skin. Each setting is hand-forged by our artisans to hold its amber cabochon securely, and every order includes a certificate of authenticity covering both the natural Baltic amber and the sterling silver. Worn regularly and wiped with a soft cloth, the silver keeps its bright luster for decades.']
+ ['What does “handmade” mean at AMBERRA?', 'At AMBERRA, handmade means each piece is shaped by hand by our partner artisans from start to finish — the silver is forged, the setting is built, the amber is set and the whole piece is polished individually, never cast in bulk or assembled from machine-stamped parts. Because a person makes every decision along the way, small natural variations are part of each piece rather than flaws, and no two are ever exactly identical. This is slower than factory production, but it is what gives handmade jewelry its character and why each item can carry a certificate of authenticity for both the amber and the 925 sterling silver.'],
+ ['Is handmade jewelry worth it over mass-produced?', 'Handmade jewelry is made and checked by a person at every step, so the finish, the setting and the fit of the stone are judged by eye rather than by a machine tolerance. That usually means better-set stones, more careful polishing and a piece that is genuinely one of a kind, since natural Baltic amber and hand-forging both introduce variation no production line reproduces. Handmade pieces also tend to be more repairable and to age into heirlooms rather than being replaced. Every AMBERRA piece is worked by hand by our partner artisans in 925 sterling silver and arrives with a certificate of authenticity.'],
+ ['Can I request a custom or bespoke piece?', 'Yes, because the work is done by hand rather than on a fixed production line, we can often adjust a design, a size or an amber color, or make a bespoke piece to order. Ring sizes run US 5 to 9 as standard and chains from 40 to 60 cm, but if you need something outside those ranges or want to commission a one-off, contact us and our partner artisans will advise on what is possible and how long it will take. Custom work is quoted individually and, like every AMBERRA piece, is made in solid 925 sterling silver with natural Baltic amber and ships with a certificate of authenticity.'],
+ ['Is the silver real sterling?', 'Yes, every AMBERRA piece is made in solid 925 sterling silver — 92.5 percent pure silver, the international standard for fine jewelry — never plated base metal, with some pieces finished in 18k gold over sterling. Because our sterling is nickel-free it is hypoallergenic and gentle on sensitive skin. Each setting is hand-forged by our partner artisans to hold its amber cabochon securely, and every order includes a certificate of authenticity covering both the natural Baltic amber and the sterling silver. Worn regularly and wiped with a soft cloth, the silver keeps its bright luster for decades.']
  ]
 };
 
@@ -265,17 +265,17 @@ const ARTISAN = {
  slug: 'artisan-jewelry',
  label: 'Artisan Jewelry',
  h1: 'Artisan Jewelry, Made by Real Hands',
- metaTitle: 'Artisan Jewelry — Handmade by Our Makers | AMBERRA',
- metaDesc: 'Artisan jewelry from a small independent studio — natural Baltic amber and 925 sterling silver, illuminated in Bali and made by hand, one piece at a time.',
+ metaTitle: 'Artisan Jewelry — Handmade Amber and Silver | AMBERRA',
+ metaDesc: 'Artisan jewelry from AMBERRA — natural Baltic amber and 925 sterling silver, illuminated in Bali and made by hand, one piece at a time.',
  intro: [
- 'AMBERRA is artisan jewelry in the true sense: a small independent studio, not a factory brand. Every design is drawn by hand, and every piece is made by the same makers who have worked silver and amber for years — not stamped out on a production line.',
+ 'AMBERRA is artisan jewelry in the true sense. Every design is drawn by hand, and every piece is made by hand by partner artisans — not stamped out on a production line.',
  'We work in two honest materials, natural Baltic amber and solid 925 sterling silver, illuminated in Bali and finished by hand. Because a person makes each piece, no two are identical, and every order arrives with a certificate of authenticity.'
  ],
  faq: [
  ['What is artisan jewelry?', 'Artisan jewelry is jewelry designed and made by skilled makers by hand, in small numbers, rather than mass-produced by machine in a factory. An artisan piece is shaped, set and finished individually, so each one carries small natural variations and the character of the person who made it. It usually uses genuine materials — at AMBERRA, natural Baltic amber and solid 925 sterling silver — rather than plated base metal or imitation stones. Buying artisan jewelry means owning something closer to a one-of-a-kind object than an identical unit, and it directly supports the makers keeping traditional handcraft alive. Every AMBERRA piece is handmade and ships with a certificate of authenticity.'],
- ['Who makes AMBERRA jewelry?', 'AMBERRA is a small independent studio, and every piece is made in Georgia by our own makers — the silversmiths and setters who shape the metal, cut the settings and place each amber stone by hand. We are not a marketplace reseller badging factory stock; the people who design the jewelry work directly with the people who make it. Our designs are drawn in Bali, where the studio was founded, and each piece is worked by hand from solid 925 sterling silver and natural Baltic amber. That direct, small-team way of working is why our pieces are consistent in quality yet each individually unique, and why every order can carry a certificate of authenticity for both the amber and the silver.'],
+ ['Who makes AMBERRA jewelry?', 'AMBERRA designs the jewelry, and partner artisans make it by hand — the silversmiths and setters who shape the metal, cut the settings and place each amber stone. Our designs are drawn in Bali, where the brand was founded, and each piece is worked by hand from solid 925 sterling silver and natural Baltic amber. Because they are made in small numbers, each piece is unique, and every order carries a certificate of authenticity for both the amber and the silver.'],
  ['How is artisan jewelry different from mass-produced?', 'Mass-produced jewelry is cast or stamped in large identical batches by machine, often in plated base metal with pressed or synthetic stones, and finished for speed. Artisan jewelry like AMBERRA is the opposite: each piece is made and inspected by a person, in solid 925 sterling silver with genuine natural Baltic amber, so the setting, polish and fit of the stone are judged by eye. That means better-set stones, real materials, and pieces that are repairable and age into heirlooms rather than being thrown away. It also means each item is genuinely one of a kind, because both natural amber and the human hand introduce variation no factory line reproduces.'],
- ['Is AMBERRA jewelry ethical and sustainable?', 'AMBERRA works in a small-batch way rather than mass production, which means far less waste than factory jewelry built for volume. We use genuine natural Baltic amber — a natural fossil resin, not a mined crystal or a lab imitation — and solid, long-lasting 925 sterling silver rather than disposable plated metal, so pieces are built to last and be repaired rather than replaced. Buying directly from an independent studio also means your purchase supports the makers keeping a traditional craft alive, instead of an anonymous factory. Every piece is handmade in small numbers and ships with a certificate of authenticity.']
+ ['Is AMBERRA jewelry ethical and sustainable?', 'AMBERRA works in a small-batch way rather than mass production, which means far less waste than factory jewelry built for volume. We use genuine natural Baltic amber — a natural fossil resin, not a mined crystal or a lab imitation — and solid, long-lasting 925 sterling silver rather than disposable plated metal, so pieces are built to last and be repaired rather than replaced. Buying artisan jewelry also means your purchase supports the makers keeping a traditional craft alive, instead of an anonymous factory. Every piece is handmade in small numbers and ships with a certificate of authenticity.']
  ]
 };
 
@@ -290,8 +290,8 @@ const SECTIONS = {
  'Sterling silver is an alloy of 92.5% pure silver with 7.5% other metals — usually copper — added for strength. Pure silver alone is too soft to hold a stone; the “925” standard keeps the bright, white luster of silver while making it durable enough for daily wear. It is the metal jewelers have paired with Baltic amber for centuries.',
  'Because our sterling is nickel-free, it is hypoallergenic and safe for sensitive skin. Its neutral cool tone is the perfect foil for amber: it never competes with the stone, it frames it, letting the warm cherry, cognac and honey tones lead.'
  ]],
- ['Hand-Forged by Our Artisans', [
- 'AMBERRA silver is worked entirely by hand by our artisans. Each setting is forged, shaped and polished to cradle a single amber cabochon securely — filigree, granulation and bezel work that a casting machine cannot reproduce. This is why no two AMBERRA pieces are identical.',
+ ['Hand-Forged by Our Partner Artisans', [
+ 'AMBERRA silver is worked entirely by hand by our partner artisans. Each setting is forged, shaped and polished to cradle a single amber cabochon securely — filigree, granulation and bezel work that a casting machine cannot reproduce. This is why no two AMBERRA pieces are identical.',
  'Silversmithing by hand is a living tradition. The same hands that shape our amber rings and pendants have worked silver for a lifetime, and every finished piece carries that craft.'
  ]],
  ['Caring for Silver & Amber Together', [
@@ -305,7 +305,7 @@ const SECTIONS = {
  'The proof is in the object. Look closely and you see the tiny asymmetries of hand-work — a bezel that hugs the exact shape of one irregular amber cabochon, a solder seam placed by judgement, a polish that follows the form. These are not defects; they are the signature of a maker, and they are impossible to mass-produce.'
  ]],
  ['The Techniques Behind Each Piece', [
- 'Our artisans work in the old silversmithing techniques: filigree, where fine silver threads are twisted and soldered into lace; granulation, where tiny beads of silver are fused to the surface; and hand-cut bezels shaped to each stone. Every join is soldered by hand and every surface is filed and burnished rather than machine-buffed.',
+ 'Our partner artisans work in the old silversmithing techniques: filigree, where fine silver threads are twisted and soldered into lace; granulation, where tiny beads of silver are fused to the surface; and hand-cut bezels shaped to each stone. Every join is soldered by hand and every surface is filed and burnished rather than machine-buffed.',
  'This is why a single ring or pendant can take hours of concentrated work. The reward is a piece with depth and texture — light catches the granules and filigree the way it never does on flat, cast metal.'
  ]],
  ['One of a Kind, By Design', [
@@ -318,9 +318,9 @@ const SECTIONS = {
  'An artisan piece announces itself quietly. The stone sits in a setting cut to its own outline rather than a standard mould; the surface is finished by hand, so it holds a warmth that machine-buffing never quite gives; and the back is as considered as the front. These are the tells of a maker, not a mould.',
  'We think jewelry should be judged the way a maker judges it — by how the parts meet, how the stone is held, how it feels in the hand. That is a standard you can only reach when a person, not a machine, has the final say on every piece.'
  ]],
- ['A Small Studio, Not a Factory', [
- 'AMBERRA is independent and deliberately small. We are not a marketplace storefront reselling anonymous factory stock under our name; the people who draw the designs work alongside the people who cut the silver and set the amber. That closeness is the whole point — nothing is briefed out to a line that never sees the finished piece.',
- 'Working small has a cost: we make in modest numbers and some pieces sell out. But it is the only way we know to keep quality honest and to keep the craft, and the makers, at the center of the brand rather than at the end of a supply chain.'
+ ['Small Numbers, Made by Hand', [
+ 'AMBERRA is independent and deliberately small. We draw the designs, and partner artisans cut the silver and set the amber by hand. Every piece arrives with a certificate of authenticity.',
+ 'Working small has a cost: our pieces are made in modest numbers and some pieces sell out. But it is the only way we know to keep quality honest and to keep the craft, and the makers, at the center of the brand rather than at the end of a supply chain.'
  ]],
  ['Illuminated in Bali', [
  'AMBERRA was founded in Bali, and that is where our designs still begin — sketched by hand before a single piece is made. Bali is a place with a deep, living relationship to craft and to the sea, and that sensibility runs through the work: warm, organic, unhurried.',
@@ -341,10 +341,10 @@ const SECTIONS = {
  'Explore by color to find the tone that suits you — from the everyday warmth of honey and cognac to the collector rarity of blue amber.'
  ]],
  ['Illuminated in Bali, Crafted by Hand', [
- 'Every AMBERRA piece is illuminated in Bali and made by hand by our artisans, who shape, set and finish each design one at a time. This is slow, human work — filigree, granulation and hand-forged settings that a factory line cannot reproduce. It is why no two pieces are ever identical.'
+ 'Every AMBERRA piece is illuminated in Bali and made by hand by our partner artisans, who shape, set and finish each design one at a time. This is slow, human work — filigree, granulation and hand-forged settings that a factory line cannot reproduce. It is why no two pieces are ever identical.'
  ]],
  ['925 Sterling Silver & Gold', [
- 'We set our amber in 925 sterling silver — 92.5% pure silver, the international standard for fine jewelry — with selected pieces finished in 18k or 24k gold plating. Sterling silver is durable, hypoallergenic and the perfect cool counterpoint to amber’s warmth.'
+ 'Our amber is set in 925 sterling silver — 92.5% pure silver, the international standard for fine jewelry — with selected pieces finished in 18k or 24k gold plating. Sterling silver is durable, hypoallergenic and the perfect cool counterpoint to amber’s warmth.'
  ]],
  ['Guaranteed Authentic', [
  'Every order ships with a certificate of authenticity confirming natural Baltic amber and 925 sterling silver. If you would like to verify amber yourself, our journal explains the simple at-home tests jewelers use.'
@@ -358,7 +358,7 @@ const SECTIONS = {
  'Store amber separately from harder stones and metals that could scratch it, ideally in a soft pouch. Worn regularly, amber stays lustrous; its warmth actually deepens gently with age.'
  ]],
  ['Why Choose AMBERRA', [
- 'AMBERRA is not a marketplace reseller. We are a single studio, working directly with the silversmiths who make every piece. That means honest materials — real Baltic amber, real 925 sterling silver — a certificate with every order, and designs you will not find on mass-market sites. Each purchase supports our artisans keeping a centuries-old craft alive.'
+ 'AMBERRA designs its jewelry in Bali, and partner artisans make each piece by hand. That means honest materials — real Baltic amber, real 925 sterling silver — a certificate with every order, and designs you will not find on mass-market sites. Each purchase supports our partner artisans keeping a centuries-old craft alive.'
  ]],
  ['Baltic Amber vs Other World Ambers', [
  'Amber is found in several places — the Dominican Republic, Mexico, Myanmar and elsewhere — but Baltic amber is the most prized for jewelry. It is the oldest widely used amber and the only kind with a high content of succinic acid, which is why gemologists call it succinite. That composition gives Baltic amber its particular warmth, durability and depth of color.',
@@ -465,7 +465,7 @@ const SECTIONS = {
  'Mosaic (multi-color) amber brings together natural Baltic amber of many tones — cherry, cognac, honey and green — arranged by hand in a single piece. Each mosaic is a one-off composition, impossible to repeat exactly.'
  ]],
  ['Matched by Hand', [
- 'Our artisans choose stones of different tones and arrange them so that the colors balance. The result is a rich, layered look set in 925 sterling silver.'
+ 'Our partner artisans choose stones of different tones and arrange them so that the colors balance. The result is a rich, layered look set in 925 sterling silver.'
  ]],
  ['One of a Kind by Design', [
  'Because each mosaic is assembled by hand from individually chosen amber fragments, no two pieces can ever match exactly. That is the appeal: a mosaic amber bracelet or pendant is genuinely unique, a small composition of cherry, cognac, honey and green tones that exists nowhere else.'
@@ -491,10 +491,10 @@ const SECTIONS = {
  rings: [
  ['Choosing Your Amber Color', [
  'The single biggest choice in an amber ring is color. Cherry and cognac are the deepest, most saturated tones — dramatic on the hand and flattering as a formal or statement ring. Honey is the classic warm gold most people picture when they think of amber: versatile, timeless and easy to wear every day. All our amber is toned to reach its color.',
- 'Because every stone is genuine, the exact shade of the ring you receive is unique to it. If you have a specific tone in mind, tell us — our artisans set each ring by hand and can often match a color preference to an available stone.'
+ 'Because every stone is genuine, the exact shade of the ring you receive is unique to it. If you have a specific tone in mind, tell us — our partner artisans set each ring by hand and can often match a color preference to an available stone.'
  ]],
  ['The Craft Behind Our Amber Rings', [
- 'Each AMBERRA amber ring begins with a single natural Baltic amber cabochon, chosen for color and clarity, then set into a hand-forged 925 sterling silver band by our artisans. Filigree, granulation and open settings are all done by hand, so every ring is unique.'
+ 'Each AMBERRA amber ring begins with a single natural Baltic amber cabochon, chosen for color and clarity, then set into a hand-forged 925 sterling silver band by our partner artisans. Filigree, granulation and open settings are all done by hand, so every ring is unique.'
  ]],
  ['Choosing & Sizing Your Ring', [
  'Amber rings are available in US sizes 5–9. Because amber is light, even bold cocktail styles wear comfortably. Consider a deep cherry or cognac stone for a statement piece, or honey and butterscotch for everyday. Keep your ring away from heat and chemicals and wipe it with a soft cloth.'
@@ -755,7 +755,7 @@ function footerHTML() {
  <div class="ft ft-5">
  <div>
  <div class="fb">AMBERRA</div>
- <p class="fd">Natural Baltic amber jewelry,<br>illuminated in Bali by our artisans.<br>Each piece is unique — like its wearer.</p>
+ <p class="fd">Natural Baltic amber jewelry,<br>illuminated in Bali, crafted by our partner artisans.<br>Each piece is unique — like its wearer.</p>
  <div class="fs">
  <a href="https://instagram.com/amberra.jewelry" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
  <a href="https://wa.me/6287853867120" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
@@ -970,7 +970,7 @@ const GIFT_TIERS = [
 function giftsPage(products) {
  const url = `${SITE}/gifts`;
  const metaTitle = 'Amber Jewelry Gifts by Budget | AMBERRA';
- const metaDesc = 'Handmade 925 silver and Baltic amber gifts under $100, $100–$200 and over $200. Gift-ready. Illuminated in Bali, crafted by our artisans.';
+ const metaDesc = 'Handmade 925 silver and Baltic amber gifts under $100, $100–$200 and over $200. Gift-ready. Illuminated in Bali, crafted by our partner artisans.';
  const tiers = GIFT_TIERS.map(t => ({ ...t, items: products.filter(p => t.test(Number(p.price) || 0)).sort((a, b) => a.price - b.price) }))
  .filter(t => t.items.length);
  const schema = { '@context': 'https://schema.org', '@graph': [
@@ -1026,7 +1026,7 @@ function artisanPage(products) {
  breadcrumb: breadcrumb([{name:'Home',url:SITE},{name:'Shop',url:`${SITE}/shop`},{name:ARTISAN.label,url}]) },
  itemListSchema(url, `AMBERRA ${ARTISAN.label}`, url, products),
  faqSchema(ARTISAN.faq) ].filter(Boolean) };
- const main = catBody({ kicker:'Independent Studio · Handmade', h1:ARTISAN.h1, short:ARTISAN.label, count:products.length,
+ const main = catBody({ kicker:'Designed in Bali · Handmade', h1:ARTISAN.h1, short:ARTISAN.label, count:products.length,
  intro: introHTML(ARTISAN.intro, ARTISAN.h1), sections: sectionsHTML(SECTIONS.artisan), links, grid: orderBy(products, 'artisan').map(cardHTML).join('\n'), faq: faqBlock(ARTISAN.faq) });
  return shell({ metaTitle:ARTISAN.metaTitle, metaDesc:ARTISAN.metaDesc, canonical:url, schema, activeSlug:'shop', ogImage: ogFor(ARTISAN.slug) }, main);
 }
