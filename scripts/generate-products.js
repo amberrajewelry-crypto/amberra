@@ -18,6 +18,8 @@ const thumbOf = (g) => {
 
 const BASE_ID  = 'apprPtQw98iLfe0rF';
 const TABLE_ID = 'tblg9KjmXRv9u0dzv';
+// Own one-line description per piece (Airtable repeats one text for a whole design family).
+const TAGLINES = require('../data/taglines.json');
 const { pickRelated } = require('./related.js');
 const PAT      = process.env.AIRTABLE_PAT;
 const SITE     = 'https://www.amberrajewelry.com';
@@ -536,6 +538,7 @@ ${breadcrumbSchema}
 .pp-pk{font:400 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--black)}
 .pp-pv{font:400 14.5px/1 var(--sans);color:var(--black)}
 .pp-badge-wrap{margin-bottom:10px}
+@media(max-width:768px){body.pp-fab-off .chat-btn{opacity:0!important;pointer-events:none!important}}
 .pp-size{margin:4px 0 18px}.pp-size-need .pp-size-lbl{color:#A3271F}.pp-size-need .pp-size-head::after{content:'Please choose a size';order:2;font:400 12px/1 var(--sans);color:#A3271F}.pp-size-need .pp-size-guide{order:3}.pp-size-head{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}.pp-size-lbl{font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--black)}.pp-size-one{font:400 13px/1.4 var(--sans);color:var(--charcoal)}.pp-size-guide{margin-left:auto;font:400 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--charcoal);text-decoration:underline;text-underline-offset:3px}.pp-sz-btns{display:flex;flex-wrap:wrap;gap:8px}@media(max-width:600px){.pp-sz-btns{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}.pp-sz-btns .pp-sz{min-width:0;padding:0}}.pp-sz{min-width:48px;min-height:44px;padding:0 12px;border:1px solid var(--stone);background:#fff;color:var(--black);font:400 13px/1 var(--sans);cursor:pointer;transition:border-color .2s var(--ease-standard),background .2s var(--ease-standard),color .2s var(--ease-standard)}.pp-sz:hover{border-color:var(--black)}.pp-sz.sel{background:var(--black);border-color:var(--black);color:#fff}.pp-sz:disabled{color:var(--stone);border-color:var(--mist);background:#fff;text-decoration:line-through;cursor:not-allowed}.pp-sz:disabled:hover{border-color:var(--mist)}.pp-assure-a{display:block;text-decoration:none;color:inherit}.pp-assure{list-style:none;margin:12px 0 4px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font:400 12px/1.5 var(--sans);letter-spacing:.04em;color:var(--charcoal)}.pp-assure li{position:relative}.pp-assure li+li::before{content:'·';position:absolute;left:-11px}
 .pp-cta{display:block;width:100%;padding:15px;background:var(--charcoal);color:var(--white);font:400 12.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-align:center;border:none;cursor:pointer;transition:background .2s}
 .pp-cta:hover{background:var(--amber)}
@@ -709,6 +712,10 @@ function ppAddCart(btn){
 <script>
 try{var n=(JSON.parse(localStorage.getItem('amb_cart')||'[]')).reduce(function(a,x){return a+(x.qty||1)},0);if(n){var c=document.querySelector('.pp-cart');if(c){var b=document.createElement('span');b.className='pp-cart-n';b.textContent=n;c.appendChild(b)}}}catch(e){}
 </script>
+<script>
+// Phones: the floating chat button steps aside while the price, Add to Cart and delivery/returns lines are under it.
+(function(){var on=new Set(),io=window.IntersectionObserver&&new IntersectionObserver(function(es){es.forEach(function(e){on[e.isIntersecting?'add':'delete'](e.target)});document.body.classList.toggle('pp-fab-off',on.size>0)},{rootMargin:'-75% 0px 0px 0px'});if(io)document.querySelectorAll('.pp-buy,.pp-assure').forEach(function(e){io.observe(e)})})();
+</script>
 </body>
 </html>`;
 }
@@ -789,7 +796,7 @@ function normalizeAirtable(records) {
       badge:    f.Badge || null,
       img:      String(f.Image || '').replace(SITE, ''),   // own-site URLs stored as site paths
       material: normMaterial(f.Material || ''),
-      desc:     f.Description || '',
+      desc:     TAGLINES[rec.id] || f.Description || '',
       props,
     };
   });

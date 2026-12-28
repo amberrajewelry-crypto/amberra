@@ -1047,7 +1047,7 @@ async function fetchFromAirtable() {
  const f = rec.fields;
  return { id: i + 1, name: f.Name || '', cat: (f.Category || '').toLowerCase(),
  price: f.Price || 0, badge: f.Badge || null, img: f.Image || '',
- desc: f.Description || '', material: f.Material || '', stone: f.Stone || '' };
+ desc: require('../data/taglines.json')[rec.id] || f.Description || '', material: f.Material || '', stone: f.Stone || '' };
  });
 }
 function loadLocalProducts() {
