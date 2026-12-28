@@ -980,6 +980,12 @@ body.page-light .mob-menu-btn svg{stroke:#000}
 .mob-nav-logo{font-family:var(--serif);font-size:16px;letter-spacing:.4em;color:var(--black)}
 .mob-nav-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--black);width:32px;height:32px;display:flex;align-items:center;justify-content:center}
 .mob-nav-links{padding:16px 0;flex:1;overflow-y:auto}
+.mob-search{display:flex;align-items:center;margin:0 24px 8px;border-bottom:1px solid var(--stone)}
+.mob-search input{flex:1;min-width:0;height:48px;border:0;border-radius:0;background:none;outline:none;color:var(--black);font:400 16px/1 var(--sans);-webkit-appearance:none;appearance:none}
+.mob-search input::placeholder{color:var(--gray)}
+.mob-search button{width:44px;height:44px;margin-right:-10px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mob-search svg{width:20px;height:20px;stroke:var(--black);fill:none;stroke-width:1.5}
+.mob-search:focus-within{border-bottom-color:var(--black)}
 .mob-nav-link{display:block;padding:14px 24px;font-size:14px;letter-spacing:.15em;text-transform:uppercase;color:var(--black);border:none;background:none;width:100%;text-align:left;cursor:pointer;font-family:var(--sans);border-bottom:1px solid rgba(0,0,0,.04);transition:color .2s}
 .mob-nav-link:hover{color:var(--amber-ink)}
 .mob-nav-link.amber{color:var(--amber-ink)}
@@ -2183,6 +2189,8 @@ body:has(#cart-panel.open,#wish-panel.open,#req-modal.open,.srv-modal.open,#size
 .amb-langs{align-items:center}
 .amb-langs>span{display:inline-flex;align-items:center;min-height:44px}
 body.fab-foot .chat-btn,body.fab-foot .sound-btn{opacity:0;pointer-events:none;transform:translateY(24px)}
+/* phones: reading down hides the buttons, scrolling up brings them back, so they never cover text (27.12) */
+@media(max-width:768px){body.fab-hide .chat-btn,body.fab-hide .sound-btn{opacity:0;pointer-events:none;transform:translateY(24px)}}
 
 /* Card material (01.12): stone + metal only, max 2 lines on phones */
 @media(max-width:900px){.pmaterial{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
@@ -2245,7 +2253,7 @@ body.page-cat .prod-grid>.pc:nth-child(2n+1):last-child{grid-column:2/span 2}
    Scrolling past Bestselling: darkness, then a square of film opens from the centre
    and slowly grows past the screen edges (stage pinned with sticky, app.js bvReveal
    writes --bv-ix/--bv-iy each frame). No JS / reduced motion = full film. */
-body.page-home{overflow-x:clip}
+body.page-home,body.page-product{overflow-x:clip} /* hidden makes body a scroll box: position:sticky inside breaks */
 .brand-video.bv-reveal{display:block;min-height:0;height:auto;overflow:visible;background:transparent}
 .bv-reveal .bv-stage{position:relative;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:flex-end;background:transparent}
 .bv-reveal .bv-window{position:absolute;inset:0;overflow:hidden;background:#0a0703 url(/images/signature-poster-1080-1210.webp) center/cover no-repeat}
