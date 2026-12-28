@@ -133,7 +133,7 @@ function aboutBlock(p) {
 const AMBER_CARE = 'Amber is soft and organic. Keep it away from perfumes, cosmetics, household chemicals, and prolonged direct sunlight. Clean with a soft, slightly damp cloth — never ultrasonic or steam cleaners. Store pieces separately in a pouch to avoid scratching.';
 const SILVER_CARE = 'Keep silver away from perfumes, cosmetics, chlorine and household chemicals. Clean it with a soft, dry cloth and store it separately in a pouch to slow tarnishing and avoid scratches.';
 const RETURNS_COPY = 'You can return a piece within 14 calendar days of receiving it, without giving a reason. Pieces made to your individual order or personalized are excluded.';
-const RETURNS_EARRINGS = 'You can return a piece within 14 calendar days of receiving it, without giving a reason. Earrings delivered in a hygiene seal can be returned only while the seal is intact.';
+const RETURNS_EARRINGS = 'You can return a piece within 14 calendar days of receiving it, without giving a reason. Earrings are delivered in a hygiene seal and can be returned only while the seal is intact.';
 function infoBlock({ isSilver, hasAmber, isEarring }) {
   const cert = hasAmber
     ? 'Each piece ships with a certificate verifying genuine natural Baltic amber' + (isSilver ? ', hand-set in 925 sterling silver.' : '.')

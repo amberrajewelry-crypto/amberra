@@ -21,3 +21,9 @@ test('shipping page has the terms and the withdrawal form', () => {
   for (const t of ['14 calendar days', 'You do not need to give a reason', 'Withdrawal Form', 'standard delivery cost'])
     assert.ok(s.includes(t), t);
 });
+
+test('boutique and business orders are outside the 14 days, earrings are sealed', () => {
+  const s = fs.readFileSync('shipping.html', 'utf8');
+  for (const x of ['bought online for personal use', 'including wholesale', 'Earrings are delivered in a hygiene seal'])
+    assert.ok(s.includes(x), x);
+});
