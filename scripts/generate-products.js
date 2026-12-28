@@ -125,16 +125,15 @@ function aboutBlock(p) {
   const s3 = hasAmber ? ' Amber is a natural material, so the tone and pattern of each stone differ slightly from the photo.' : '';
   const story = storyOf(p);
   return `<div class="pp-about"><h2 class="pp-about-h">About this piece</h2>${story ? `<p>${esc(story)}</p>` : ''}<p>${esc(s1 + s2 + s3 + s4)}</p>`
-    + `</div>` + infoBlock({ isSilver: /silver|925/i.test(metal), hasAmber, isEarring: p.cat === 'earrings' });
+    + `</div>` + infoBlock({ isSilver: /silver|925/i.test(metal), hasAmber });
 }
 
 // Policy copy taken verbatim from faq.html (care, returns) and services.html (certificate).
 // ponytail: duplicated text — if those pages change, update here.
 const AMBER_CARE = 'Amber is soft and organic. Keep it away from perfumes, cosmetics, household chemicals, and prolonged direct sunlight. Clean with a soft, slightly damp cloth — never ultrasonic or steam cleaners. Store pieces separately in a pouch to avoid scratching.';
 const SILVER_CARE = 'Keep silver away from perfumes, cosmetics, chlorine and household chemicals. Clean it with a soft, dry cloth and store it separately in a pouch to slow tarnishing and avoid scratches.';
-const RETURNS_COPY = 'You can return a piece within 14 calendar days of receiving it, without giving a reason. Every piece is delivered in a hygiene seal. Pieces made to your individual order or personalized are excluded.';
-const RETURNS_EARRINGS = 'You can return a piece within 14 calendar days of receiving it, without giving a reason. Every piece is delivered in a hygiene seal. Earrings can be returned only while the seal is intact.';
-function infoBlock({ isSilver, hasAmber, isEarring }) {
+const RETURNS_COPY = 'You can return a piece within 14 calendar days of receiving it, without giving a reason. Pieces made to your individual order or personalized are excluded.';
+function infoBlock({ isSilver, hasAmber }) {
   const cert = hasAmber
     ? 'Each piece ships with a certificate verifying genuine natural Baltic amber' + (isSilver ? ', hand-set in 925 sterling silver.' : '.')
     : 'This piece is made of 925 sterling silver and has no stones.';
@@ -142,7 +141,7 @@ function infoBlock({ isSilver, hasAmber, isEarring }) {
     + `<li><strong>Care.</strong> ${hasAmber ? AMBER_CARE : SILVER_CARE}</li>`
     + `<li><strong>Authenticity.</strong> ${cert}</li>`
     + `<li><strong>Shipping.</strong> Delivery within Bali is included in the price; worldwide tracked shipping is agreed with our team. <a href="/shipping">Shipping &amp; Returns</a></li>`
-    + `<li><strong>Returns.</strong> ${isEarring ? RETURNS_EARRINGS : RETURNS_COPY}</li>`
+    + `<li><strong>Returns.</strong> ${RETURNS_COPY}</li>`
     + `</ul></details>`;
 }
 

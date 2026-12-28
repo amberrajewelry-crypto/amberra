@@ -22,8 +22,12 @@ test('shipping page has the terms and the withdrawal form', () => {
     assert.ok(s.includes(t), t);
 });
 
-test('boutique and business orders are outside the 14 days, every piece is sealed', () => {
+test('boutique and business orders are outside the 14 days, the law is named', () => {
   const s = fs.readFileSync('shipping.html', 'utf8');
-  for (const x of ['bought online for personal use', 'including wholesale', 'Every piece is delivered in a hygiene seal'])
+  for (const x of ['bought online for personal use', 'including wholesale', 'Law of Georgia on the Protection of Consumer Rights'])
     assert.ok(s.includes(x), x);
+});
+
+test('no page mentions a hygiene seal', () => {
+  for (const f of files) assert.ok(!/hygiene seal|seal is (?:intact|opened)/i.test(fs.readFileSync(f, 'utf8')), f);
 });
