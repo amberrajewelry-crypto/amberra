@@ -122,8 +122,8 @@ function aboutBlock(p) {
     ? `${p.name} is a ${noun} set with ${stoneText(p, col)}.`
     : `${p.name} is a ${noun} without stones.`;
   const s2 = /925/.test(metal) ? ` The metal is 925 sterling silver${plating ? ' with ' + plating : ''}.` : '';
-  // Confirmed by Vladimir 09.12: pieces are made by AMBERRA's own craftsmen.
-  const s4 = ' Handcrafted by AMBERRA artisans.';
+  // Vladimir 28.12: pieces are bought from partner artisans, not made in-house.
+  const s4 = ' Handcrafted by our partner artisans.';
   const s3 = hasAmber ? ' Amber is a natural material, so the tone and pattern of each stone differ slightly from the photo.' : '';
   const story = storyOf(p);
   return `<div class="pp-about"><h2 class="pp-about-h">About this piece</h2>${story ? `<p>${esc(story)}</p>` : ''}<p>${esc(s1 + s2 + s3 + s4)}</p>`
@@ -355,7 +355,7 @@ function productHTML(p, slug) {
 
   // Bulgari-style passport rows first: our own catalogue ref + where it is designed.
   const refNo = sku;
-  const passport = [...(refNo ? [['Ref.', refNo]] : []), ['Designed in', 'Bali'], ['Made in', 'Georgia']];
+  const passport = [...(refNo ? [['Ref.', refNo]] : []), ['Designed in', 'Bali']];
   const propsHTML = [...passport, ...Object.entries(props || {})].map(([k, v]) =>
     `<div class="pp-prop"><span class="pp-pk">${esc(k)}</span><span class="pp-pv">${esc(k === 'Stone' && isToned(p) ? `${v} (toned)` : v)}</span></div>`
   ).join('');
@@ -626,7 +626,7 @@ ${SHARED.navHTML(p.cat)}
       <a class="pp-trust-item" href="/our-story">
         <svg class="pp-trust-ic" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.5-6.5-10.5A6.5 6.5 0 0 1 18.5 10.5C18.5 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>
         <span class="pp-trust-t">Handcrafted</span>
-        <span class="pp-trust-s">Made by hand by our artisans</span>
+        <span class="pp-trust-s">Made by hand by our partner artisans</span>
       </a>
       <a class="pp-trust-item" href="/faq">
         <svg class="pp-trust-ic" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l-3 6 6 12 6-12-3-6"/></svg>
