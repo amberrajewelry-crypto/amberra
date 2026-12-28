@@ -4,6 +4,7 @@
 // is lifted from our-story.html so it stays in sync. Slugs match generate-products
 // (same toSlug + assignSlugs order on the same product source).
 const fs = require('fs');
+const TAGLINES = require('../data/taglines.json');
 const path = require('path');
 const nimg = require('./img-norm');
 const { srcset } = nimg;
@@ -121,7 +122,9 @@ ${JSON.stringify({
     const label = `The ${f.name} Collection`;
     const url = SITE + '/collections/' + f.slug;
     const types = [...f.cats].map(c => TYPE[c] || c);
-    const meaning = String(f.items[0].desc || '').trim();
+    // The family text, not the own line of one piece (data/taglines.json).
+    const lead = f.items.find(p => !TAGLINES[p.rec]) || f.items[0];
+    const meaning = String(lead.desc || '').trim();
     let desc = `${label} by AMBERRA: ${types.join(', ').toLowerCase()} in 925 sterling silver with natural Baltic amber. ${meaning}`;
     if (desc.length > 160) desc = desc.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,:;]$/, '') + '…';
     let top = top0
