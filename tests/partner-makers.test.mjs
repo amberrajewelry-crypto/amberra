@@ -6,7 +6,8 @@ import { execFileSync } from 'node:child_process';
 
 const files = execFileSync('git', ['ls-files', '*.html', ':!shop', ':!index-mobile.html'], { encoding: 'utf8' })
   .split('\n').filter(Boolean).concat('lang.js', 'llms.txt', 'scripts/generate-products.js');
-const BAD = [/(?<!partner )\bour (?:own )?(?:artisans?|silversmiths?|makers)\b/i, /\bown production\b/i,
+const BAD = [/(?<!partner )\bour (?:own )?(?:artisans?|silversmiths?|makers)\b/i, /\bown (?:production|craftsmen)\b/i,
+  /AMBERRA(?:['’]s)? (?:artisans?(?! Jewelry)|silversmiths?|makers|workshop|studio)\b/i,
   /\b(?:made|handmade|crafted|handcrafted|produced) in (?:Georgia|Tbilisi)\b/i,
   /\b(?:Bali|our|single|independent) studio\b/i, /\bWe handcraft\b/i, /partner partner/i,
   /'Made in', ?'Georgia'/, /Made in<\/[a-z]+>\s*<[^>]+>Georgia/];

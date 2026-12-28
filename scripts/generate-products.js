@@ -122,8 +122,8 @@ function aboutBlock(p) {
     ? `${p.name} is a ${noun} set with ${stoneText(p, col)}.`
     : `${p.name} is a ${noun} without stones.`;
   const s2 = /925/.test(metal) ? ` The metal is 925 sterling silver${plating ? ' with ' + plating : ''}.` : '';
-  // Confirmed by Vladimir 09.12: pieces are made by AMBERRA's own craftsmen.
-  const s4 = ' Handcrafted by AMBERRA artisans.';
+  // Vladimir 28.12: pieces are bought from partner artisans, not made in-house.
+  const s4 = ' Handcrafted by our partner artisans.';
   const s3 = hasAmber ? ' Amber is a natural material, so the tone and pattern of each stone differ slightly from the photo.' : '';
   const story = storyOf(p);
   return `<div class="pp-about"><h2 class="pp-about-h">About this piece</h2>${story ? `<p>${esc(story)}</p>` : ''}<p>${esc(s1 + s2 + s3 + s4)}</p>`
